@@ -24,10 +24,12 @@ import {
   Search,
   Sparkles,
   Trash2,
+  TrendingUp,
   Users,
   X,
 } from "lucide-react";
 import type { StorageMode } from "@/lib/storage";
+import { buildIndustryTrends } from "@/lib/trends";
 import type { Competitor, MonitorStore, TopicStatus, TopicSuggestion } from "@/lib/types";
 
 interface Props {
@@ -36,7 +38,7 @@ interface Props {
   initialStorageMode: StorageMode;
 }
 
-type NavTab = "topics" | "articles" | "competitors" | "activity";
+type NavTab = "topics" | "trends" | "articles" | "competitors" | "activity";
 
 const STATUS_BADGE: Record<TopicStatus, string> = {
   idea: "bg-sky-50 text-sky-700 border-sky-200",
@@ -84,6 +86,10 @@ export default function DashboardClient({
   const [drawerCluster, setDrawerCluster] = useState<string | null>(null);
   const [drawerNotes, setDrawerNotes] = useState("");
   const [savingTopic, setSavingTopic] = useState(false);
+
+  // Industry Trends tab state
+  const [trendMomentumFilter, setTrendMomentumFilter] = useState<string>("all");
+  const [trendSearch, setTrendSearch] = useState("");
 
   // Articles tab filters
   const [searchQuery, setSearchQuery] = useState("");
@@ -316,7 +322,7 @@ export default function DashboardClient({
       `Topic Cluster: ${s.cluster}`,
       `Primary Title Idea: ${s.suggested_titles[0]}`,
       `Target Audience: ${s.target_audience}`,
-      `UK Differentiation Angle: ${s.uk_angle}`,
+      `Differentiation Angle: ${s.differentiation_angle}`,
       `Suggested H2 Outline:`,
       ...s.starter_outline.map((h, i) => `${i + 1}. ${h}`),
       `Competitor Articles to Outperform:`,
@@ -335,7 +341,7 @@ export default function DashboardClient({
         `### ${i + 1}. ${s.cluster} [${s.status.toUpperCase()}]`,
         `- Competitors Active (${s.competitor_count}): ${s.competitors_active.join(", ")}`,
         `- Suggested Titles: ${s.suggested_titles.join(" | ")}`,
-        `- Angle: ${s.uk_angle}`,
+        `- Angle: ${s.differentiation_angle}`,
         ...s.source_articles.map((a) => `  - [${a.title}](${a.url}) (${a.competitor_name}, ${shortDate(a.published_at)})`),
         "",
       ]),
@@ -373,12 +379,35 @@ export default function DashboardClient({
     URL.revokeObjectURL(url);
   }
 
+  const industryTrends = useMemo(
+    () => buildIndustryTrends(store.articles),
+    [store.articles],
+  );
+
+  const filteredTrends = useMemo(() => {
+    const q = trendSearch.trim().toLowerCase();
+    return industryTrends.filter((t) => {
+      if (trendMomentumFilter !== "all" && t.momentum !== trendMomentumFilter) return false;
+      if (q) {
+        const hay = `${t.title} ${t.category} ${t.why_trending} ${t.article_ideas.map((i) => i.title).join(" ")}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [industryTrends, trendMomentumFilter, trendSearch]);
+
   const navItems: Array<{ id: NavTab; label: string; badge?: string | number; icon: React.ReactNode }> = [
     {
       id: "topics",
       label: "Topic Ideas",
       badge: suggestions.length,
       icon: <Lightbulb className="h-4 w-4" />,
+    },
+    {
+      id: "trends",
+      label: "Industry Trends",
+      badge: industryTrends.length,
+      icon: <TrendingUp className="h-4 w-4" />,
     },
     {
       id: "articles",
@@ -486,6 +515,7 @@ export default function DashboardClient({
             <div>
               <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
                 {activeTab === "topics" && "Recommended Blog & Content Topics"}
+                {activeTab === "trends" && "Global AEC & BIM Industry Trends"}
                 {activeTab === "articles" && "Competitor Blog Radar"}
                 {activeTab === "competitors" && "Tracked Competitors & LinkedIn"}
                 {activeTab === "activity" && "Automated Scan History"}
@@ -493,6 +523,8 @@ export default function DashboardClient({
               <p className="text-sm text-slate-500">
                 {activeTab === "topics" &&
                   "Prioritized by competitor momentum. Open any card to inspect the starter outline and competitor triggers."}
+                {activeTab === "trends" &&
+                  "What is actively driving global AEC demand right now—paired with high-intent article ideas competitors miss."}
                 {activeTab === "articles" &&
                   "Browse newly published competitor posts, filter by cluster or date, and export to CSV."}
                 {activeTab === "competitors" &&
@@ -650,7 +682,7 @@ export default function DashboardClient({
                         </div>
 
                         <p className="mt-3 text-xs leading-relaxed text-slate-600">
-                          <strong className="text-slate-900">UK Angle:</strong> {s.uk_angle}
+                          <strong className="text-slate-900">Strategic Angle:</strong> {s.differentiation_angle}
                         </p>
                       </div>
 
@@ -680,6 +712,182 @@ export default function DashboardClient({
                         </button>
                       </div>
                     </article>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* TAB 1B: INDUSTRY TRENDS & IDEAS */}
+          {activeTab === "trends" && (
+            <div className="space-y-5">
+              <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+                <div className="relative flex-1 sm:max-w-xs">
+                  <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                  <input
+                    type="search"
+                    value={trendSearch}
+                    onChange={(e) => setTrendSearch(e.target.value)}
+                    placeholder="Search AEC trends or article ideas..."
+                    className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-9 pr-3 text-sm text-slate-900 outline-none focus:border-sky-500 focus:bg-white"
+                  />
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {(["all", "Surging", "High Growth", "Steady Mandate"] as const).map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => setTrendMomentumFilter(m)}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                        trendMomentumFilter === m
+                          ? "bg-slate-900 text-white"
+                          : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      }`}
+                    >
+                      {m === "all" ? "All Momentum" : m}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-5">
+                {filteredTrends.map((trend) => {
+                  const momentumCls =
+                    trend.momentum === "Surging"
+                      ? "bg-rose-50 text-rose-700 border-rose-200"
+                      : trend.momentum === "High Growth"
+                        ? "bg-sky-50 text-sky-700 border-sky-200"
+                        : "bg-slate-100 text-slate-700 border-slate-200";
+                  return (
+                    <section
+                      key={trend.id}
+                      className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+                    >
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span
+                              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${momentumCls}`}
+                            >
+                              <TrendingUp className="h-3.5 w-3.5" />
+                              {trend.momentum}
+                            </span>
+                            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
+                              {trend.category}
+                            </span>
+                            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+                              {trend.competitor_post_count} competitor post(s) tracked
+                            </span>
+                          </div>
+                          <h3 className="mt-2 text-lg font-bold text-slate-900">{trend.title}</h3>
+                        </div>
+                      </div>
+
+                      <div className="mt-3 grid gap-3 md:grid-cols-2">
+                        <div className="rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs leading-relaxed text-slate-700">
+                          <p className="font-semibold uppercase tracking-wider text-slate-500">
+                            Why It&apos;s Trending Globally
+                          </p>
+                          <p className="mt-1">{trend.why_trending}</p>
+                        </div>
+                        <div className="rounded-lg border border-amber-100 bg-amber-50/50 p-3 text-xs leading-relaxed text-slate-700">
+                          <p className="font-semibold uppercase tracking-wider text-amber-800">
+                            Competitor Gap (How to Win)
+                          </p>
+                          <p className="mt-1">{trend.competitor_gap}</p>
+                        </div>
+                      </div>
+
+                      <div className="mt-4">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                          Ready-to-Publish Content Ideas
+                        </p>
+                        <div className="mt-2 grid gap-3 lg:grid-cols-3">
+                          {trend.article_ideas.map((idea) => {
+                            const ideaPrompt = [
+                              `Write a technical AEC/BIM article for a global audience:`,
+                              `Title: ${idea.title}`,
+                              `Industry Trend: ${trend.title}`,
+                              `Target Buyer: ${idea.target_buyer}`,
+                              `Intent: ${idea.intent}`,
+                              `Strategic Angle: ${idea.angle}`,
+                              `Gap to Exploit: ${trend.competitor_gap}`,
+                            ].join("\n");
+                            const copyId = `trend:${idea.title}`;
+                            return (
+                              <div
+                                key={idea.title}
+                                className="flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-3.5 transition hover:border-sky-300"
+                              >
+                                <div>
+                                  <div className="flex items-center justify-between gap-2">
+                                    <span
+                                      className={`rounded px-2 py-0.5 text-[10px] font-bold ${
+                                        idea.intent.startsWith("BOFU")
+                                          ? "bg-emerald-100 text-emerald-800"
+                                          : "bg-sky-100 text-sky-800"
+                                      }`}
+                                    >
+                                      {idea.intent}
+                                    </span>
+                                  </div>
+                                  <h4 className="mt-2 text-sm font-semibold leading-snug text-slate-900">
+                                    {idea.title}
+                                  </h4>
+                                  <p className="mt-1.5 text-xs text-slate-500">
+                                    <strong className="text-slate-700">Buyer:</strong> {idea.target_buyer}
+                                  </p>
+                                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{idea.angle}</p>
+                                </div>
+
+                                <button
+                                  type="button"
+                                  onClick={() => copyText(copyId, ideaPrompt)}
+                                  className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                                >
+                                  {copiedKey === copyId ? (
+                                    <>
+                                      <Check className="h-3.5 w-3.5 text-emerald-600" /> Copied Brief!
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Copy className="h-3.5 w-3.5" /> Copy Idea Brief
+                                    </>
+                                  )}
+                                </button>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {trend.related_articles.length > 0 && (
+                        <details className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">
+                          <summary className="cursor-pointer font-semibold text-slate-700 hover:text-sky-700">
+                            Related Competitor Posts ({trend.related_articles.length} shown ·{" "}
+                            {trend.competitors_covering.join(", ")})
+                          </summary>
+                          <ul className="mt-2 space-y-1.5">
+                            {trend.related_articles.map((art) => (
+                              <li key={art.url} className="flex flex-wrap items-center justify-between gap-2">
+                                <a
+                                  href={art.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 font-medium text-sky-700 hover:underline"
+                                >
+                                  {art.title}
+                                  <ArrowUpRight className="h-3 w-3 shrink-0" />
+                                </a>
+                                <span className="text-slate-400">
+                                  {art.competitor_name} · {shortDate(art.published_at)}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
+                    </section>
                   );
                 })}
               </div>
@@ -1080,9 +1288,9 @@ export default function DashboardClient({
 
               <div className="rounded-xl border border-sky-100 bg-sky-50/60 p-4">
                 <p className="text-xs font-semibold uppercase tracking-wider text-sky-700">
-                  UK Differentiation Angle ({store.target_company.name})
+                  Differentiation Angle ({store.target_company.name})
                 </p>
-                <p className="mt-1 text-sm text-slate-700">{activeDrawerTopic.uk_angle}</p>
+                <p className="mt-1 text-sm text-slate-700">{activeDrawerTopic.differentiation_angle}</p>
                 <p className="mt-2 text-xs text-slate-500">
                   <strong>Target Audience:</strong> {activeDrawerTopic.target_audience}
                 </p>

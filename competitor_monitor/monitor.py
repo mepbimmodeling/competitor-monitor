@@ -75,13 +75,13 @@ TOPIC_CLUSTERS: tuple[TopicCluster, ...] = (
             "rcp",
         ),
         uk_angle=(
-            "Highlight heritage/listed building retrofits, Golden Thread as-built accuracy, "
-            "and LOD tolerances for UK refurbishment projects."
+            "Skip generic intros—focus on point cloud density vs. modeling tolerance (mm/inch), "
+            "LoA/LOD pricing trade-offs, and QA for active brownfield retrofits globally."
         ),
-        target_audience="Surveyors, Heritage Architects, Main Contractors",
+        target_audience="Laser Scanning Surveyors, Renovation Architects, Facility Owners",
         suggested_formats=(
-            "Tolerance & Pricing Guide (LOD 200 vs 300 vs 400)",
-            "Point Cloud to Revit QA Checklist",
+            "Scan-to-BIM Tolerance & Pricing Matrix: LoA 200 vs. 300 vs. 400",
+            "How to Scope a Point-Cloud-to-Revit RFP (E57/RCP Specs & QA Checklist)",
         ),
     ),
     TopicCluster(
@@ -101,13 +101,13 @@ TOPIC_CLUSTERS: tuple[TopicCluster, ...] = (
             "coordination",
         ),
         uk_angle=(
-            "Focus on RIBA Stage 4 technical design coordination, plant room spatial constraints, "
-            "and reducing RFIs on site."
+            "Target field pain points: false-positive clash filtering, sloped gravity piping vs. "
+            "structural steel, hanger/maintenance clearance rules, and reducing MEP RFIs."
         ),
-        target_audience="MEP Consultants, M&E Subcontractors, BIM Coordinators",
+        target_audience="MEP Consultants, Design-Build Subcontractors, VDC Coordinators",
         suggested_formats=(
-            "Clash Resolution Playbook (Navisworks + Revit)",
-            "Common Plant Room & Riser Coordination Mistakes",
+            "Zero-Noise Clash Detection: Filtering False Positives in Navisworks",
+            "Plant Room, Riser & Sloped-Pipe Coordination Playbook",
         ),
     ),
     TopicCluster(
@@ -148,13 +148,13 @@ TOPIC_CLUSTERS: tuple[TopicCluster, ...] = (
             "warehouse",
         ),
         uk_angle=(
-            "Connect to UK/European hyperscale data center expansion, NHS/healthcare modular MEP, "
-            "and high-density cooling/power coordination."
+            "Speak directly to schedule-driven hyperscale and cleanroom delivery: liquid cooling / "
+            "busway routing, white-space rack coordination, and modular MEP skids."
         ),
-        target_audience="Hyperscale Developers, Mission-Critical MEP Engineers, Design-Build Firms",
+        target_audience="Hyperscale Developers, Mission-Critical MEP Engineers, EPC Contractors",
         suggested_formats=(
-            "Mission-Critical BIM Coordination Guide",
-            "LOD 400 MEP Prefab Strategy for High-Density Facilities",
+            "Liquid Cooling & High-Density Power BIM Coordination for AI Data Centers",
+            "Zero-Downtime Brownfield Scan-to-BIM & Prefab Skid Workflows",
         ),
     ),
     TopicCluster(
@@ -174,12 +174,12 @@ TOPIC_CLUSTERS: tuple[TopicCluster, ...] = (
             "precast",
         ),
         uk_angle=(
-            "Align with Eurocode / BS standards, CE/UKCA steel fabrication deliverables, and "
-            "architectural-to-structural BIM handoffs."
+            "Bridge the design-to-fabrication gap: BIMForum LOD 350 vs. LOD 400 connection rules, "
+            "Revit-to-Tekla IFC round-tripping, and rebar congestion clash checks."
         ),
-        target_audience="Structural Engineers, Steel Fabricators, Timber/LGS Manufacturers",
+        target_audience="Structural Engineers, Steel Detailers, Precast & LGS Manufacturers",
         suggested_formats=(
-            "LOD 300 vs LOD 400 Fabrication Readiness Breakdown",
+            "LOD 350 vs. LOD 400 Structural BIM: What Fabricators Need in Shop Drawings",
             "Revit-to-Tekla Interoperability Best Practices",
         ),
     ),
@@ -199,12 +199,12 @@ TOPIC_CLUSTERS: tuple[TopicCluster, ...] = (
             "lod 500",
         ),
         uk_angle=(
-            "Tie directly to UK Building Safety Act 'Golden Thread' asset handover, COBie UK "
-            "validation, and operational FM readiness."
+            "Demystify asset handover globally: separating buzzwords from clean COBie / IFC "
+            "asset schemas, BMS tagging, and maintainable LOD 500 models."
         ),
-        target_audience="Asset Owners, FM Teams, Principal Contractors",
+        target_audience="Asset Owners, FM Directors, Program Managers",
         suggested_formats=(
-            "COBie & Golden Thread Handover Guide",
+            "Clean COBie & Asset Data Handover Guide",
             "From As-Built LOD 500 Model to Operational Digital Twin",
         ),
     ),
@@ -226,13 +226,13 @@ TOPIC_CLUSTERS: tuple[TopicCluster, ...] = (
             "roi",
         ),
         uk_angle=(
-            "Address UK architecture practices facing capacity crunches—comparing in-house vs. "
-            "dedicated UK-aligned Revit/CAD pods with strict NDA & ISO 19650 CDE workflows."
+            "Focus on buyer risk reduction: NDA/IP security, CDE naming conventions, low-poly "
+            "parametric Revit families (zero file bloat), and dedicated pod QA benchmarks."
         ),
-        target_audience="Architectural Practice Directors, Project Architects, Interior Fit-Out Firms",
+        target_audience="Architecture Principals, Engineering Partners, Fit-Out Contractors",
         suggested_formats=(
-            "Decision Guide: Scaling Revit Capacity Without Compromising QA",
-            "How to Prepare a Clean CAD-to-BIM Brief (With Sample Checklist)",
+            "High-Performance Revit Families Without File Bloat",
+            "How AEC Firms Scale CD Sets Without Compromising Model QA",
         ),
     ),
     TopicCluster(
@@ -255,13 +255,13 @@ TOPIC_CLUSTERS: tuple[TopicCluster, ...] = (
             "openbim",
         ),
         uk_angle=(
-            "Emphasize embodied carbon tracking in BIM, PAS 2080 / Net Zero targets, OpenBIM IFC4, "
-            "and practical BEP templates for UK tenders."
+            "Make international standards actionable: practical ISO 19650 BEP templates, OpenBIM "
+            "IFC 4.3 workflows, DfMA tolerance rules, and BIM-driven embodied carbon checks."
         ),
-        target_audience="BIM Leads, Sustainability Consultants, Public-Sector Bidders",
+        target_audience="BIM Leads, Sustainability Engineers, Public & Private Tender Teams",
         suggested_formats=(
-            "Practical ISO 19650 BEP Walkthrough for Subcontractors",
-            "Using BIM Quantities for Early-Stage Embodied Carbon Checks",
+            "ISO 19650 & OpenBIM (IFC4) Execution Playbook for Multi-Vendor Teams",
+            "Using Coordinated BIM Quantities for Embodied Carbon & DfMA Optimization",
         ),
     ),
 )
@@ -792,24 +792,24 @@ def generate_topic_suggestions(
         top_titles = [a.title for a in items_sorted[:3]]
         if meta:
             suggested_titles = [
-                f"{meta.suggested_formats[0]} ({brand_name} Guide)",
-                f"{meta.suggested_formats[1]} for UK & Global AEC Projects",
+                f"{meta.suggested_formats[0]}",
+                f"{meta.suggested_formats[1]}",
             ]
             uk_angle = meta.uk_angle
             audience = meta.target_audience
         else:
             suggested_titles = [
-                f"2026 Buyer's Guide: {top_titles[0].split(':')[0]} for UK AEC Teams"
+                f"Practical Buyer's Guide: {top_titles[0].split(':')[0]} (Scope, Tolerances & ROI)"
             ]
             uk_angle = (
-                "Localize the topic for UK RIBA stages, ISO 19650 compliance, and measurable ROI."
+                "Move past high-level definitions—publish real deliverable tables, ISO 19650 / BIMForum LOD specs, and RFI savings."
             )
-            audience = "Architects, Contractors & BIM Managers"
+            audience = "Architects, Contractors & VDC Managers"
 
         # Add a reactive counter-article idea directly inspired by the freshest competitor post
         newest = items_sorted[0]
         reactive_idea = (
-            f"Fresh Counter-Angle to '{newest.title[:70]}': Add real UK project tolerances, "
+            f"Fresh Counter-Angle to '{newest.title[:70]}': Add exact project tolerances, "
             f"deliverable checklists, and turnaround benchmarks."
         )
 

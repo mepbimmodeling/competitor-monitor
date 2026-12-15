@@ -3,10 +3,11 @@
     "name": "BIM & CAD Intelligence",
     "website": "",
     "focus_markets": [
-      "UK",
+      "Global",
+      "North America",
       "Europe",
-      "US",
-      "Global"
+      "Middle East",
+      "APAC"
     ],
     "core_services": [
       "Architectural BIM Services",
@@ -17,10 +18,10 @@
       "Revit Family Creation & Shop Drawings"
     ],
     "differentiators": [
-      "ISO 19650 & UK RIBA Plan of Work alignment",
-      "UK Building Safety Act / Golden Thread compliance",
-      "Constructability & LOD 300-500 fabrication readiness",
-      "Fast turnaround for UK & international AEC firms"
+      "ISO 19650, BIMForum LOD, and OpenBIM (IFC) alignment",
+      "LOD 300-500 constructability & fabrication readiness",
+      "Multi-disciplinary MEP, Structural & Architectural QA/QC",
+      "Predictable turnaround for global AEC & engineering teams"
     ]
   },
   "competitors": [
@@ -33,7 +34,7 @@
       "blog_url": "https://bimservices.net/",
       "linkedin_url": "https://www.linkedin.com/company/bim-services-llc/",
       "enabled": true,
-      "last_scanned_at": "2026-12-15T09:38:19Z",
+      "last_scanned_at": "2026-12-15T14:52:34Z",
       "last_error": null
     },
     {
@@ -45,7 +46,7 @@
       "blog_url": "https://www.united-bim.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/united-bim/",
       "enabled": true,
-      "last_scanned_at": "2026-12-15T09:38:19Z",
+      "last_scanned_at": "2026-12-15T14:52:34Z",
       "last_error": null
     },
     {
@@ -57,7 +58,7 @@
       "blog_url": "https://bim-services.us/blog/",
       "linkedin_url": "https://www.linkedin.com/company/eagle-bim/",
       "enabled": true,
-      "last_scanned_at": "2026-12-15T09:38:19Z",
+      "last_scanned_at": "2026-12-15T14:52:34Z",
       "last_error": null
     },
     {
@@ -69,7 +70,7 @@
       "blog_url": "https://www.archdrawoutsourcing.com/blogs/",
       "linkedin_url": "https://www.linkedin.com/company/archdraw/",
       "enabled": true,
-      "last_scanned_at": "2026-12-15T09:38:19Z",
+      "last_scanned_at": "2026-12-15T14:52:34Z",
       "last_error": null
     },
     {
@@ -81,7 +82,7 @@
       "blog_url": "https://www.marsbim.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/mars-bim-solutions/",
       "enabled": true,
-      "last_scanned_at": "2026-12-15T09:38:19Z",
+      "last_scanned_at": "2026-12-15T14:52:34Z",
       "last_error": null
     },
     {
@@ -93,7 +94,7 @@
       "blog_url": "https://www.chudasamaoutsourcing.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/chudasama-outsourcing-pvt-ltd/",
       "enabled": true,
-      "last_scanned_at": "2026-12-15T09:38:19Z",
+      "last_scanned_at": "2026-12-15T14:52:34Z",
       "last_error": null
     },
     {
@@ -106,7 +107,7 @@
       "article_url_contains": "/blog/",
       "linkedin_url": "https://www.linkedin.com/company/virtual-building-studio-inc/",
       "enabled": true,
-      "last_scanned_at": "2026-12-15T09:38:19Z",
+      "last_scanned_at": "2026-12-15T14:52:34Z",
       "last_error": null
     },
     {
@@ -118,11 +119,24 @@
       "blog_url": "https://www.tejjy.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/tejjyengineering/",
       "enabled": true,
-      "last_scanned_at": "2026-12-15T09:38:19Z",
+      "last_scanned_at": "2026-12-15T14:52:34Z",
       "last_error": null
     }
   ],
   "articles": [
+    {
+      "url": "https://www.virtualbuildingstudio.com/blog/3d-bim-electrical-modeling-design-coordination/",
+      "competitor_id": "virtual_building_studio",
+      "competitor_name": "Virtual Building Studio",
+      "title": "3D BIM Electrical Modeling for Better Design Coordination",
+      "published_at": "",
+      "discovered_at": "2026-12-15T14:52:34Z",
+      "source_type": "sitemap+blog",
+      "categories": [],
+      "summary": "Learn how 3D BIM Electrical Modeling helps US teams catch clashes early. See key components, the coordination workflow, benefits, and best practices.",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": true
+    },
     {
       "url": "https://bimservices.net/blog/how-is-bim-used-in-construction-management/",
       "competitor_id": "bimservices_net",
@@ -828,7 +842,7 @@
       ],
       "summary": "The biggest names in architecture are not just design studios anymore. They are technology operations. When you look closely at the top architectural firms using BIM today, the differentiator is rarely a single signature building. It is the workflow behind hundreds of them: a disciplined model production system that turns ambitious geometry into buildable,…",
       "topic_cluster": "MEP Coordination & Clash Detection",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://bim-services.us/revit-family-creation-guide/?utm_source=rss&utm_medium=rss&utm_campaign=revit-family-creation-guide",
@@ -876,7 +890,7 @@
       ],
       "summary": "Most BIM problems come down to families. A federated model that runs slowly is usually a model carrying too many bloated families. A door schedule that reports wrong fire ratings is usually a door family with missing shared parameters. A coordination meeting where the architect’s window sill heights do not match the structural team’s opening … Continue…",
       "topic_cluster": "CAD to BIM, Construction Docs & Outsourcing",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://bim-services.us/bim-coordination-mistakes/?utm_source=rss&utm_medium=rss&utm_campaign=bim-coordination-mistakes",
@@ -922,7 +936,7 @@
       ],
       "summary": "BIM coordination mistakes rarely look catastrophic in the model. They look like a routing decision deferred to next week, a discipline that joins coordination late, a clash report with 600 open issues that nobody owns, a federated model that no longer matches what the trades are building. Each individual decision feels small. Together they account ……",
       "topic_cluster": "MEP Coordination & Clash Detection",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.marsbim.com/how-bim-outsourcing-solves-the-resource-scaling-problem-for-aec-firms/",
@@ -983,7 +997,7 @@
       ],
       "summary": "Architecture firms used to draft. They had tables, parallel rules, lead holders, mylar, and a system for stacking 2D drawings until the building was completely described. The drafting era ended quietly over the last twenty years. What replaced it is something fundamentally different · a coordinated 3D model from which all drawings are extracted, with ……",
       "topic_cluster": "CAD to BIM, Construction Docs & Outsourcing",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://bim-services.us/shop-drawings-from-bim-lod-400-guide/?utm_source=rss&utm_medium=rss&utm_campaign=shop-drawings-from-bim-lod-400-guide",
@@ -1029,7 +1043,7 @@
       ],
       "summary": "Construction drawings tell trades what to build. Shop drawings tell the shop how to build it. For years, the industry produced those fabrication drawings by redrafting the engineer’s plans into trade-specific 2D sheets. Today, shop drawings from BIM replace that redrafting work by extracting fabrication-ready content directly from a coordinated, federated…",
       "topic_cluster": "Structural BIM, Steel Detailing & Fabrication",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://bim-services.us/bim-level-of-development/?utm_source=rss&utm_medium=rss&utm_campaign=bim-level-of-development",
@@ -1073,7 +1087,7 @@
       ],
       "summary": "LOD 100, 200, 300, 350, 400, 500 Explained — The Complete Guide for 2026 BIM level of development (LOD) is a standardized framework that describes how completely and reliably a model element has been developed at each stage of design and construction. The framework defines six standard levels: LOD 100 (conceptual mass), LOD 200 (approximate … Continue…",
       "topic_cluster": "General BIM & AEC Insights",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://bim-services.us/scan-to-bim-services-guide/?utm_source=rss&utm_medium=rss&utm_campaign=scan-to-bim-services-guide",
@@ -1119,7 +1133,7 @@
       ],
       "summary": "Roughly half of the construction spend in the United States goes into existing buildings. Renovations, retrofits, adaptive reuse, tenant fit-outs, medical and lab upgrades, facility modernisations. And almost every one of those projects starts with the same problem: the existing drawings are wrong. They are old, they were never as-built, the building has…",
       "topic_cluster": "Scan to BIM & Point Cloud",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://bim-services.us/mep-bim-coordination-material-waste-reduction/?utm_source=rss&utm_medium=rss&utm_campaign=mep-bim-coordination-material-waste-reduction",
@@ -1159,7 +1173,7 @@
       ],
       "summary": "Material waste is the quiet line item that eats commercial construction margins. It does not show up in a single invoice. It shows up in MEP clash resolution that happens with a saw and a dumpster instead of a model, in pipe and duct that gets ordered against a 2D takeoff and then sits unused, … Continue reading How MEP BIM Coordination Saves Up to 20% in…",
       "topic_cluster": "MEP Coordination & Clash Detection",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.marsbim.com/how-electrical-contractors-can-use-bim-to-win-more-commercial-projects/",
@@ -1351,6 +1365,12 @@
     }
   ],
   "runs": [
+    {
+      "run_at": "2026-12-15T14:52:34Z",
+      "total_fetched": 64,
+      "new_articles": 1,
+      "errors": []
+    },
     {
       "run_at": "2026-12-15T09:38:19Z",
       "total_fetched": 64,

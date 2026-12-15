@@ -2,12 +2,7 @@
   "target_company": {
     "name": "BIM & CAD Intelligence",
     "website": "",
-    "focus_markets": [
-      "UK",
-      "Europe",
-      "US",
-      "Global"
-    ],
+    "focus_markets": ["Global", "North America", "Europe", "Middle East", "APAC"],
     "core_services": [
       "Architectural BIM Services",
       "Structural BIM & Steel Detailing",
@@ -17,10 +12,10 @@
       "Revit Family Creation & Shop Drawings"
     ],
     "differentiators": [
-      "ISO 19650 & UK RIBA Plan of Work alignment",
-      "UK Building Safety Act / Golden Thread compliance",
-      "Constructability & LOD 300-500 fabrication readiness",
-      "Fast turnaround for UK & international AEC firms"
+      "ISO 19650, BIMForum LOD, and OpenBIM (IFC) alignment",
+      "LOD 300-500 constructability & fabrication readiness",
+      "Multi-disciplinary MEP, Structural & Architectural QA/QC",
+      "Predictable turnaround for global AEC & engineering teams"
     ]
   },
   "competitors": [

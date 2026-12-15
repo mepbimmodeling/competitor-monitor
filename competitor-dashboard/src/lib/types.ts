@@ -66,10 +66,28 @@ export interface TopicSuggestion {
   competitors_active: string[];
   suggested_titles: string[];
   reactive_idea: string;
-  uk_angle: string;
+  differentiation_angle: string;
   target_audience: string;
   starter_outline: string[];
   source_articles: Article[];
   status: TopicStatus;
   notes?: string;
+}
+
+export interface IndustryTrendIdea {
+  title: string;
+  target_buyer: string;
+  intent: "BOFU · Lead Gen" | "MOFU · Authority";
+  angle: string;
+}
+
+export interface IndustryTrend {
+  id: string;
+  title: string;
+  category: string;
+  momentum: "Surging" | "High Growth" | "Steady Mandate";
+  why_trending: string;
+  competitor_gap: string;
+  matching_clusters: string[];
+  article_ideas: IndustryTrendIdea[];
 }

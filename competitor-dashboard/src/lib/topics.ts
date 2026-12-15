@@ -3,7 +3,7 @@ import type { Article, TargetCompany, TopicStatus, TopicSuggestion, TopicWorkflo
 export interface TopicClusterDef {
   name: string;
   keywords: string[];
-  uk_angle: string;
+  differentiation_angle: string;
   target_audience: string;
   suggested_formats: [string, string];
 }
@@ -23,12 +23,12 @@ export const TOPIC_CLUSTERS: TopicClusterDef[] = [
       "e57",
       "rcp",
     ],
-    uk_angle:
-      "Highlight heritage/listed building retrofits, Golden Thread as-built accuracy, and LOD tolerances for UK refurbishment projects.",
-    target_audience: "Surveyors, Heritage Architects, Main Contractors",
+    differentiation_angle:
+      "Skip generic 'what is Scan-to-BIM' intros—focus on point cloud density vs. modeling tolerance (mm/inch), LoA/LOD pricing trade-offs, and QA for active brownfield retrofits.",
+    target_audience: "Laser Scanning Surveyors, Renovation Architects, Facility Owners",
     suggested_formats: [
-      "Tolerance & Pricing Guide (LOD 200 vs 300 vs 400)",
-      "Point Cloud to Revit QA Checklist for UK Refurbishments",
+      "Scan-to-BIM Tolerance & Pricing Matrix: Choosing LoA 200 vs. 300 vs. 400 Without Over-Modeling",
+      "How to Scope a Point-Cloud-to-Revit RFP (E57/RCP Specs, Coordinate Alignment & QA Checklist)",
     ],
   },
   {
@@ -47,12 +47,12 @@ export const TOPIC_CLUSTERS: TopicClusterDef[] = [
       "ductwork",
       "coordination",
     ],
-    uk_angle:
-      "Focus on RIBA Stage 4 technical design coordination, plant room spatial constraints, and reducing RFIs on site.",
-    target_audience: "MEP Consultants, M&E Subcontractors, BIM Coordinators",
+    differentiation_angle:
+      "Target real field pain points: false-positive clash filtering, sloped gravity piping vs. structural steel, hanger/maintenance clearance rules, and reducing MEP RFIs.",
+    target_audience: "MEP Consultants, Design-Build Subcontractors, VDC Coordinators",
     suggested_formats: [
-      "Clash Resolution Playbook (Navisworks + Revit)",
-      "Common Plant Room & Riser Coordination Mistakes in UK Projects",
+      "Zero-Noise Clash Detection: Filtering False Positives in Navisworks Before Sign-Off",
+      "Plant Room, Riser & Sloped-Pipe Coordination Playbook for High-Density MEP",
     ],
   },
   {
@@ -68,12 +68,12 @@ export const TOPIC_CLUSTERS: TopicClusterDef[] = [
       "copilot",
       "parametric",
     ],
-    uk_angle:
-      "Show practical human-in-the-loop Dynamo/Revit automation workflows that save drafting hours without compromising ISO 19650 QA.",
-    target_audience: "BIM Managers, Architectural Technologists, Design Leads",
+    differentiation_angle:
+      "Avoid AI hype—show verifiable Revit/Dynamo/API automation workflows for sheet creation, parameter auditing, and clash grouping where human QA remains essential.",
+    target_audience: "BIM Managers, Computational Designers, VDC Directors",
     suggested_formats: [
-      "Practical BIM Automation Workflows: Where AI Helps vs. Where Human QA Wins",
-      "Top Dynamo Scripts for Revit QA & Sheet Setup",
+      "AI & Dynamo in Production BIM: Where Automation Cuts Hours vs. Where Human QA Wins",
+      "5 Practical Revit & Dynamo Audits That Prevent Corrupt Deliverables Before Issue",
     ],
   },
   {
@@ -90,12 +90,12 @@ export const TOPIC_CLUSTERS: TopicClusterDef[] = [
       "pharma",
       "warehouse",
     ],
-    uk_angle:
-      "Connect to UK/European hyperscale data center expansion, NHS/healthcare modular MEP, and high-density cooling/power coordination.",
-    target_audience: "Hyperscale Developers, Mission-Critical MEP Engineers, Design-Build Firms",
+    differentiation_angle:
+      "Speak directly to schedule-driven hyperscale and cleanroom delivery: liquid cooling / busway routing, white-space rack coordination, and modular MEP skids.",
+    target_audience: "Hyperscale Developers, Mission-Critical MEP Engineers, EPC Contractors",
     suggested_formats: [
-      "Zero-Downtime Scan-to-BIM & MEP Coordination Guide for Data Centers",
-      "LOD 400 MEP Prefab Strategy for High-Density Facilities",
+      "Liquid Cooling, High-Density Power & Busway BIM Coordination for AI Data Centers",
+      "Zero-Downtime Brownfield Scan-to-BIM & Prefab Skid Workflows for Live Facilities",
     ],
   },
   {
@@ -114,12 +114,12 @@ export const TOPIC_CLUSTERS: TopicClusterDef[] = [
       "framing",
       "precast",
     ],
-    uk_angle:
-      "Align with Eurocode / BS standards, CE/UKCA steel fabrication deliverables, and architectural-to-structural BIM handoffs.",
-    target_audience: "Structural Engineers, Steel Fabricators, Timber/LGS Manufacturers",
+    differentiation_angle:
+      "Bridge the design-to-fabrication gap: BIMForum LOD 350 vs. LOD 400 connection rules, Revit-to-Tekla IFC round-tripping, and rebar congestion clash checks.",
+    target_audience: "Structural Engineers, Steel Detailers, Precast & LGS Manufacturers",
     suggested_formats: [
-      "LOD 300 vs LOD 400 Fabrication Readiness Breakdown",
-      "Revit-to-Tekla Interoperability Best Practices",
+      "LOD 350 vs. LOD 400 Structural BIM: What Fabricators Actually Need in Shop Drawings",
+      "Revit-to-Tekla Interoperability Guide: Preventing Connection & Rebar Data Loss",
     ],
   },
   {
@@ -137,12 +137,12 @@ export const TOPIC_CLUSTERS: TopicClusterDef[] = [
       "twin",
       "lod 500",
     ],
-    uk_angle:
-      "Tie directly to UK Building Safety Act 'Golden Thread' asset handover, COBie UK validation, and operational FM readiness.",
-    target_audience: "Asset Owners, FM Teams, Principal Contractors",
+    differentiation_angle:
+      "Demystify asset handover globally: separating marketing 'digital twin' buzzwords from clean COBie / IFC asset schemas, BMS tagging, and maintainable LOD 500 models.",
+    target_audience: "Asset Owners, Facility Management Directors, Program Managers",
     suggested_formats: [
-      "COBie & Golden Thread Handover Guide",
-      "From As-Built LOD 500 Model to Operational Digital Twin",
+      "From LOD 500 As-Built to Operational Digital Twin: Clean COBie & Asset Data Handover",
+      "4D Sequencing & 5D Quantity Takeoffs: When Model Granularity Pays Off (and When It Doesn't)",
     ],
   },
   {
@@ -162,12 +162,12 @@ export const TOPIC_CLUSTERS: TopicClusterDef[] = [
       "cost",
       "roi",
     ],
-    uk_angle:
-      "Address UK architecture practices facing capacity crunches—comparing in-house vs. dedicated UK-aligned Revit/CAD pods with strict NDA & ISO 19650 CDE workflows.",
-    target_audience: "Architectural Practice Directors, Project Architects, Interior Fit-Out Firms",
+    differentiation_angle:
+      "Focus on buyer risk reduction: NDA/IP security, CDE naming conventions, low-poly parametric Revit families (zero file bloat), and dedicated pod QA benchmarks.",
+    target_audience: "Architecture Principals, Engineering Partners, Millwork & Fit-Out Contractors",
     suggested_formats: [
-      "Decision Guide: Scaling Revit Capacity Without Compromising QA",
-      "How to Prepare a Clean CAD-to-BIM Brief (With Sample Checklist)",
+      "High-Performance Revit Families Without Model Bloat: Specs Every Manufacturer & Team Should Enforce",
+      "How Architecture & Engineering Firms Scale CD Sets Without Sacrificing Model QA",
     ],
   },
   {
@@ -189,12 +189,12 @@ export const TOPIC_CLUSTERS: TopicClusterDef[] = [
       "ifc",
       "openbim",
     ],
-    uk_angle:
-      "Emphasize embodied carbon tracking in BIM, PAS 2080 / Net Zero targets, OpenBIM IFC4, and practical BEP templates for UK tenders.",
-    target_audience: "BIM Leads, Sustainability Consultants, Public-Sector Bidders",
+    differentiation_angle:
+      "Make international standards actionable: practical ISO 19650 BEP templates, OpenBIM IFC 4.3 workflows, DfMA tolerance rules, and BIM-driven embodied carbon checks.",
+    target_audience: "BIM Leads, Sustainability Engineers, Public & Private Tender Teams",
     suggested_formats: [
-      "Practical ISO 19650 BEP Walkthrough for Subcontractors",
-      "Using BIM Quantities for Early-Stage Embodied Carbon Checks",
+      "ISO 19650 & OpenBIM (IFC4) Execution Playbook for Multi-Vendor AEC Teams",
+      "Using Coordinated BIM Quantities for Early-Stage Embodied Carbon & DfMA Optimization",
     ],
   },
 ];
@@ -249,7 +249,6 @@ export function buildTopicSuggestions(
   }
 
   const metaMap = new Map(TOPIC_CLUSTERS.map((c) => [c.name, c]));
-  const brand = targetCompany.name || "Your Brand";
 
   const entries = Array.from(grouped.entries()).sort((a, b) => {
     const compDiff =
@@ -272,23 +271,23 @@ export function buildTopicSuggestions(
     const newest = sorted[0];
 
     const suggestedTitles = meta
-      ? [
-          `${meta.suggested_formats[0]} (${brand})`,
-          `${meta.suggested_formats[1]}`,
-        ]
-      : [`2026 Buyer's Guide: ${newest.title.split(":")[0]} for UK AEC Teams`];
+      ? [...meta.suggested_formats]
+      : [
+          `Practical Buyer's Guide: ${newest.title.split(":")[0]} (Scope, Tolerances & ROI)`,
+          `Avoiding Costly RFIs in ${newest.title.split(":")[0]}: Field-Tested QA Checklist`,
+        ];
 
-    const ukAngle =
-      meta?.uk_angle ??
-      "Localize the topic for UK RIBA stages, ISO 19650 compliance, and measurable ROI.";
-    const audience = meta?.target_audience ?? "Architects, Contractors & BIM Managers";
+    const diffAngle =
+      meta?.differentiation_angle ??
+      "Move past high-level definitions—publish real deliverable tables, ISO 19650 / BIMForum LOD specs, and quantifiable RFI savings.";
+    const audience = meta?.target_audience ?? "Architects, Contractors & VDC Managers";
     const workflowEntry = workflow[clusterName];
     const status: TopicStatus = workflowEntry?.status ?? "idea";
     const starterOutline = [
-      `Why UK AEC teams are focusing on ${clusterName} right now`,
-      `Core deliverables, LOD/tolerance benchmarks & common pitfalls`,
-      `How ${brand} delivers this under ISO 19650 & RIBA stages`,
-      `Pre-project brief checklist & turnaround expectations`,
+      `The real field bottleneck in ${clusterName} (and why generic models fail)`,
+      `Technical specs: LOD/LoA tolerances, file formats & QA benchmarks`,
+      `Workflow breakdown: Multi-disciplinary coordination & clash prevention`,
+      `Buyer RFP checklist: How to scope deliverables, timelines & accountability`,
     ];
 
     return {
@@ -298,8 +297,8 @@ export function buildTopicSuggestions(
       new_count: sorted.filter((i) => i.is_new_in_last_run).length,
       competitors_active: activeComps,
       suggested_titles: suggestedTitles,
-      reactive_idea: `Counter-angle to "${newest.title.slice(0, 75)}": add UK RIBA tolerances, deliverable checklists, and real project benchmarks.`,
-      uk_angle: ukAngle,
+      reactive_idea: `Beat "${newest.title.slice(0, 72)}" by adding exact tolerance tables, sample deliverable screenshots, and RFI reduction math.`,
+      differentiation_angle: diffAngle,
       target_audience: audience,
       starter_outline: starterOutline,
       source_articles: sorted.slice(0, 6),
