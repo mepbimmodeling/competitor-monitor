@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Competitor Blog & Content Topic Monitor for Tesla CAD UK.
+"""Competitor Blog & Content Topic Monitor for BIM & CAD teams.
 
 Tracks competitor blogs via RSS/Atom feeds, XML sitemaps, and blog index pages,
 persists seen articles in SQLite to detect newly published posts, clusters

@@ -18,7 +18,7 @@ export function getStorageMode(): StorageMode {
 
 function getGitHubTarget() {
   const token = process.env.GITHUB_TOKEN!;
-  const repo = process.env.GITHUB_REPO!; // e.g. "owner/Teslacaduk"
+  const repo = process.env.GITHUB_REPO!; // e.g. "owner/competitor-monitor"
   const branch = process.env.GITHUB_BRANCH || "main";
   const filePath = process.env.GITHUB_STORE_PATH || "competitor-dashboard/data/store.json";
   return { token, repo, branch, filePath };

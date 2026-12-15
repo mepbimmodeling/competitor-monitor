@@ -249,7 +249,7 @@ export function buildTopicSuggestions(
   }
 
   const metaMap = new Map(TOPIC_CLUSTERS.map((c) => [c.name, c]));
-  const brand = targetCompany.name || "Tesla CAD UK";
+  const brand = targetCompany.name || "Your Brand";
 
   const entries = Array.from(grouped.entries()).sort((a, b) => {
     const compDiff =

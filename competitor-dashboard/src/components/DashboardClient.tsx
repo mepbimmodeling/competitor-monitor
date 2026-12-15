@@ -310,8 +310,9 @@ export default function DashboardClient({
   }
 
   function copyBriefPrompt(s: TopicSuggestion) {
+    const sitePart = store.target_company.website ? ` (${store.target_company.website})` : "";
     const prompt = [
-      `Write a detailed SEO blog brief & outline for ${store.target_company.name} (${store.target_company.website})`,
+      `Write a detailed SEO blog brief & outline for ${store.target_company.name}${sitePart}`,
       `Topic Cluster: ${s.cluster}`,
       `Primary Title Idea: ${s.suggested_titles[0]}`,
       `Target Audience: ${s.target_audience}`,

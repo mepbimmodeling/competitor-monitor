@@ -1,6 +1,6 @@
-# Competitor Topic Intelligence Dashboard (Tesla CAD UK)
+# Competitor Topic Intelligence Dashboard
 
-A Next.js dashboard ready for **GitHub + Vercel** hosting that monitors competitor BIM/CAD blogs, detects newly published posts automatically, and suggests UK-focused blog topics.
+A Next.js dashboard ready for **GitHub + Vercel** hosting that monitors competitor BIM/CAD blogs, detects newly published posts automatically, and suggests high-impact blog topics.
 
 ## Run Locally
 

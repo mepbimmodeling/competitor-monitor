@@ -1,6 +1,6 @@
-# Competitor Blog & Topic Intelligence Monitor — Tesla CAD UK
+# Competitor Blog & Topic Intelligence Monitor
 
-Automated competitor blog monitoring and topic suggestion system for **Tesla CAD UK**, built with **Next.js** (Vercel-ready) + **GitHub Actions** daily automation + **Python CLI**.
+Automated competitor blog monitoring and topic suggestion system for **BIM & CAD teams**, built with **Next.js** (Vercel-ready) + **GitHub Actions** daily automation + **Python CLI**.
 
 ## Repository Structure
 

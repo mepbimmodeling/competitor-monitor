@@ -1,6 +1,6 @@
-# Competitor Blog & Topic Intelligence Report — Tesla CAD UK
+# Competitor Blog & Topic Intelligence Report — BIM & CAD Intelligence
 
-- **Generated (UTC):** 2026-12-15T09:31:57Z
+- **Generated (UTC):** 2026-12-15T10:07:52Z
 - **Competitors Monitored:** 8
 - **Articles Scanned This Run:** 64
 - **Newly Discovered Articles:** 0
@@ -11,9 +11,9 @@
 - **Active Competitors:** Archdraw Outsourcing, BIM Services (bimservices.net), Chudasama Outsourcing, MaRS BIM Solutions, Tejjy Inc., United-BIM, Virtual Building Studio
 - **Target Audience:** MEP Consultants, M&E Subcontractors, BIM Coordinators
 - **Suggested Blog Titles:**
-  - *Clash Resolution Playbook (Navisworks + Revit) (Tesla CAD UK Guide)*
+  - *Clash Resolution Playbook (Navisworks + Revit) (BIM & CAD Intelligence Guide)*
   - *Common Plant Room & Riser Coordination Mistakes for UK & Global AEC Projects*
-- **Differentiation Angle (Tesla CAD UK):** Focus on RIBA Stage 4 technical design coordination, plant room spatial constraints, and reducing RFIs on site.
+- **Differentiation Angle (BIM & CAD Intelligence):** Focus on RIBA Stage 4 technical design coordination, plant room spatial constraints, and reducing RFIs on site.
 - **Quick Win:** Fresh Counter-Angle to 'BIM Used in Construction Management: 9 Practical Applications': Add real UK project tolerances, deliverable checklists, and turnaround benchmarks.
 - **Competitor Articles Triggering This:**
   - [BIM Used in Construction Management: 9 Practical Applications](https://bimservices.net/blog/how-is-bim-used-in-construction-management/) — *BIM Services (bimservices.net)* (2026-12-14)
@@ -27,7 +27,7 @@
 - **Target Audience:** Architects, Contractors & BIM Managers
 - **Suggested Blog Titles:**
   - *2026 Buyer's Guide: Beyond 3D Geometry for UK AEC Teams*
-- **Differentiation Angle (Tesla CAD UK):** Localize the topic for UK RIBA stages, ISO 19650 compliance, and measurable ROI.
+- **Differentiation Angle (BIM & CAD Intelligence):** Localize the topic for UK RIBA stages, ISO 19650 compliance, and measurable ROI.
 - **Quick Win:** Fresh Counter-Angle to 'Beyond 3D Geometry: Why BIM Model Relationships Matter in Construction': Add real UK project tolerances, deliverable checklists, and turnaround benchmarks.
 - **Competitor Articles Triggering This:**
   - [Beyond 3D Geometry: Why BIM Model Relationships Matter in Construction](https://bimservices.net/blog/bim-model-relationships-in-construction/) — *BIM Services (bimservices.net)* (2026-12-11)
@@ -40,9 +40,9 @@
 - **Active Competitors:** Archdraw Outsourcing, Tejjy Inc., United-BIM, Virtual Building Studio
 - **Target Audience:** Surveyors, Heritage Architects, Main Contractors
 - **Suggested Blog Titles:**
-  - *Tolerance & Pricing Guide (LOD 200 vs 300 vs 400) (Tesla CAD UK Guide)*
+  - *Tolerance & Pricing Guide (LOD 200 vs 300 vs 400) (BIM & CAD Intelligence Guide)*
   - *Point Cloud to Revit QA Checklist for UK & Global AEC Projects*
-- **Differentiation Angle (Tesla CAD UK):** Highlight heritage/listed building retrofits, Golden Thread as-built accuracy, and LOD tolerances for UK refurbishment projects.
+- **Differentiation Angle (BIM & CAD Intelligence):** Highlight heritage/listed building retrofits, Golden Thread as-built accuracy, and LOD tolerances for UK refurbishment projects.
 - **Quick Win:** Fresh Counter-Angle to 'Scan to CAD vs Scan to BIM: Which Deliverable Do You Need?': Add real UK project tolerances, deliverable checklists, and turnaround benchmarks.
 - **Competitor Articles Triggering This:**
   - [Scan to CAD vs Scan to BIM: Which Deliverable Do You Need?](https://www.virtualbuildingstudio.com/blog/scan-to-cad-vs-scan-to-bim/) — *Virtual Building Studio* (2026-12-14)
@@ -55,9 +55,9 @@
 - **Active Competitors:** Archdraw Outsourcing, Tejjy Inc., United-BIM, Virtual Building Studio
 - **Target Audience:** Architectural Practice Directors, Project Architects, Interior Fit-Out Firms
 - **Suggested Blog Titles:**
-  - *Decision Guide: Scaling Revit Capacity Without Compromising QA (Tesla CAD UK Guide)*
+  - *Decision Guide: Scaling Revit Capacity Without Compromising QA (BIM & CAD Intelligence Guide)*
   - *How to Prepare a Clean CAD-to-BIM Brief (With Sample Checklist) for UK & Global AEC Projects*
-- **Differentiation Angle (Tesla CAD UK):** Address UK architecture practices facing capacity crunches—comparing in-house vs. dedicated UK-aligned Revit/CAD pods with strict NDA & ISO 19650 CDE workflows.
+- **Differentiation Angle (BIM & CAD Intelligence):** Address UK architecture practices facing capacity crunches—comparing in-house vs. dedicated UK-aligned Revit/CAD pods with strict NDA & ISO 19650 CDE workflows.
 - **Quick Win:** Fresh Counter-Angle to 'Revit Drafting vs. Modeling: Key Differences for Architects': Add real UK project tolerances, deliverable checklists, and turnaround benchmarks.
 - **Competitor Articles Triggering This:**
   - [Revit Drafting vs. Modeling: Key Differences for Architects](https://www.virtualbuildingstudio.com/blog/revit-drafting-vs-modeling/) — *Virtual Building Studio* (2026-12-11)
@@ -70,9 +70,9 @@
 - **Active Competitors:** BIM Services (bimservices.net)
 - **Target Audience:** Structural Engineers, Steel Fabricators, Timber/LGS Manufacturers
 - **Suggested Blog Titles:**
-  - *LOD 300 vs LOD 400 Fabrication Readiness Breakdown (Tesla CAD UK Guide)*
+  - *LOD 300 vs LOD 400 Fabrication Readiness Breakdown (BIM & CAD Intelligence Guide)*
   - *Revit-to-Tekla Interoperability Best Practices for UK & Global AEC Projects*
-- **Differentiation Angle (Tesla CAD UK):** Align with Eurocode / BS standards, CE/UKCA steel fabrication deliverables, and architectural-to-structural BIM handoffs.
+- **Differentiation Angle (BIM & CAD Intelligence):** Align with Eurocode / BS standards, CE/UKCA steel fabrication deliverables, and architectural-to-structural BIM handoffs.
 - **Quick Win:** Fresh Counter-Angle to 'AutoCAD Architecture vs Revit: 9 Key Differences Architects Should Kno': Add real UK project tolerances, deliverable checklists, and turnaround benchmarks.
 - **Competitor Articles Triggering This:**
   - [AutoCAD Architecture vs Revit: 9 Key Differences Architects Should Know](https://bimservices.net/blog/autocad-architecture-vs-revit-choosing-the-right-tool-for-your-architectural-design/) — *BIM Services (bimservices.net)* (2026-12-11)
@@ -82,9 +82,9 @@
 - **Active Competitors:** United-BIM
 - **Target Audience:** Hyperscale Developers, Mission-Critical MEP Engineers, Design-Build Firms
 - **Suggested Blog Titles:**
-  - *Mission-Critical BIM Coordination Guide (Tesla CAD UK Guide)*
+  - *Mission-Critical BIM Coordination Guide (BIM & CAD Intelligence Guide)*
   - *LOD 400 MEP Prefab Strategy for High-Density Facilities for UK & Global AEC Projects*
-- **Differentiation Angle (Tesla CAD UK):** Connect to UK/European hyperscale data center expansion, NHS/healthcare modular MEP, and high-density cooling/power coordination.
+- **Differentiation Angle (BIM & CAD Intelligence):** Connect to UK/European hyperscale data center expansion, NHS/healthcare modular MEP, and high-density cooling/power coordination.
 - **Quick Win:** Fresh Counter-Angle to 'Data Center Layout and Floor Plan: White Space, Aisles and Rack Layout': Add real UK project tolerances, deliverable checklists, and turnaround benchmarks.
 - **Competitor Articles Triggering This:**
   - [Data Center Layout and Floor Plan: White Space, Aisles and Rack Layout](https://www.united-bim.com/blog/data-center-layout-floor-plan/) — *United-BIM* (2026-12-11)
@@ -94,9 +94,9 @@
 - **Active Competitors:** BIM Services (bimservices.net)
 - **Target Audience:** BIM Leads, Sustainability Consultants, Public-Sector Bidders
 - **Suggested Blog Titles:**
-  - *Practical ISO 19650 BEP Walkthrough for Subcontractors (Tesla CAD UK Guide)*
+  - *Practical ISO 19650 BEP Walkthrough for Subcontractors (BIM & CAD Intelligence Guide)*
   - *Using BIM Quantities for Early-Stage Embodied Carbon Checks for UK & Global AEC Projects*
-- **Differentiation Angle (Tesla CAD UK):** Emphasize embodied carbon tracking in BIM, PAS 2080 / Net Zero targets, OpenBIM IFC4, and practical BEP templates for UK tenders.
+- **Differentiation Angle (BIM & CAD Intelligence):** Emphasize embodied carbon tracking in BIM, PAS 2080 / Net Zero targets, OpenBIM IFC4, and practical BEP templates for UK tenders.
 - **Quick Win:** Fresh Counter-Angle to 'BIM and Information Management: What ISO 19650 Means': Add real UK project tolerances, deliverable checklists, and turnaround benchmarks.
 - **Competitor Articles Triggering This:**
   - [BIM and Information Management: What ISO 19650 Means](https://bimservices.net/blog/bim-information-management-iso-19650/) — *BIM Services (bimservices.net)* (2026-12-09)
@@ -105,9 +105,9 @@
 - **Active Competitors:** MaRS BIM Solutions
 - **Target Audience:** BIM Managers, Architectural Technologists, Design Leads
 - **Suggested Blog Titles:**
-  - *Practical Automation Workflows (Where AI Helps vs. Where Human QA Wins) (Tesla CAD UK Guide)*
+  - *Practical Automation Workflows (Where AI Helps vs. Where Human QA Wins) (BIM & CAD Intelligence Guide)*
   - *Top Dynamo Scripts for Revit QA & Sheet Setup for UK & Global AEC Projects*
-- **Differentiation Angle (Tesla CAD UK):** Show practical human-in-the-loop Dynamo/Revit automation workflows that save drafting hours without compromising ISO 19650 QA.
+- **Differentiation Angle (BIM & CAD Intelligence):** Show practical human-in-the-loop Dynamo/Revit automation workflows that save drafting hours without compromising ISO 19650 QA.
 - **Quick Win:** Fresh Counter-Angle to 'Why BIM Is the Backbone of AI-Era Data Center Construction?': Add real UK project tolerances, deliverable checklists, and turnaround benchmarks.
 - **Competitor Articles Triggering This:**
   - [Why BIM Is the Backbone of AI-Era Data Center Construction?](https://www.marsbim.com/why-bim-is-the-backbone-of-ai-era-data-center-construction/) — *MaRS BIM Solutions* (2026-11-30)

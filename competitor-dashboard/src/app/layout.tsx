@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Competitor Topic Intelligence | Tesla CAD UK",
+  title: "Competitor Topic Intelligence",
   description: "Internal competitor blog monitor and topic intelligence dashboard.",
   robots: {
     index: false,

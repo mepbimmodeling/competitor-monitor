@@ -1,6 +1,6 @@
 # Competitor Blog & Topic Monitor
 
-Tracks your BIM/CAD competitors' latest published blogs, detects newly published posts on every run, and generates prioritized topic suggestions tailored to **Tesla CAD UK**.
+Tracks your BIM/CAD competitors' latest published blogs, detects newly published posts on every run, and generates prioritized topic suggestions tailored to your team.
 
 ## Quick Start
 
