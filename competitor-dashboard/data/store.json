@@ -1,0 +1,1368 @@
+{
+  "target_company": {
+    "name": "Tesla CAD UK",
+    "website": "https://www.teslacad.co.uk/",
+    "focus_markets": [
+      "UK",
+      "Europe",
+      "US",
+      "Global"
+    ],
+    "core_services": [
+      "Architectural BIM Services",
+      "Structural BIM & Steel Detailing",
+      "MEP BIM Coordination & Clash Detection",
+      "Scan to BIM / Point Cloud to Revit",
+      "CAD Drafting & 2D to 3D Conversion",
+      "Revit Family Creation & Shop Drawings"
+    ],
+    "differentiators": [
+      "ISO 19650 & UK RIBA Plan of Work alignment",
+      "UK Building Safety Act / Golden Thread compliance",
+      "Constructability & LOD 300-500 fabrication readiness",
+      "Fast turnaround for UK & international AEC firms"
+    ]
+  },
+  "competitors": [
+    {
+      "id": "bimservices_net",
+      "name": "BIM Services (bimservices.net)",
+      "site_url": "https://bimservices.net/",
+      "feed_url": "https://bimservices.net/feed/",
+      "sitemap_url": "https://bimservices.net/sitemap_index.xml",
+      "blog_url": "https://bimservices.net/",
+      "linkedin_url": "https://www.linkedin.com/company/bim-services-llc/",
+      "enabled": true,
+      "last_scanned_at": "2026-12-15T09:38:19Z",
+      "last_error": null
+    },
+    {
+      "id": "united_bim",
+      "name": "United-BIM",
+      "site_url": "https://www.united-bim.com/",
+      "feed_url": "https://www.united-bim.com/feed/",
+      "sitemap_url": "https://www.united-bim.com/sitemap_index.xml",
+      "blog_url": "https://www.united-bim.com/blog/",
+      "linkedin_url": "https://www.linkedin.com/company/united-bim/",
+      "enabled": true,
+      "last_scanned_at": "2026-12-15T09:38:19Z",
+      "last_error": null
+    },
+    {
+      "id": "bim_services_us",
+      "name": "BIM Services US",
+      "site_url": "https://bim-services.us/",
+      "feed_url": "https://bim-services.us/feed/",
+      "sitemap_url": "https://bim-services.us/sitemap_index.xml",
+      "blog_url": "https://bim-services.us/blog/",
+      "linkedin_url": "https://www.linkedin.com/company/eagle-bim/",
+      "enabled": true,
+      "last_scanned_at": "2026-12-15T09:38:19Z",
+      "last_error": null
+    },
+    {
+      "id": "archdraw",
+      "name": "Archdraw Outsourcing",
+      "site_url": "https://www.archdrawoutsourcing.com/",
+      "feed_url": "https://www.archdrawoutsourcing.com/blogs/feed/",
+      "sitemap_url": "https://www.archdrawoutsourcing.com/sitemap.xml",
+      "blog_url": "https://www.archdrawoutsourcing.com/blogs/",
+      "linkedin_url": "https://www.linkedin.com/company/archdraw/",
+      "enabled": true,
+      "last_scanned_at": "2026-12-15T09:38:19Z",
+      "last_error": null
+    },
+    {
+      "id": "marsbim",
+      "name": "MaRS BIM Solutions",
+      "site_url": "https://www.marsbim.com/",
+      "feed_url": "https://www.marsbim.com/feed/",
+      "sitemap_url": "https://www.marsbim.com/sitemap_index.xml",
+      "blog_url": "https://www.marsbim.com/blog/",
+      "linkedin_url": "https://www.linkedin.com/company/mars-bim-solutions/",
+      "enabled": true,
+      "last_scanned_at": "2026-12-15T09:38:19Z",
+      "last_error": null
+    },
+    {
+      "id": "chudasama",
+      "name": "Chudasama Outsourcing",
+      "site_url": "https://www.chudasamaoutsourcing.com/",
+      "feed_url": "https://www.chudasamaoutsourcing.com/feed/",
+      "sitemap_url": "https://www.chudasamaoutsourcing.com/sitemap_index.xml",
+      "blog_url": "https://www.chudasamaoutsourcing.com/blog/",
+      "linkedin_url": "https://www.linkedin.com/company/chudasama-outsourcing-pvt-ltd/",
+      "enabled": true,
+      "last_scanned_at": "2026-12-15T09:38:19Z",
+      "last_error": null
+    },
+    {
+      "id": "virtual_building_studio",
+      "name": "Virtual Building Studio",
+      "site_url": "https://www.virtualbuildingstudio.com/",
+      "feed_url": null,
+      "sitemap_url": "https://www.virtualbuildingstudio.com/sitemap.xml",
+      "blog_url": "https://www.virtualbuildingstudio.com/blog/",
+      "article_url_contains": "/blog/",
+      "linkedin_url": "https://www.linkedin.com/company/virtual-building-studio-inc/",
+      "enabled": true,
+      "last_scanned_at": "2026-12-15T09:38:19Z",
+      "last_error": null
+    },
+    {
+      "id": "tejjy",
+      "name": "Tejjy Inc.",
+      "site_url": "https://www.tejjy.com/",
+      "feed_url": "https://www.tejjy.com/feed/",
+      "sitemap_url": "https://www.tejjy.com/sitemap_index.xml",
+      "blog_url": "https://www.tejjy.com/blog/",
+      "linkedin_url": "https://www.linkedin.com/company/tejjyengineering/",
+      "enabled": true,
+      "last_scanned_at": "2026-12-15T09:38:19Z",
+      "last_error": null
+    }
+  ],
+  "articles": [
+    {
+      "url": "https://bimservices.net/blog/how-is-bim-used-in-construction-management/",
+      "competitor_id": "bimservices_net",
+      "competitor_name": "BIM Services (bimservices.net)",
+      "title": "BIM Used in Construction Management: 9 Practical Applications",
+      "published_at": "2026-12-14T03:56:26Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "Uncategorized"
+      ],
+      "summary": "Your mechanical crew is ready to hang ductwork on Level 3. On site, they find a deeper beam than their drawing showed and a cable tray in the remaining space. Work stops, an RFI goes out, and the schedule absorbs the delay. BIM used in construction management helps teams find problems like this earlier. It […]",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://bimservices.net/blog/what-is-bim-in-construction-an-in-depth-guide/",
+      "competitor_id": "bimservices_net",
+      "competitor_name": "BIM Services (bimservices.net)",
+      "title": "What Is BIM Model in Construction? A Complete Guide",
+      "published_at": "2026-12-14T03:48:26Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "Uncategorized"
+      ],
+      "summary": "An architect lowers a ceiling, but the mechanical drawings don’t catch up. The installer then finds that the ductwork, sprinkler main and cable tray no longer fit. Each drawing looked reasonable on its own, yet the information behind them had drifted apart. BIM in construction addresses this gap. Building Information Modeling (BIM) is a process […]",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.virtualbuildingstudio.com/blog/scan-to-cad-vs-scan-to-bim/",
+      "competitor_id": "virtual_building_studio",
+      "competitor_name": "Virtual Building Studio",
+      "title": "Scan to CAD vs Scan to BIM: Which Deliverable Do You Need?",
+      "published_at": "2026-12-14T00:00:00Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "sitemap+blog",
+      "categories": [],
+      "summary": "Compare Scan to CAD and Scan to BIM by cost, LOD, timeline, and use case. Find the right deliverable for your renovation project.",
+      "topic_cluster": "Scan to BIM & Point Cloud",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.united-bim.com/blog/data-center-layout-floor-plan/",
+      "competitor_id": "united_bim",
+      "competitor_name": "United-BIM",
+      "title": "Data Center Layout and Floor Plan: White Space, Aisles and Rack Layout",
+      "published_at": "2026-12-11T16:25:15Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "Data Center BIM"
+      ],
+      "summary": "",
+      "topic_cluster": "Data Centers, Healthcare & Mission-Critical BIM",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://bimservices.net/blog/bim-model-relationships-in-construction/",
+      "competitor_id": "bimservices_net",
+      "competitor_name": "BIM Services (bimservices.net)",
+      "title": "Beyond 3D Geometry: Why BIM Model Relationships Matter in Construction",
+      "published_at": "2026-12-11T05:12:30Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "Uncategorized"
+      ],
+      "summary": "A model can look flawless on screen and still cause trouble on site. BIM model relationships, the links between elements, systems, spaces and data, separate a convincing picture from a dependable construction resource. That is why they belong in the scope of professional BIM services from the start. Building Information Modeling in construction has always […]",
+      "topic_cluster": "General BIM & AEC Insights",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://bimservices.net/blog/autocad-architecture-vs-revit-choosing-the-right-tool-for-your-architectural-design/",
+      "competitor_id": "bimservices_net",
+      "competitor_name": "BIM Services (bimservices.net)",
+      "title": "AutoCAD Architecture vs Revit: 9 Key Differences Architects Should Know",
+      "published_at": "2026-12-11T03:34:28Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "Uncategorized"
+      ],
+      "summary": "A client moves a stair core two weeks before the construction set is due. Plans, sections, door schedules and the structural consultant’s background now all need to agree. How much of that updates automatically, and how much your team checks by hand, is the real question behind AutoCAD Architecture vs Revit. One places intelligent objects […]",
+      "topic_cluster": "Structural BIM, Steel Detailing & Fabrication",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.virtualbuildingstudio.com/blog/revit-drafting-vs-modeling/",
+      "competitor_id": "virtual_building_studio",
+      "competitor_name": "Virtual Building Studio",
+      "title": "Revit Drafting vs. Modeling: Key Differences for Architects",
+      "published_at": "2026-12-11T00:00:00Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "sitemap+blog",
+      "categories": [],
+      "summary": "Revit drafting vs Revit modeling explained. Learn which tasks to outsource, which to keep in-house, and how to pick the right Revit partner.",
+      "topic_cluster": "CAD to BIM, Construction Docs & Outsourcing",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://bimservices.net/blog/unveiling-the-world-of-bim-modelers-shaping-the-future-of-construction/",
+      "competitor_id": "bimservices_net",
+      "competitor_name": "BIM Services (bimservices.net)",
+      "title": "What Does a BIM Modeler Do? Roles, Skills and Responsibilities",
+      "published_at": "2026-12-10T03:27:18Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "Uncategorized"
+      ],
+      "summary": "The duct passes directly through a steel beam, and no BIM Modeler has identified this problem before the installer gets on the lift. The crew now has to wait, an RFI is issued, and the schedule is delayed. It is due to the fact that Modelers assist in identifying such problems at an earlier stage, […]",
+      "topic_cluster": "Structural BIM, Steel Detailing & Fabrication",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://bimservices.net/blog/streamlining-construction-excellence-with-bim-coordination-services-in-boston/",
+      "competitor_id": "bimservices_net",
+      "competitor_name": "BIM Services (bimservices.net)",
+      "title": "BIM Coordination Services in Boston: Improving Construction Accuracy",
+      "published_at": "2026-12-10T03:23:20Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "Uncategorized"
+      ],
+      "summary": "A duct that clears the drawings can still hit a beam on site. In Boston, where hospitals, laboratories, mixed-use towers and century-old buildings pack more services into tight spaces, that mistake is hard to absorb. BIM Coordination Services in Boston help project teams test architectural, structural and MEPF (mechanical, electrical, plumbing and fire protection) designs […]",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.virtualbuildingstudio.com/blog/revit-sloped-pipe-modeling/",
+      "competitor_id": "virtual_building_studio",
+      "competitor_name": "Virtual Building Studio",
+      "title": "How to Model Sloped Pipes in Revit for Sanitary Drainage",
+      "published_at": "2026-12-10T00:00:00Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "sitemap+blog",
+      "categories": [],
+      "summary": "Sloped pipe modeling in Revit starts with code-compliant slopes and true invert elevations. Learn to prevent backfalls, trapped connections, and clashes.",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://bimservices.net/blog/bim-information-management-iso-19650/",
+      "competitor_id": "bimservices_net",
+      "competitor_name": "BIM Services (bimservices.net)",
+      "title": "BIM and Information Management: What ISO 19650 Means",
+      "published_at": "2026-12-09T06:00:42Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "Uncategorized"
+      ],
+      "summary": "You may have seen the claim online: “BIM is dead, now it’s IM.” It makes a punchy headline, but it misses the point. The real conversation is about BIM information management: how project teams organise, share and keep the information behind every building model. For anyone using BIM services, this shift matters. Here is what […]",
+      "topic_cluster": "Standards, Compliance & Sustainability",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://bimservices.net/blog/bim-collaborate-pro-vs-bim-collaborate-choosing-the-right-autodesk-bim-360-solution/",
+      "competitor_id": "bimservices_net",
+      "competitor_name": "BIM Services (bimservices.net)",
+      "title": "BIM Collaborate Pro vs BIM Collaborate: 7 Key Differences Explained",
+      "published_at": "2026-12-09T03:16:21Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "Uncategorized"
+      ],
+      "summary": "BIM Collaborate Pro vs BIM Collaborate comes down to one question: do your people only review and coordinate models, or do they also co-author them in the cloud? Autodesk positions Collaborate for reviewers and non-authoring contributors, and Pro as the same toolset plus cloud co-authoring for Revit, Civil 3D and Plant 3D. Both include model […]",
+      "topic_cluster": "General BIM & AEC Insights",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.virtualbuildingstudio.com/blog/architectural-bim-provider-guide/",
+      "competitor_id": "virtual_building_studio",
+      "competitor_name": "Virtual Building Studio",
+      "title": "How to Choose the Best Architectural BIM Provider",
+      "published_at": "2026-12-09T00:00:00Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "sitemap+blog",
+      "categories": [],
+      "summary": "Choosing an architectural BIM services provider? Ask these 10 questions on experience, LOD, QA/QC, security, and pricing before you sign.",
+      "topic_cluster": "General BIM & AEC Insights",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.virtualbuildingstudio.com/blog/scan-to-bim-data-center-retrofits/",
+      "competitor_id": "virtual_building_studio",
+      "competitor_name": "Virtual Building Studio",
+      "title": "Scan to BIM for Data Center Retrofits | Without Downtime",
+      "published_at": "2026-12-08T00:00:00Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "sitemap+blog",
+      "categories": [],
+      "summary": "See how Scan to BIM helps contractors add data center capacity in live halls without downtime. Covers workflow, LOD levels, risks and partner tips.",
+      "topic_cluster": "Scan to BIM & Point Cloud",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.virtualbuildingstudio.com/blog/high-performance-parametric-mep-revit-families/",
+      "competitor_id": "virtual_building_studio",
+      "competitor_name": "Virtual Building Studio",
+      "title": "Build Parametric MEP Revit Families Without File Bloat",
+      "published_at": "2026-12-07T00:00:00Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "sitemap+blog",
+      "categories": [],
+      "summary": "Learn how to build parametric MEP Revit families without file bloat. Get modeling tips, performance tests, and a QA checklist for your BIM team.",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.united-bim.com/blog/adaptive-reuse-architecture-scan-to-bim/",
+      "competitor_id": "united_bim",
+      "competitor_name": "United-BIM",
+      "title": "Adaptive Reuse Architecture: How Scan to BIM Supports Converting Existing Buildings",
+      "published_at": "2026-12-05T10:37:30Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "Architectural BIM",
+        "Scan to BIM",
+        "3d laser scanning",
+        "adaptive reuse",
+        "adaptive reuse architecture",
+        "change of occupancy",
+        "existing conditions model",
+        "historic tax credit",
+        "office to residential conversion"
+      ],
+      "summary": "",
+      "topic_cluster": "Scan to BIM & Point Cloud",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.virtualbuildingstudio.com/blog/as-built-services-california/",
+      "competitor_id": "virtual_building_studio",
+      "competitor_name": "Virtual Building Studio",
+      "title": "As-Built Services in California: A Complete Documentation Guide",
+      "published_at": "2026-12-04T00:00:00Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "sitemap+blog",
+      "categories": [],
+      "summary": "Explore as-built services in California. See deliverables, 2026 cost drivers, laser scanning workflows, and how to pick a provider before remodeling.",
+      "topic_cluster": "Scan to BIM & Point Cloud",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.tejjy.com/as-built-drawings-cost/",
+      "competitor_id": "tejjy",
+      "competitor_name": "Tejjy Inc.",
+      "title": "As-Built Drawings Cost: What Affects Pricing & What to Expect",
+      "published_at": "2026-12-03T06:58:57Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "As-Built Services"
+      ],
+      "summary": "How much do as-built drawings cost? As-built drawing cost varies with building size, layout complexity, level of detail, deliverable format and capture method. It is most often quoted per square foot, and the high end of published ranges runs several times the low end. Simple residential floor plans in 2D CAD sit at the low end. Occupied commercial and healthcare buildings…",
+      "topic_cluster": "Scan to BIM & Point Cloud",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.united-bim.com/blog/data-center-design-to-construction/",
+      "competitor_id": "united_bim",
+      "competitor_name": "United-BIM",
+      "title": "Data Center Design to Construction: Phases, Deliverables and Where BIM Fits",
+      "published_at": "2026-12-02T16:03:17Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "Construction",
+        "Data Center BIM",
+        "Clash detection",
+        "Clash Detection Services",
+        "Data Center Design",
+        "Data Center Design Construction Management",
+        "Data Center Design to Construction",
+        "SD DD and CD in Constructtion"
+      ],
+      "summary": "",
+      "topic_cluster": "Data Centers, Healthcare & Mission-Critical BIM",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.virtualbuildingstudio.com/blog/design-development-vs-construction-documents/",
+      "competitor_id": "virtual_building_studio",
+      "competitor_name": "Virtual Building Studio",
+      "title": "Design Development vs Construction Documents Explained",
+      "published_at": "2026-12-02T00:00:00Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "sitemap+blog",
+      "categories": [],
+      "summary": "Architectural documentation vs design development, explained. Learn what to lock in DD, what belongs in CDs, and how to keep late changes from eating your fee",
+      "topic_cluster": "General BIM & AEC Insights",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.tejjy.com/what-are-as-built-drawings-explained/",
+      "competitor_id": "tejjy",
+      "competitor_name": "Tejjy Inc.",
+      "title": "What Are As-Built Drawings and Why They Matter",
+      "published_at": "2026-12-01T05:29:57Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "As-Built Services"
+      ],
+      "summary": "Why the gap between plan and reality exists Construction documents define design intent, but they cannot anticipate every condition a project team encounters in the field. Structural members arrive at slightly different elevations than modeled, and ductwork and piping are rerouted to suit. RFIs resolve conflicts by relocating doors, openings and equipment. Long-lead items are…",
+      "topic_cluster": "Scan to BIM & Point Cloud",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.marsbim.com/why-bim-is-the-backbone-of-ai-era-data-center-construction/",
+      "competitor_id": "marsbim",
+      "competitor_name": "MaRS BIM Solutions",
+      "title": "Why BIM Is the Backbone of AI-Era Data Center Construction?",
+      "published_at": "2026-11-30T06:48:09Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM"
+      ],
+      "summary": "AI has changed what a data center is. Facilities once designed around air-cooled racks drawing a few kilowatts are now being built for GPU clusters that need many times that power, cooled by liquid instead of air, and delivered on schedules that leave almost no room for rework. The International Energy Agency projects that global […] The post Why BIM Is the Backbone of AI-Era…",
+      "topic_cluster": "AI, Automation & Dynamo in BIM",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.united-bim.com/blog/cut-sheets-in-construction/",
+      "competitor_id": "united_bim",
+      "competitor_name": "United-BIM",
+      "title": "Cut Sheets in Construction: What They Include, How to Review Them, and How They Feed BIM",
+      "published_at": "2026-11-27T11:36:43Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM",
+        "Construction"
+      ],
+      "summary": "",
+      "topic_cluster": "General BIM & AEC Insights",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.united-bim.com/blog/what-is-architectural-drafting/",
+      "competitor_id": "united_bim",
+      "competitor_name": "United-BIM",
+      "title": "What Is Architectural Drafting? Types, Process and CAD vs BIM",
+      "published_at": "2026-11-25T16:30:42Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "Architectural Drafting",
+        "Architecture",
+        "Architectural BIM",
+        "Architectural Drafting Services"
+      ],
+      "summary": "",
+      "topic_cluster": "CAD to BIM, Construction Docs & Outsourcing",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.united-bim.com/blog/coordination-drawings/",
+      "competitor_id": "united_bim",
+      "competitor_name": "United-BIM",
+      "title": "Coordination Drawings in Construction: What They Are and How BIM Produces Them",
+      "published_at": "2026-11-20T16:51:17Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM",
+        "BIM Coordination",
+        "Coordination Drawings"
+      ],
+      "summary": "",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.chudasamaoutsourcing.com/pdf-to-bim-conversion-in-revit/",
+      "competitor_id": "chudasama",
+      "competitor_name": "Chudasama Outsourcing",
+      "title": "Step-by-Step Guide: How to Convert 2D PDF to 3D BIM Model in Revit 2026",
+      "published_at": "2026-11-20T07:00:54Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Services"
+      ],
+      "summary": "In most US renovation projects, the first information that reaches the BIM team is a folder of old or traditional PDF sheets.",
+      "topic_cluster": "General BIM & AEC Insights",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.united-bim.com/blog/ff-e-in-construction-drawings-revit-families",
+      "competitor_id": "united_bim",
+      "competitor_name": "United-BIM",
+      "title": "FF&E in Construction: What It Includes, FF&E Drawings and Revit Families",
+      "published_at": "2026-11-18T15:48:13Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "Construction",
+        "Revit Family",
+        "BIM Content Creation",
+        "Common FF&E mistakes",
+        "FF&E",
+        "FF&E Drawings",
+        "FF&E package checklist",
+        "Hospitality BIM",
+        "Revit families",
+        "Revit FF&E families",
+        "Revit Furniture Families"
+      ],
+      "summary": "",
+      "topic_cluster": "CAD to BIM, Construction Docs & Outsourcing",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.united-bim.com/blog/factors-affecting-scan-to-bim-accuracy/",
+      "competitor_id": "united_bim",
+      "competitor_name": "United-BIM",
+      "title": "6 Factors That Affect Scan to BIM Accuracy",
+      "published_at": "2026-11-13T16:11:31Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "Scan to BIM",
+        "Factors That Affect Scan to BIM Accuracy",
+        "Scan to BIM Accuracy"
+      ],
+      "summary": "",
+      "topic_cluster": "Scan to BIM & Point Cloud",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.archdrawoutsourcing.com/blogs/level-of-development-lod-in-bim/",
+      "competitor_id": "archdraw",
+      "competitor_name": "Archdraw Outsourcing",
+      "title": "Level of Development (LOD) in BIM: A Complete Guide 2026",
+      "published_at": "2026-11-06T12:10:34Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Modeling"
+      ],
+      "summary": "At Archdraw Outsourcing, our BIM Modeling Services follow clearly defined LOD standards to deliver reliable, coordinated, and project-ready BIM models that support every stage of project execution. The post Level of Development (LOD) in BIM: A Complete Guide 2026 appeared first on Archdraw Outsourcing Blog .",
+      "topic_cluster": "General BIM & AEC Insights",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.tejjy.com/mep-coordination-guide/",
+      "competitor_id": "tejjy",
+      "competitor_name": "Tejjy Inc.",
+      "title": "MEP Coordination for General Contractors & Building Owners",
+      "published_at": "2026-11-05T05:59:07Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "MEP Services"
+      ],
+      "summary": "What Is MEP Coordination? MEP coordination is the process that fits mechanical, electrical, plumbing, and fire protection systems into one building without conflict. Trades federate their models, run clash detection, and resolve issues in weekly cycles until each zone is signed off for shop drawings. Routing problems get solved on screen, not in the ceiling. Most coordination…",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.archdrawoutsourcing.com/blogs/top-bim-service-providers-usa/",
+      "competitor_id": "archdraw",
+      "competitor_name": "Archdraw Outsourcing",
+      "title": "Top 10 BIM Service Providers in the USA for 2026 | Compare BIM Companies",
+      "published_at": "2026-10-27T11:12:17Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "Scan to BIM"
+      ],
+      "summary": "Compare the top 10 BIM service providers in the USA for 2026. See their VDC strength, project experience, pricing models and how to pick the right BIM partner. The post Top 10 BIM Service Providers in the USA for 2026 | Compare BIM Companies appeared first on Archdraw Outsourcing Blog .",
+      "topic_cluster": "Scan to BIM & Point Cloud",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.chudasamaoutsourcing.com/glazing-shop-drawings-guide/",
+      "competitor_id": "chudasama",
+      "competitor_name": "Chudasama Outsourcing",
+      "title": "Glazing Shop Drawings for U.S. Construction Projects: Requirements, Details, and Coordination",
+      "published_at": "2026-10-23T12:36:13Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "Shop Drawings Services"
+      ],
+      "summary": "This guide explains what glazing shop drawings include, the main system types, how review works, what they cost, and how to pick the right drafting partner for U.S. projects.",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.tejjy.com/scan-to-bim-rfp-guide/",
+      "competitor_id": "tejjy",
+      "competitor_name": "Tejjy Inc.",
+      "title": "How to Scope a Scan-to-BIM RFP So Every Bidder Prices the Same Deliverable",
+      "published_at": "2026-10-23T11:30:16Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "3d laser scanning",
+        "BIM Service",
+        "Uncategorized"
+      ],
+      "summary": "Why Do Scan-to-BIM RFP Bids Rarely Compare? A strong Scan-to-BIM RFP turns a vague request into a measurable scope of work. It tells every bidder what must be scanned, modeled, verified, delivered, and excluded, so proposals reflect the same deliverable instead of different assumptions. Clear scope also protects the project team from rework, schedule disputes, and BIM files…",
+      "topic_cluster": "Scan to BIM & Point Cloud",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.archdrawoutsourcing.com/blogs/bim-outsourcing-us-architecture-firms/",
+      "competitor_id": "archdraw",
+      "competitor_name": "Archdraw Outsourcing",
+      "title": "How US Architecture Firms Can Cut 60% Overhead Costs with BIM Outsourcing",
+      "published_at": "2026-10-13T06:26:22Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Modeling"
+      ],
+      "summary": "US architecture firms cut overhead up to 60% with BIM outsourcing. See 2026 rates, real cost math, overnight Revit delivery and code checks. The post How US Architecture Firms Can Cut 60% Overhead Costs with BIM Outsourcing appeared first on Archdraw Outsourcing Blog .",
+      "topic_cluster": "CAD to BIM, Construction Docs & Outsourcing",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.tejjy.com/school-renovation-as-built-survey/",
+      "competitor_id": "tejjy",
+      "competitor_name": "Tejjy Inc.",
+      "title": "School Renovation As-Built Surveys: Why Summer Projects Are Won or Lost in the Fall",
+      "published_at": "2026-10-08T10:56:34Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "3d laser scanning"
+      ],
+      "summary": "Why Summer Renovation Windows Leave No Room for Surprises School renovation as-built surveys give districts verified existing-condition data before design, bidding, and construction decisions get expensive. Risks involved in K-12 renovation planning can include missing data, no final set of drawings, budgets, phasing, procurement, etc. In older schools, undocumented changes…",
+      "topic_cluster": "Scan to BIM & Point Cloud",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.marsbim.com/bim-adoption-across-the-usa-which-states-are-leading-and-why/",
+      "competitor_id": "marsbim",
+      "competitor_name": "MaRS BIM Solutions",
+      "title": "BIM Adoption Across the USA: Which States Are Leading and Why?",
+      "published_at": "2026-09-29T07:05:38Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM"
+      ],
+      "summary": "The United States has no single national BIM mandate, so adoption is being driven state by state. In 2026 the clear leaders are Wisconsin, Texas, New York, Massachusetts, Pennsylvania, Utah, California and Florida, each for different reasons. If you design, build or own buildings and infrastructure in the US, where you work shapes how much […] The post BIM Adoption Across the…",
+      "topic_cluster": "General BIM & AEC Insights",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.marsbim.com/bim-for-houston-and-dallas-contractors-faster-coordination-fewer-change-orders/",
+      "competitor_id": "marsbim",
+      "competitor_name": "MaRS BIM Solutions",
+      "title": "BIM for Houston and Dallas Contractors: Faster Coordination, Fewer Change Orders",
+      "published_at": "2026-09-28T08:35:05Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM"
+      ],
+      "summary": "Houston and Dallas–Fort Worth are two of the busiest construction markets in the country, and that volume puts pressure on schedules, trades and budgets. Building Information Modeling (BIM) helps contractors coordinate trades before they reach the site and catch conflicts that would otherwise become change orders. This article looks at the market in both metros, […] The post…",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.chudasamaoutsourcing.com/convert-pdf-to-cad-drawing-dwg-dxf-guide/",
+      "competitor_id": "chudasama",
+      "competitor_name": "Chudasama Outsourcing",
+      "title": "How to Convert PDF to CAD Drawing (DWG/DXF) Guide 2026",
+      "published_at": "2026-09-25T09:02:40Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "CAD Services"
+      ],
+      "summary": "This guide on how to convert PDF to CAD drawing walks through AutoCAD PDF IMPORT steps, online converters, and professional DWG and DXF conversion services for architects and engineers.",
+      "topic_cluster": "General BIM & AEC Insights",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.archdrawoutsourcing.com/blogs/hvac-duct-shop-drawings-guide/",
+      "competitor_id": "archdraw",
+      "competitor_name": "Archdraw Outsourcing",
+      "title": "Complete Guide to HVAC Duct Shop Drawings & Services",
+      "published_at": "2026-09-23T11:00:52Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "AutoCad"
+      ],
+      "summary": "The HVAC duct shop drawings act as a guide that ensures a successful installation of heating, ventilation and air conditioning. These are technical reports which explain the difference between what… The post Complete Guide to HVAC Duct Shop Drawings & Services appeared first on Archdraw Outsourcing Blog .",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.archdrawoutsourcing.com/blogs/everything-guide-of-scan-to-bim/",
+      "competitor_id": "archdraw",
+      "competitor_name": "Archdraw Outsourcing",
+      "title": "A Complete Guide to Scan to BIM 2026: Everything You Need to Know!",
+      "published_at": "2026-09-10T10:56:40Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "Scan to BIM",
+        "scan to bim",
+        "scan to BIM conversion",
+        "Scan to BIM modeling"
+      ],
+      "summary": "A complete guide to Scan to BIM services covering the Scan to BIM process, workflow, LOD), cost factors, and how Archdraw Outsourcing helps deliver BIM solutions for your projects. The post A Complete Guide to Scan to BIM 2026: Everything You Need to Know! appeared first on Archdraw Outsourcing Blog .",
+      "topic_cluster": "Scan to BIM & Point Cloud",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.tejjy.com/constructability-review-vs-value-engineering/",
+      "competitor_id": "tejjy",
+      "competitor_name": "Tejjy Inc.",
+      "title": "Constructability Review vs. Value Engineering: Two Different Reviews, Two Different Jobs",
+      "published_at": "2026-09-08T13:07:16Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Engineering"
+      ],
+      "summary": "Constructability Review vs. Value Engineering: Quick Answer The construction industry has spent the better part of a decade investing in coordination on the assumption that a clean model is a buildable one. It isn’t, and the projects that keep discovering this in the field are the ones that never separated two distinct disciplines: Reviewing whether a design can be built…",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.tejjy.com/constructability-review-cost-rfi-reduction/",
+      "competitor_id": "tejjy",
+      "competitor_name": "Tejjy Inc.",
+      "title": "What a Constructability Review Actually Costs You to Skip: The RFI Math",
+      "published_at": "2026-08-24T05:26:29Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "Construction Management"
+      ],
+      "summary": "The Cost That Doesn’t Look Like a Cost A constructability review reads like a line item on a proposal. An RFI reads like routine paperwork, a question, an answer, a few days lost, nothing dramatic. That’s the wrong way to weigh them against each other. Run the actual math on what RFIs cost a project. The constructability review stops looking like an added expense and starts…",
+      "topic_cluster": "CAD to BIM, Construction Docs & Outsourcing",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.tejjy.com/electrical-bim-coordination-for-fabs/",
+      "competitor_id": "tejjy",
+      "competitor_name": "Tejjy Inc.",
+      "title": "Early Electrical BIM Coordination: What Separates an On-Time Fab from a Delayed One",
+      "published_at": "2026-08-19T05:45:46Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "Uncategorized"
+      ],
+      "summary": "Why Fab Schedules Break at the Electrical Scope On a semiconductor fab, electrical BIM coordination has to be locked before process piping, cleanroom, and mechanical trades finalize their routing. Switchgear and transformers carry the longest procurement lead times on the job. Once they’re ordered, their footprints and clearances are fixed, and every other system routes…",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://bim-services.us/top-architectural-firms-using-bim/?utm_source=rss&utm_medium=rss&utm_campaign=top-architectural-firms-using-bim",
+      "competitor_id": "bim_services_us",
+      "competitor_name": "BIM Services US",
+      "title": "Top 10 Architectural Firms Leveraging Advanced BIM Workflows (And How to Partner with Them)",
+      "published_at": "2026-06-18T22:00:39Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Services",
+        "architectural BIM outsourcing",
+        "landmark project engineering",
+        "large-scale Revit coordination",
+        "tier-1 VDC partners",
+        "top architectural firms using BIM"
+      ],
+      "summary": "The biggest names in architecture are not just design studios anymore. They are technology operations. When you look closely at the top architectural firms using BIM today, the differentiator is rarely a single signature building. It is the workflow behind hundreds of them: a disciplined model production system that turns ambitious geometry into buildable, coordinated, ……",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://bim-services.us/top-architectural-firms-using-bim/?utm_source=rss&",
+      "competitor_id": "bim_services_us",
+      "competitor_name": "BIM Services US",
+      "title": "Top 10 Architectural Firms Leveraging Advanced BIM Workflows (And How to Partner with Them)",
+      "published_at": "2026-06-18T22:00:39Z",
+      "discovered_at": "2026-12-15T09:38:19Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Services",
+        "architectural BIM outsourcing",
+        "landmark project engineering",
+        "large-scale Revit coordination",
+        "tier-1 VDC partners",
+        "top architectural firms using BIM"
+      ],
+      "summary": "The biggest names in architecture are not just design studios anymore. They are technology operations. When you look closely at the top architectural firms using BIM today, the differentiator is rarely a single signature building. It is the workflow behind hundreds of them: a disciplined model production system that turns ambitious geometry into buildable,…",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": true
+    },
+    {
+      "url": "https://bim-services.us/revit-family-creation-guide/?utm_source=rss&utm_medium=rss&utm_campaign=revit-family-creation-guide",
+      "competitor_id": "bim_services_us",
+      "competitor_name": "BIM Services US",
+      "title": "What Is Revit Family Creation? A Complete Guide for AEC Firms and Product Manufacturers",
+      "published_at": "2026-06-17T09:59:42Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Services",
+        "BIM content creation",
+        "BIM object creation",
+        "custom Revit families",
+        "manufacturer Revit content",
+        "parametric Revit families",
+        "Revit family creation",
+        "Revit Family Creation Services",
+        "Revit family library",
+        "shared parameters"
+      ],
+      "summary": "Most BIM problems come down to families. A federated model that runs slowly is usually a model carrying too many bloated families. A door schedule that reports wrong fire ratings is usually a door family with missing shared parameters. A coordination meeting where the architect’s window sill heights do not match the structural team’s opening … Continue reading What Is Revit…",
+      "topic_cluster": "CAD to BIM, Construction Docs & Outsourcing",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://bim-services.us/revit-family-creation-guide/?utm_source=rss&",
+      "competitor_id": "bim_services_us",
+      "competitor_name": "BIM Services US",
+      "title": "What Is Revit Family Creation? A Complete Guide for AEC Firms and Product Manufacturers",
+      "published_at": "2026-06-17T09:59:42Z",
+      "discovered_at": "2026-12-15T09:38:19Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Services",
+        "BIM content creation",
+        "BIM object creation",
+        "custom Revit families",
+        "manufacturer Revit content",
+        "parametric Revit families",
+        "Revit family creation",
+        "Revit Family Creation Services",
+        "Revit family library",
+        "shared parameters"
+      ],
+      "summary": "Most BIM problems come down to families. A federated model that runs slowly is usually a model carrying too many bloated families. A door schedule that reports wrong fire ratings is usually a door family with missing shared parameters. A coordination meeting where the architect’s window sill heights do not match the structural team’s opening … Continue…",
+      "topic_cluster": "CAD to BIM, Construction Docs & Outsourcing",
+      "is_new_in_last_run": true
+    },
+    {
+      "url": "https://bim-services.us/bim-coordination-mistakes/?utm_source=rss&utm_medium=rss&utm_campaign=bim-coordination-mistakes",
+      "competitor_id": "bim_services_us",
+      "competitor_name": "BIM Services US",
+      "title": "Common BIM Coordination Mistakes That Cost Construction Projects · Seven Failure Modes and How to Fix Them",
+      "published_at": "2026-06-16T18:48:55Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Services",
+        "BIM coordination mistakes",
+        "BIM coordination problems",
+        "BIM implementation mistakes",
+        "BIM project failures",
+        "BIM project risk",
+        "federated model errors",
+        "LOD mismatch issues",
+        "why BIM coordination fails"
+      ],
+      "summary": "BIM coordination mistakes rarely look catastrophic in the model. They look like a routing decision deferred to next week, a discipline that joins coordination late, a clash report with 600 open issues that nobody owns, a federated model that no longer matches what the trades are building. Each individual decision feels small. Together they account … Continue reading Common…",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://bim-services.us/bim-coordination-mistakes/?utm_source=rss&",
+      "competitor_id": "bim_services_us",
+      "competitor_name": "BIM Services US",
+      "title": "Common BIM Coordination Mistakes That Cost Construction Projects · Seven Failure Modes and How to Fix Them",
+      "published_at": "2026-06-16T18:48:55Z",
+      "discovered_at": "2026-12-15T09:38:19Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Services",
+        "BIM coordination mistakes",
+        "BIM coordination problems",
+        "BIM implementation mistakes",
+        "BIM project failures",
+        "BIM project risk",
+        "federated model errors",
+        "LOD mismatch issues",
+        "why BIM coordination fails"
+      ],
+      "summary": "BIM coordination mistakes rarely look catastrophic in the model. They look like a routing decision deferred to next week, a discipline that joins coordination late, a clash report with 600 open issues that nobody owns, a federated model that no longer matches what the trades are building. Each individual decision feels small. Together they account ……",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": true
+    },
+    {
+      "url": "https://www.marsbim.com/how-bim-outsourcing-solves-the-resource-scaling-problem-for-aec-firms/",
+      "competitor_id": "marsbim",
+      "competitor_name": "MaRS BIM Solutions",
+      "title": "How BIM Outsourcing Solves the Resource Scaling Problem for AEC Firms?",
+      "published_at": "2026-06-16T06:37:37Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM"
+      ],
+      "summary": "Your project pipeline grew. Your BIM capacity didn’t. That’s where the problem starts. When construction firms win more contracts but keep the same in-house BIM team size, coordinators get stretched, deadlines slip, and quality drops. This is the core challenge of fixed capacity versus variable workload that many AEC companies face today. The solution? BIM outsourcing…",
+      "topic_cluster": "General BIM & AEC Insights",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://bim-services.us/architectural-bim-services-guide/?utm_source=rss&utm_medium=rss&utm_campaign=architectural-bim-services-guide",
+      "competitor_id": "bim_services_us",
+      "competitor_name": "BIM Services US",
+      "title": "What Are Architectural BIM Services · The Complete Guide for Architecture Firms in 2026",
+      "published_at": "2026-06-11T17:37:30Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Services",
+        "3D rendering services",
+        "architectural 3D modeling",
+        "architectural BIM modeling",
+        "Architectural BIM Services",
+        "architectural drafting services",
+        "architectural Revit modeling",
+        "design documentation BIM",
+        "SD DD CD BIM"
+      ],
+      "summary": "Architecture firms used to draft. They had tables, parallel rules, lead holders, mylar, and a system for stacking 2D drawings until the building was completely described. The drafting era ended quietly over the last twenty years. What replaced it is something fundamentally different · a coordinated 3D model from which all drawings are extracted, with … Continue reading What…",
+      "topic_cluster": "CAD to BIM, Construction Docs & Outsourcing",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://bim-services.us/architectural-bim-services-guide/?utm_source=rss&",
+      "competitor_id": "bim_services_us",
+      "competitor_name": "BIM Services US",
+      "title": "What Are Architectural BIM Services · The Complete Guide for Architecture Firms in 2026",
+      "published_at": "2026-06-11T17:37:30Z",
+      "discovered_at": "2026-12-15T09:38:19Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Services",
+        "3D rendering services",
+        "architectural 3D modeling",
+        "architectural BIM modeling",
+        "Architectural BIM Services",
+        "architectural drafting services",
+        "architectural Revit modeling",
+        "design documentation BIM",
+        "SD DD CD BIM"
+      ],
+      "summary": "Architecture firms used to draft. They had tables, parallel rules, lead holders, mylar, and a system for stacking 2D drawings until the building was completely described. The drafting era ended quietly over the last twenty years. What replaced it is something fundamentally different · a coordinated 3D model from which all drawings are extracted, with ……",
+      "topic_cluster": "CAD to BIM, Construction Docs & Outsourcing",
+      "is_new_in_last_run": true
+    },
+    {
+      "url": "https://bim-services.us/shop-drawings-from-bim-lod-400-guide/?utm_source=rss&utm_medium=rss&utm_campaign=shop-drawings-from-bim-lod-400-guide",
+      "competitor_id": "bim_services_us",
+      "competitor_name": "BIM Services US",
+      "title": "Shop Drawings From BIM Models · The Complete Guide to LOD 400 Fabrication-Ready Drawings",
+      "published_at": "2026-06-10T17:53:26Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Services",
+        "BIM shop drawings",
+        "fabrication-ready drawings",
+        "LOD 400 shop drawings",
+        "MEP shop drawings",
+        "Revit shop drawings",
+        "shop drawing review process",
+        "shop drawings from BIM",
+        "structural shop drawings"
+      ],
+      "summary": "Construction drawings tell trades what to build. Shop drawings tell the shop how to build it. For years, the industry produced those fabrication drawings by redrafting the engineer’s plans into trade-specific 2D sheets. Today, shop drawings from BIM replace that redrafting work by extracting fabrication-ready content directly from a coordinated, federated BIM model. This…",
+      "topic_cluster": "Structural BIM, Steel Detailing & Fabrication",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://bim-services.us/shop-drawings-from-bim-lod-400-guide/?utm_source=rss&",
+      "competitor_id": "bim_services_us",
+      "competitor_name": "BIM Services US",
+      "title": "Shop Drawings From BIM Models · The Complete Guide to LOD 400 Fabrication-Ready Drawings",
+      "published_at": "2026-06-10T17:53:26Z",
+      "discovered_at": "2026-12-15T09:38:19Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Services",
+        "BIM shop drawings",
+        "fabrication-ready drawings",
+        "LOD 400 shop drawings",
+        "MEP shop drawings",
+        "Revit shop drawings",
+        "shop drawing review process",
+        "shop drawings from BIM",
+        "structural shop drawings"
+      ],
+      "summary": "Construction drawings tell trades what to build. Shop drawings tell the shop how to build it. For years, the industry produced those fabrication drawings by redrafting the engineer’s plans into trade-specific 2D sheets. Today, shop drawings from BIM replace that redrafting work by extracting fabrication-ready content directly from a coordinated, federated…",
+      "topic_cluster": "Structural BIM, Steel Detailing & Fabrication",
+      "is_new_in_last_run": true
+    },
+    {
+      "url": "https://bim-services.us/bim-level-of-development/?utm_source=rss&utm_medium=rss&utm_campaign=bim-level-of-development",
+      "competitor_id": "bim_services_us",
+      "competitor_name": "BIM Services US",
+      "title": "BIM Level of Development",
+      "published_at": "2026-06-08T19:14:57Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Services",
+        "AIA LOD standard",
+        "BIM level of development",
+        "BIM LOD specification",
+        "level of development BIM",
+        "LOD 100 200 300 400 500",
+        "LOD definition",
+        "LOD in BIM"
+      ],
+      "summary": "LOD 100, 200, 300, 350, 400, 500 Explained — The Complete Guide for 2026 BIM level of development (LOD) is a standardized framework that describes how completely and reliably a model element has been developed at each stage of design and construction. The framework defines six standard levels: LOD 100 (conceptual mass), LOD 200 (approximate … Continue reading BIM Level of…",
+      "topic_cluster": "General BIM & AEC Insights",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://bim-services.us/bim-level-of-development/?utm_source=rss&",
+      "competitor_id": "bim_services_us",
+      "competitor_name": "BIM Services US",
+      "title": "BIM Level of Development",
+      "published_at": "2026-06-08T19:14:57Z",
+      "discovered_at": "2026-12-15T09:38:19Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Services",
+        "AIA LOD standard",
+        "BIM level of development",
+        "BIM LOD specification",
+        "level of development BIM",
+        "LOD 100 200 300 400 500",
+        "LOD definition",
+        "LOD in BIM"
+      ],
+      "summary": "LOD 100, 200, 300, 350, 400, 500 Explained — The Complete Guide for 2026 BIM level of development (LOD) is a standardized framework that describes how completely and reliably a model element has been developed at each stage of design and construction. The framework defines six standard levels: LOD 100 (conceptual mass), LOD 200 (approximate … Continue…",
+      "topic_cluster": "General BIM & AEC Insights",
+      "is_new_in_last_run": true
+    },
+    {
+      "url": "https://bim-services.us/scan-to-bim-services-guide/?utm_source=rss&utm_medium=rss&utm_campaign=scan-to-bim-services-guide",
+      "competitor_id": "bim_services_us",
+      "competitor_name": "BIM Services US",
+      "title": "What Is Scan to BIM Services? The Complete Guide to Point Cloud to BIM for Existing Buildings",
+      "published_at": "2026-06-06T22:00:34Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Services",
+        "as-built BIM modeling",
+        "laser scan to BIM",
+        "LOA Level of Accuracy",
+        "point cloud to BIM",
+        "point cloud to Revit",
+        "scan to BIM process",
+        "Scan to BIM services",
+        "USIBD specification"
+      ],
+      "summary": "Roughly half of the construction spend in the United States goes into existing buildings. Renovations, retrofits, adaptive reuse, tenant fit-outs, medical and lab upgrades, facility modernisations. And almost every one of those projects starts with the same problem: the existing drawings are wrong. They are old, they were never as-built, the building has been modified ……",
+      "topic_cluster": "Scan to BIM & Point Cloud",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://bim-services.us/scan-to-bim-services-guide/?utm_source=rss&",
+      "competitor_id": "bim_services_us",
+      "competitor_name": "BIM Services US",
+      "title": "What Is Scan to BIM Services? The Complete Guide to Point Cloud to BIM for Existing Buildings",
+      "published_at": "2026-06-06T22:00:34Z",
+      "discovered_at": "2026-12-15T09:38:19Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Services",
+        "as-built BIM modeling",
+        "laser scan to BIM",
+        "LOA Level of Accuracy",
+        "point cloud to BIM",
+        "point cloud to Revit",
+        "scan to BIM process",
+        "Scan to BIM services",
+        "USIBD specification"
+      ],
+      "summary": "Roughly half of the construction spend in the United States goes into existing buildings. Renovations, retrofits, adaptive reuse, tenant fit-outs, medical and lab upgrades, facility modernisations. And almost every one of those projects starts with the same problem: the existing drawings are wrong. They are old, they were never as-built, the building has…",
+      "topic_cluster": "Scan to BIM & Point Cloud",
+      "is_new_in_last_run": true
+    },
+    {
+      "url": "https://bim-services.us/mep-bim-coordination-material-waste-reduction/?utm_source=rss&utm_medium=rss&utm_campaign=mep-bim-coordination-material-waste-reduction",
+      "competitor_id": "bim_services_us",
+      "competitor_name": "BIM Services US",
+      "title": "How MEP BIM Coordination Saves Up to 20% in Material Waste on Commercial Construction Sites",
+      "published_at": "2026-06-05T20:33:55Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Services",
+        "commercial BIM workflows",
+        "cost savings in BIM",
+        "material waste reduction construction",
+        "MEP BIM coordination",
+        "MEP clash resolution"
+      ],
+      "summary": "Material waste is the quiet line item that eats commercial construction margins. It does not show up in a single invoice. It shows up in MEP clash resolution that happens with a saw and a dumpster instead of a model, in pipe and duct that gets ordered against a 2D takeoff and then sits unused, … Continue reading How MEP BIM Coordination Saves Up to 20% in Material Waste on…",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://bim-services.us/mep-bim-coordination-material-waste-reduction/?utm_source=rss&",
+      "competitor_id": "bim_services_us",
+      "competitor_name": "BIM Services US",
+      "title": "How MEP BIM Coordination Saves Up to 20% in Material Waste on Commercial Construction Sites",
+      "published_at": "2026-06-05T20:33:55Z",
+      "discovered_at": "2026-12-15T09:38:19Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Services",
+        "commercial BIM workflows",
+        "cost savings in BIM",
+        "material waste reduction construction",
+        "MEP BIM coordination",
+        "MEP clash resolution"
+      ],
+      "summary": "Material waste is the quiet line item that eats commercial construction margins. It does not show up in a single invoice. It shows up in MEP clash resolution that happens with a saw and a dumpster instead of a model, in pipe and duct that gets ordered against a 2D takeoff and then sits unused, … Continue reading How MEP BIM Coordination Saves Up to 20% in…",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": true
+    },
+    {
+      "url": "https://www.marsbim.com/how-electrical-contractors-can-use-bim-to-win-more-commercial-projects/",
+      "competitor_id": "marsbim",
+      "competitor_name": "MaRS BIM Solutions",
+      "title": "How Electrical Contractors Can Use BIM to Win More Commercial Projects?",
+      "published_at": "2026-04-20T11:16:07Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM for Trade & Subcontractors"
+      ],
+      "summary": "The commercial construction landscape in the United States has become increasingly competitive. Owners and general contractors are demanding more from their trade partners before a single conduit is run or a panel is set. Building Information Modeling (BIM) has shifted from a nice-to-have technology to a baseline expectation on most mid-to-large commercial projects.…",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.marsbim.com/using-bim-to-streamline-electrical-conduit-routing-in-complex-buildings/",
+      "competitor_id": "marsbim",
+      "competitor_name": "MaRS BIM Solutions",
+      "title": "Using BIM to Streamline Electrical Conduit Routing in Complex Buildings",
+      "published_at": "2026-04-20T08:56:18Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM for Trade & Subcontractors"
+      ],
+      "summary": "For electrical contractors, general contractors, and MEP coordinators working on large commercial, healthcare, or mixed-use projects in the United States, routing electrical conduit through a complex building is rarely straightforward. Structural steel, HVAC ductwork, plumbing lines, fire suppression systems, and architectural elements all compete for the same ceiling and…",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.marsbim.com/what-electrical-contractors-need-to-know-about-bim-level-2-compliance/",
+      "competitor_id": "marsbim",
+      "competitor_name": "MaRS BIM Solutions",
+      "title": "What Electrical Contractors Need to Know About BIM Level 2 Compliance?",
+      "published_at": "2026-03-31T06:10:27Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM",
+        "BIM Fundamentals"
+      ],
+      "summary": "The construction industry in the United States is evolving fast, and BIM for electrical contractors is no longer a future concept. It is a present-day operational requirement on a growing number of public and private projects. Building Information Modeling, or BIM, has become the standard method for planning, designing, coordinating, and delivering complex construction…",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.marsbim.com/a-practical-guide-to-bim-adoption-for-electrical-contracting-firms/",
+      "competitor_id": "marsbim",
+      "competitor_name": "MaRS BIM Solutions",
+      "title": "A Practical Guide to BIM Adoption for Electrical Contracting Firms",
+      "published_at": "2026-03-31T06:09:37Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM for Trade & Subcontractors"
+      ],
+      "summary": "Electrical contracting is one of the most coordination intensive trades in the construction industry. From conduit routing and panel schedules to cable trays and fire alarm systems, the sheer volume of electrical scope on a typical commercial project demands precision, documentation, and tight collaboration with other trades. Yet many electrical contracting firms across the…",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.chudasamaoutsourcing.com/differences-between-design-bim-and-shop-drawings/",
+      "competitor_id": "chudasama",
+      "competitor_name": "Chudasama Outsourcing",
+      "title": "Difference Between Design, BIM, and Shop Drawing [2026]",
+      "published_at": "2026-02-13T12:18:58Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "Shop Drawings",
+        "BIM Services",
+        "Design"
+      ],
+      "summary": "In the world of construction and architecture, design drawings, BIM drawings, and shop drawings are essential to the successful execution of any project.",
+      "topic_cluster": "Structural BIM, Steel Detailing & Fabrication",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.chudasamaoutsourcing.com/outsourcing-revit-drafting/",
+      "competitor_id": "chudasama",
+      "competitor_name": "Chudasama Outsourcing",
+      "title": "Why Outsourcing Revit Drafting Services Is a Smart Choice 2026",
+      "published_at": "2026-02-12T16:25:03Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Services"
+      ],
+      "summary": "Outsourcing Revit drafting services is gaining traction in the architecture and construction sectors.",
+      "topic_cluster": "CAD to BIM, Construction Docs & Outsourcing",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.archdrawoutsourcing.com/blogs/complete-guide-to-as-built-drawings/",
+      "competitor_id": "archdraw",
+      "competitor_name": "Archdraw Outsourcing",
+      "title": "A Complete Guide to As-Built Drawings 2026",
+      "published_at": "2026-01-12T12:10:33Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "AutoCad"
+      ],
+      "summary": "Learn what as-built drawings are, why they're important for construction projects, and how to create them with our complete 2026 guide. The post A Complete Guide to As-Built Drawings 2026 appeared first on Archdraw Outsourcing Blog .",
+      "topic_cluster": "Scan to BIM & Point Cloud",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.chudasamaoutsourcing.com/bim-vs-cad-key-differences-and-how-to-choose/",
+      "competitor_id": "chudasama",
+      "competitor_name": "Chudasama Outsourcing",
+      "title": "BIM vs. CAD: Key Differences and How to Choose",
+      "published_at": "2025-12-15T10:20:08Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "CAD Services",
+        "BIM Services"
+      ],
+      "summary": "BIM and CAD are important services in architecture, engineering and construction, although they serve a different purpose.",
+      "topic_cluster": "General BIM & AEC Insights",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.archdrawoutsourcing.com/blogs/bim-services-partner-ultimate-guide/",
+      "competitor_id": "archdraw",
+      "competitor_name": "Archdraw Outsourcing",
+      "title": "How To Choose The Right BIM Services Partner For Your Business",
+      "published_at": "2025-11-06T12:30:39Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Modeling"
+      ],
+      "summary": "Choosing a BIM services partner is a critical decision for your business. This guide outlines key factors to consider, ensuring you find a partner that aligns with your project goals… The post How To Choose The Right BIM Services Partner For Your Business appeared first on Archdraw Outsourcing Blog .",
+      "topic_cluster": "General BIM & AEC Insights",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.chudasamaoutsourcing.com/guide-sd-dd-and-cd-in-construction/",
+      "competitor_id": "chudasama",
+      "competitor_name": "Chudasama Outsourcing",
+      "title": "A Guide to SD, DD, and CD in Construction Projects 2026",
+      "published_at": "2025-07-28T14:14:00Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "CAD Services"
+      ],
+      "summary": "Explore the essentials of Schematic Design, Design Development, and Construction Documents in building projects to ensure successful outcomes.",
+      "topic_cluster": "General BIM & AEC Insights",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.chudasamaoutsourcing.com/as-built-services-guide/",
+      "competitor_id": "chudasama",
+      "competitor_name": "Chudasama Outsourcing",
+      "title": "Complete Guide to the Importance of As-Built Services",
+      "published_at": "2025-07-21T12:49:26Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "CAD Services"
+      ],
+      "summary": "As Built Services play a vital role in construction and engineering industry.",
+      "topic_cluster": "Scan to BIM & Point Cloud",
+      "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.archdrawoutsourcing.com/blogs/bim-and-gis-integration-to-simplify-the-infrastructure-planning/",
+      "competitor_id": "archdraw",
+      "competitor_name": "Archdraw Outsourcing",
+      "title": "BIM and GIS integration to simplify the infrastructure planning",
+      "published_at": "2021-09-28T06:56:26Z",
+      "discovered_at": "2026-12-15T09:31:00Z",
+      "source_type": "rss",
+      "categories": [
+        "Benefits of BIM",
+        "BIM and GIS",
+        "BIM and GIS Integration",
+        "BIM simulations",
+        "Infrastructure Planning"
+      ],
+      "summary": "The integration of BIM with GIS has brought methodical planning in the system which earlier was missing. Check out this article for more. The post BIM and GIS integration to simplify the infrastructure planning appeared first on Archdraw Outsourcing Blog .",
+      "topic_cluster": "General BIM & AEC Insights",
+      "is_new_in_last_run": false
+    }
+  ],
+  "runs": [
+    {
+      "run_at": "2026-12-15T09:38:19Z",
+      "total_fetched": 64,
+      "new_articles": 8,
+      "errors": []
+    },
+    {
+      "run_at": "2026-12-15T09:31:57Z",
+      "total_fetched": 64,
+      "new_articles": 0,
+      "errors": []
+    }
+  ],
+  "topic_workflow": {}
+}

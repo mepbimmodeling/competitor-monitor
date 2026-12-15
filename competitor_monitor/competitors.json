@@ -1,0 +1,101 @@
+{
+  "target_company": {
+    "name": "Tesla CAD UK",
+    "website": "https://www.teslacad.co.uk/",
+    "focus_markets": [
+      "UK",
+      "Europe",
+      "US",
+      "Global"
+    ],
+    "core_services": [
+      "Architectural BIM Services",
+      "Structural BIM & Steel Detailing",
+      "MEP BIM Coordination & Clash Detection",
+      "Scan to BIM / Point Cloud to Revit",
+      "CAD Drafting & 2D to 3D Conversion",
+      "Revit Family Creation & Shop Drawings"
+    ],
+    "differentiators": [
+      "ISO 19650 & UK RIBA Plan of Work alignment",
+      "UK Building Safety Act / Golden Thread compliance",
+      "Constructability & LOD 300-500 fabrication readiness",
+      "Fast turnaround for UK & international AEC firms"
+    ]
+  },
+  "competitors": [
+    {
+      "id": "bimservices_net",
+      "name": "BIM Services (bimservices.net)",
+      "site_url": "https://bimservices.net/",
+      "feed_url": "https://bimservices.net/feed/",
+      "sitemap_url": "https://bimservices.net/sitemap_index.xml",
+      "blog_url": "https://bimservices.net/",
+      "linkedin_url": "https://www.linkedin.com/company/bim-services-llc/"
+    },
+    {
+      "id": "united_bim",
+      "name": "United-BIM",
+      "site_url": "https://www.united-bim.com/",
+      "feed_url": "https://www.united-bim.com/feed/",
+      "sitemap_url": "https://www.united-bim.com/sitemap_index.xml",
+      "blog_url": "https://www.united-bim.com/blog/",
+      "linkedin_url": "https://www.linkedin.com/company/united-bim/"
+    },
+    {
+      "id": "bim_services_us",
+      "name": "BIM Services US",
+      "site_url": "https://bim-services.us/",
+      "feed_url": "https://bim-services.us/feed/",
+      "sitemap_url": "https://bim-services.us/sitemap_index.xml",
+      "blog_url": "https://bim-services.us/blog/",
+      "linkedin_url": "https://www.linkedin.com/company/eagle-bim/"
+    },
+    {
+      "id": "archdraw",
+      "name": "Archdraw Outsourcing",
+      "site_url": "https://www.archdrawoutsourcing.com/",
+      "feed_url": "https://www.archdrawoutsourcing.com/blogs/feed/",
+      "sitemap_url": "https://www.archdrawoutsourcing.com/sitemap.xml",
+      "blog_url": "https://www.archdrawoutsourcing.com/blogs/",
+      "linkedin_url": "https://www.linkedin.com/company/archdraw/"
+    },
+    {
+      "id": "marsbim",
+      "name": "MaRS BIM Solutions",
+      "site_url": "https://www.marsbim.com/",
+      "feed_url": "https://www.marsbim.com/feed/",
+      "sitemap_url": "https://www.marsbim.com/sitemap_index.xml",
+      "blog_url": "https://www.marsbim.com/blog/",
+      "linkedin_url": "https://www.linkedin.com/company/mars-bim-solutions/"
+    },
+    {
+      "id": "chudasama",
+      "name": "Chudasama Outsourcing",
+      "site_url": "https://www.chudasamaoutsourcing.com/",
+      "feed_url": "https://www.chudasamaoutsourcing.com/feed/",
+      "sitemap_url": "https://www.chudasamaoutsourcing.com/sitemap_index.xml",
+      "blog_url": "https://www.chudasamaoutsourcing.com/blog/",
+      "linkedin_url": "https://www.linkedin.com/company/chudasama-outsourcing-pvt-ltd/"
+    },
+    {
+      "id": "virtual_building_studio",
+      "name": "Virtual Building Studio",
+      "site_url": "https://www.virtualbuildingstudio.com/",
+      "feed_url": null,
+      "sitemap_url": "https://www.virtualbuildingstudio.com/sitemap.xml",
+      "blog_url": "https://www.virtualbuildingstudio.com/blog/",
+      "article_url_contains": "/blog/",
+      "linkedin_url": "https://www.linkedin.com/company/virtual-building-studio-inc/"
+    },
+    {
+      "id": "tejjy",
+      "name": "Tejjy Inc.",
+      "site_url": "https://www.tejjy.com/",
+      "feed_url": "https://www.tejjy.com/feed/",
+      "sitemap_url": "https://www.tejjy.com/sitemap_index.xml",
+      "blog_url": "https://www.tejjy.com/blog/",
+      "linkedin_url": "https://www.linkedin.com/company/tejjyengineering/"
+    }
+  ]
+}
