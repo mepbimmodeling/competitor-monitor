@@ -68,6 +68,8 @@ export interface TopicSuggestion {
   reactive_idea: string;
   uk_angle: string;
   target_audience: string;
+  starter_outline: string[];
   source_articles: Article[];
   status: TopicStatus;
+  notes?: string;
 }

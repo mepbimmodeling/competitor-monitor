@@ -2,21 +2,30 @@
 
 import { useMemo, useState } from "react";
 import {
+  Activity,
+  AlertTriangle,
+  ArrowUpRight,
   Check,
   Copy,
   Download,
-  ExternalLink,
+  Edit3,
+  EyeOff,
+  FileText,
   Globe,
   Lightbulb,
   Linkedin,
   Newspaper,
+  Pause,
+  Play,
   Plus,
   RefreshCw,
   Rss,
+  Save,
   Search,
   Sparkles,
   Trash2,
   Users,
+  X,
 } from "lucide-react";
 import type { StorageMode } from "@/lib/storage";
 import type { Competitor, MonitorStore, TopicStatus, TopicSuggestion } from "@/lib/types";
@@ -27,18 +36,31 @@ interface Props {
   initialStorageMode: StorageMode;
 }
 
-type TabKey = "topics" | "articles" | "competitors";
+type NavTab = "topics" | "articles" | "competitors" | "activity";
 
-const STATUS_STYLES: Record<TopicStatus, string> = {
-  idea: "bg-sky-500/15 text-sky-300 border-sky-500/30",
-  planned: "bg-amber-500/15 text-amber-300 border-amber-500/30",
-  published: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
-  dismissed: "bg-slate-700/40 text-slate-400 border-slate-600/40",
+const STATUS_BADGE: Record<TopicStatus, string> = {
+  idea: "bg-sky-50 text-sky-700 border-sky-200",
+  planned: "bg-amber-50 text-amber-700 border-amber-200",
+  published: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  dismissed: "bg-slate-100 text-slate-500 border-slate-200",
 };
 
 function shortDate(iso?: string | null): string {
   if (!iso) return "—";
   return iso.slice(0, 10);
+}
+
+function formatDateTime(iso?: string | null): string {
+  if (!iso) return "Never";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
 
 export default function DashboardClient({
@@ -49,27 +71,36 @@ export default function DashboardClient({
   const [store, setStore] = useState<MonitorStore>(initialStore);
   const [suggestions, setSuggestions] = useState<TopicSuggestion[]>(initialSuggestions);
   const [storageMode, setStorageMode] = useState<StorageMode>(initialStorageMode);
-  const [activeTab, setActiveTab] = useState<TabKey>("topics");
+  const [activeTab, setActiveTab] = useState<NavTab>("topics");
 
   const [scanning, setScanning] = useState(false);
   const [scanningId, setScanningId] = useState<string | null>(null);
   const [toast, setToast] = useState<{ text: string; tone: "ok" | "warn" | "err" } | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  // Filters for Articles tab
+  // Topics tab state + Brief Drawer
+  const [topicStatusFilter, setTopicStatusFilter] = useState<string>("active");
+  const [topicSearch, setTopicSearch] = useState("");
+  const [drawerCluster, setDrawerCluster] = useState<string | null>(null);
+  const [drawerNotes, setDrawerNotes] = useState("");
+  const [savingTopic, setSavingTopic] = useState(false);
+
+  // Articles tab filters
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCompetitor, setSelectedCompetitor] = useState("all");
   const [selectedCluster, setSelectedCluster] = useState("all");
+  const [dateWindow, setDateWindow] = useState<"all" | "7" | "30" | "90">("all");
   const [onlyNew, setOnlyNew] = useState(false);
 
-  // Filter for Topics tab
-  const [topicStatusFilter, setTopicStatusFilter] = useState<string>("active");
-
-  // Add Competitor form
+  // Competitor add & inline edit
   const [newUrl, setNewUrl] = useState("");
   const [newName, setNewName] = useState("");
   const [newLinkedin, setNewLinkedin] = useState("");
   const [addingComp, setAddingComp] = useState(false);
+  const [editingCompId, setEditingCompId] = useState<string | null>(null);
+  const [editCompName, setEditCompName] = useState("");
+  const [editCompLinkedin, setEditCompLinkedin] = useState("");
+  const [editCompFeed, setEditCompFeed] = useState("");
 
   const showToast = (text: string, tone: "ok" | "warn" | "err" = "ok") => {
     setToast({ text, tone });
@@ -79,28 +110,54 @@ export default function DashboardClient({
   const latestRun = store.runs[0];
   const enabledCount = store.competitors.filter((c) => c.enabled !== false).length;
   const newCount = store.articles.filter((a) => a.is_new_in_last_run).length;
+  const plannedOrPublished = suggestions.filter(
+    (s) => s.status === "planned" || s.status === "published",
+  ).length;
+
+  const activeDrawerTopic = useMemo(
+    () => suggestions.find((s) => s.cluster === drawerCluster) ?? null,
+    [suggestions, drawerCluster],
+  );
+
+  function openBriefDrawer(s: TopicSuggestion) {
+    setDrawerCluster(s.cluster);
+    setDrawerNotes(s.notes ?? "");
+  }
+
+  const filteredSuggestions = useMemo(() => {
+    const q = topicSearch.trim().toLowerCase();
+    return suggestions.filter((s) => {
+      if (topicStatusFilter === "active" && s.status === "dismissed") return false;
+      if (topicStatusFilter !== "active" && topicStatusFilter !== "all" && s.status !== topicStatusFilter) {
+        return false;
+      }
+      if (q) {
+        const hay = `${s.cluster} ${s.suggested_titles.join(" ")} ${s.target_audience} ${s.competitors_active.join(" ")}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [suggestions, topicStatusFilter, topicSearch]);
 
   const filteredArticles = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
+    const cutoff =
+      dateWindow === "all" ? 0 : Date.now() - Number(dateWindow) * 24 * 60 * 60 * 1000;
     return store.articles.filter((a) => {
       if (onlyNew && !a.is_new_in_last_run) return false;
       if (selectedCompetitor !== "all" && a.competitor_id !== selectedCompetitor) return false;
       if (selectedCluster !== "all" && a.topic_cluster !== selectedCluster) return false;
+      if (cutoff > 0 && a.published_at) {
+        const ts = Date.parse(a.published_at);
+        if (!Number.isNaN(ts) && ts < cutoff) return false;
+      }
       if (q) {
         const hay = `${a.title} ${a.summary} ${a.competitor_name} ${a.topic_cluster}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [store.articles, searchQuery, selectedCompetitor, selectedCluster, onlyNew]);
-
-  const filteredSuggestions = useMemo(() => {
-    return suggestions.filter((s) => {
-      if (topicStatusFilter === "active") return s.status !== "dismissed";
-      if (topicStatusFilter === "all") return true;
-      return s.status === topicStatusFilter;
-    });
-  }, [suggestions, topicStatusFilter]);
+  }, [store.articles, searchQuery, selectedCompetitor, selectedCluster, dateWindow, onlyNew]);
 
   const clusters = useMemo(
     () => Array.from(new Set(store.articles.map((a) => a.topic_cluster))).sort(),
@@ -122,10 +179,12 @@ export default function DashboardClient({
       setSuggestions(data.suggestions);
       if (data.storageMode) setStorageMode(data.storageMode);
       const errCount = data.errors?.length ?? 0;
-      const msg = `Scanned ${data.totalFetched} posts (${data.newArticles} new)${
-        errCount ? ` · ${errCount} warning(s)` : ""
-      }.${data.persistence?.warning ? " " + data.persistence.warning : ""}`;
-      showToast(msg, data.persistence?.warning ? "warn" : "ok");
+      showToast(
+        `Scanned ${data.totalFetched} posts (${data.newArticles} new)${errCount ? ` · ${errCount} warning(s)` : ""}.${
+          data.persistence?.warning ? " " + data.persistence.warning : ""
+        }`,
+        data.persistence?.warning ? "warn" : "ok",
+      );
     } catch (err) {
       showToast(err instanceof Error ? err.message : "Scan failed", "err");
     } finally {
@@ -155,7 +214,7 @@ export default function DashboardClient({
       setNewUrl("");
       setNewName("");
       setNewLinkedin("");
-      showToast(`Added ${data.competitor.name}. Click "Scan" to fetch its latest blogs!`, "ok");
+      showToast(`Added ${data.competitor.name}. Run "Scan" to pull its latest blogs.`, "ok");
     } catch (err) {
       showToast(err instanceof Error ? err.message : "Failed to add competitor", "err");
     } finally {
@@ -173,7 +232,36 @@ export default function DashboardClient({
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Update failed");
       setStore(data.store);
-      showToast(`${comp.name} ${comp.enabled !== false ? "paused" : "enabled"}.`, "ok");
+      showToast(`${comp.name} ${comp.enabled !== false ? "paused" : "activated"}.`, "ok");
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "Update failed", "err");
+    }
+  }
+
+  function startEditCompetitor(comp: Competitor) {
+    setEditingCompId(comp.id);
+    setEditCompName(comp.name);
+    setEditCompLinkedin(comp.linkedin_url ?? "");
+    setEditCompFeed(comp.feed_url ?? "");
+  }
+
+  async function saveEditCompetitor(compId: string) {
+    try {
+      const res = await fetch("/api/competitors", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: compId,
+          name: editCompName.trim(),
+          linkedin_url: editCompLinkedin.trim() || null,
+          feed_url: editCompFeed.trim() || null,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Update failed");
+      setStore(data.store);
+      setEditingCompId(null);
+      showToast("Competitor settings saved.", "ok");
     } catch (err) {
       showToast(err instanceof Error ? err.message : "Update failed", "err");
     }
@@ -195,41 +283,50 @@ export default function DashboardClient({
     }
   }
 
-  async function handleTopicStatus(cluster: string, status: TopicStatus) {
+  async function handleSaveTopic(cluster: string, status: TopicStatus, notes?: string) {
+    setSavingTopic(true);
     try {
       const res = await fetch("/api/topics", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ cluster, status }),
+        body: JSON.stringify({ cluster, status, notes }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Status update failed");
       setStore(data.store);
       setSuggestions(data.suggestions);
-      showToast(`Marked "${cluster}" as ${status}.`, "ok");
+      showToast(`Saved "${cluster}" (${status}).`, "ok");
     } catch (err) {
       showToast(err instanceof Error ? err.message : "Status update failed", "err");
+    } finally {
+      setSavingTopic(false);
     }
   }
 
-  function handleCopyPrompt(s: TopicSuggestion) {
+  function copyText(key: string, text: string) {
+    navigator.clipboard.writeText(text);
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey(null), 1800);
+  }
+
+  function copyBriefPrompt(s: TopicSuggestion) {
     const prompt = [
-      `Write an SEO blog brief and outline for ${store.target_company.name} (${store.target_company.website})`,
+      `Write a detailed SEO blog brief & outline for ${store.target_company.name} (${store.target_company.website})`,
       `Topic Cluster: ${s.cluster}`,
-      `Suggested Title: ${s.suggested_titles[0]}`,
+      `Primary Title Idea: ${s.suggested_titles[0]}`,
       `Target Audience: ${s.target_audience}`,
       `UK Differentiation Angle: ${s.uk_angle}`,
+      `Suggested H2 Outline:`,
+      ...s.starter_outline.map((h, i) => `${i + 1}. ${h}`),
       `Competitor Articles to Outperform:`,
-      ...s.source_articles.slice(0, 3).map((a) => `- ${a.title} (${a.competitor_name}): ${a.url}`),
+      ...s.source_articles.slice(0, 4).map((a) => `- ${a.title} (${a.competitor_name}): ${a.url}`),
     ].join("\n");
-    navigator.clipboard.writeText(prompt);
-    setCopiedKey(s.cluster);
-    setTimeout(() => setCopiedKey(null), 2000);
+    copyText(`prompt:${s.cluster}`, prompt);
   }
 
   function handleExportMarkdown() {
     const lines = [
-      `# Competitor Blog & Topic Intelligence — ${store.target_company.name}`,
+      `# Competitor Intelligence Report — ${store.target_company.name}`,
       `Exported: ${new Date().toISOString()}`,
       "",
       "## Recommended Topics",
@@ -251,531 +348,843 @@ export default function DashboardClient({
     URL.revokeObjectURL(url);
   }
 
-  const storageBadge =
+  function handleExportCsv() {
+    const esc = (v: string) => `"${(v || "").replace(/"/g, '""')}"`;
+    const rows = [
+      ["Date", "Competitor", "Title", "Topic Cluster", "URL", "New"],
+      ...filteredArticles.map((a) => [
+        shortDate(a.published_at),
+        a.competitor_name,
+        a.title,
+        a.topic_cluster,
+        a.url,
+        a.is_new_in_last_run ? "YES" : "NO",
+      ]),
+    ]
+      .map((r) => r.map(esc).join(","))
+      .join("\n");
+    const blob = new Blob([rows], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `competitor-articles-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  const navItems: Array<{ id: NavTab; label: string; badge?: string | number; icon: React.ReactNode }> = [
+    {
+      id: "topics",
+      label: "Topic Ideas",
+      badge: suggestions.length,
+      icon: <Lightbulb className="h-4 w-4" />,
+    },
+    {
+      id: "articles",
+      label: "Blog Radar",
+      badge: newCount > 0 ? `${newCount} new` : store.articles.length,
+      icon: <Newspaper className="h-4 w-4" />,
+    },
+    {
+      id: "competitors",
+      label: "Competitors",
+      badge: `${enabledCount}/${store.competitors.length}`,
+      icon: <Users className="h-4 w-4" />,
+    },
+    {
+      id: "activity",
+      label: "Scan History",
+      badge: store.runs.length,
+      icon: <Activity className="h-4 w-4" />,
+    },
+  ];
+
+  const syncLabel =
     storageMode === "github"
-      ? { label: "GitHub Sync Active", cls: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30" }
+      ? "GitHub Sync Active"
       : storageMode === "local"
-        ? { label: "Local JSON Storage", cls: "bg-sky-500/15 text-sky-300 border-sky-500/30" }
-        : { label: "Vercel Snapshot (Add GITHUB_TOKEN for UI writes)", cls: "bg-amber-500/15 text-amber-300 border-amber-500/30" };
+        ? "Local File Sync"
+        : "Vercel Read-Only Snapshot";
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-      {/* Header */}
-      <header className="mb-6 flex flex-col gap-4 border-b border-slate-800 pb-6 md:flex-row md:items-center md:justify-between">
-        <div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold tracking-tight text-white">
-              {store.target_company.name} · Competitor Intelligence
-            </h1>
-            <span className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${storageBadge.cls}`}>
-              {storageBadge.label}
+    <div className="flex min-h-screen flex-col lg:flex-row">
+      {/* Left Sidebar */}
+      <aside className="flex w-full shrink-0 flex-col justify-between bg-slate-950 text-slate-200 lg:sticky lg:top-0 lg:h-screen lg:w-64">
+        <div className="p-5">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-sky-400">
+                {store.target_company.name}
+              </p>
+              <h1 className="text-lg font-bold tracking-tight text-white">Competitor Radar</h1>
+            </div>
+            <span
+              title="Search engines blocked via noindex + X-Robots-Tag + robots.txt"
+              className="inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-900 px-2 py-0.5 text-[10px] font-medium text-slate-300"
+            >
+              <EyeOff className="h-3 w-3 text-emerald-400" />
+              noindex
             </span>
           </div>
-          <p className="mt-1 text-sm text-slate-400">
-            Track competitor blogs automatically, catch newly published articles, and turn them into UK-first topic ideas.
-          </p>
+
+          <nav className="mt-6 grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-1">
+            {navItems.map((item) => {
+              const active = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveTab(item.id)}
+                  className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-medium transition ${
+                    active
+                      ? "bg-sky-500/15 text-white ring-1 ring-sky-500/40"
+                      : "text-slate-400 hover:bg-slate-900 hover:text-slate-200"
+                  }`}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <span className={active ? "text-sky-400" : "text-slate-500"}>{item.icon}</span>
+                    {item.label}
+                  </span>
+                  {item.badge !== undefined && (
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                        active ? "bg-sky-500 text-slate-950" : "bg-slate-800 text-slate-300"
+                      }`}
+                    >
+                      {item.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </nav>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={handleExportMarkdown}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm font-medium text-slate-200 transition hover:bg-slate-800"
-          >
-            <Download className="h-4 w-4" />
-            Export MD
-          </button>
+        <div className="border-t border-slate-800/80 p-5">
+          <div className="mb-3 rounded-lg bg-slate-900/90 p-3 text-xs">
+            <p className="font-semibold text-slate-200">{syncLabel}</p>
+            <p className="mt-1 text-slate-400">Last scan: {formatDateTime(latestRun?.run_at)}</p>
+          </div>
           <button
             type="button"
             disabled={scanning}
             onClick={() => handleScan()}
-            className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-sky-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-sky-400 disabled:opacity-60"
           >
             <RefreshCw className={`h-4 w-4 ${scanning && scanningId === "all" ? "animate-spin" : ""}`} />
             {scanning && scanningId === "all" ? "Scanning Feeds..." : "Scan All Now"}
           </button>
         </div>
-      </header>
+      </aside>
 
-      {/* Toast */}
-      {toast && (
-        <div
-          className={`mb-5 rounded-lg border px-4 py-3 text-sm ${
-            toast.tone === "ok"
-              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
-              : toast.tone === "warn"
-                ? "border-amber-500/30 bg-amber-500/10 text-amber-200"
-                : "border-rose-500/30 bg-rose-500/10 text-rose-200"
-          }`}
-        >
-          {toast.text}
-        </div>
-      )}
-
-      {/* KPI Cards */}
-      <section className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-slate-400">Active Competitors</p>
-          <p className="mt-1 text-2xl font-bold text-white">
-            {enabledCount} <span className="text-sm font-normal text-slate-400">/ {store.competitors.length}</span>
-          </p>
-        </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-slate-400">Tracked Articles</p>
-          <p className="mt-1 text-2xl font-bold text-white">{store.articles.length}</p>
-        </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-slate-400">New in Last Scan</p>
-          <p className="mt-1 text-2xl font-bold text-emerald-400">{newCount}</p>
-          <p className="mt-0.5 text-xs text-slate-500">Last run: {shortDate(latestRun?.run_at)}</p>
-        </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-slate-400">Top Trending Cluster</p>
-          <p className="mt-1 truncate text-base font-semibold text-sky-300">
-            {suggestions[0]?.cluster ?? "—"}
-          </p>
-          <p className="mt-0.5 text-xs text-slate-500">
-            {suggestions[0] ? `${suggestions[0].competitor_count} competitors active` : "Run scan to compute"}
-          </p>
-        </div>
-      </section>
-
-      {/* Tabs */}
-      <nav className="mb-6 flex flex-wrap gap-2 border-b border-slate-800 pb-3">
-        <button
-          type="button"
-          onClick={() => setActiveTab("topics")}
-          className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition ${
-            activeTab === "topics"
-              ? "bg-sky-500/20 text-sky-300 ring-1 ring-sky-500/40"
-              : "text-slate-400 hover:bg-slate-800/70 hover:text-slate-200"
-          }`}
-        >
-          <Lightbulb className="h-4 w-4" />
-          Topic Suggestions ({suggestions.length})
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab("articles")}
-          className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition ${
-            activeTab === "articles"
-              ? "bg-sky-500/20 text-sky-300 ring-1 ring-sky-500/40"
-              : "text-slate-400 hover:bg-slate-800/70 hover:text-slate-200"
-          }`}
-        >
-          <Newspaper className="h-4 w-4" />
-          Competitor Blogs ({store.articles.length})
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab("competitors")}
-          className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition ${
-            activeTab === "competitors"
-              ? "bg-sky-500/20 text-sky-300 ring-1 ring-sky-500/40"
-              : "text-slate-400 hover:bg-slate-800/70 hover:text-slate-200"
-          }`}
-        >
-          <Users className="h-4 w-4" />
-          Manage Competitors &amp; LinkedIn ({store.competitors.length})
-        </button>
-      </nav>
-
-      {/* TAB 1: TOPIC SUGGESTIONS */}
-      {activeTab === "topics" && (
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-slate-400">
-              Ranked by how many competitors recently published on each theme. Copy any brief prompt or mark topics Planned/Published.
-            </p>
-            <div className="flex items-center gap-2">
-              {(["active", "idea", "planned", "published", "all"] as const).map((st) => (
-                <button
-                  key={st}
-                  type="button"
-                  onClick={() => setTopicStatusFilter(st)}
-                  className={`rounded-md px-2.5 py-1 text-xs font-medium capitalize transition ${
-                    topicStatusFilter === st
-                      ? "bg-slate-700 text-white"
-                      : "bg-slate-900 text-slate-400 hover:bg-slate-800"
-                  }`}
-                >
-                  {st}
-                </button>
-              ))}
+      {/* Main Content */}
+      <main className="flex-1 px-4 py-6 sm:px-8 lg:py-8">
+        <div className="mx-auto max-w-6xl">
+          {/* Top Bar */}
+          <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+                {activeTab === "topics" && "Recommended Blog & Content Topics"}
+                {activeTab === "articles" && "Competitor Blog Radar"}
+                {activeTab === "competitors" && "Tracked Competitors & LinkedIn"}
+                {activeTab === "activity" && "Automated Scan History"}
+              </h2>
+              <p className="text-sm text-slate-500">
+                {activeTab === "topics" &&
+                  "Prioritized by competitor momentum. Open any card to inspect the starter outline and competitor triggers."}
+                {activeTab === "articles" &&
+                  "Browse newly published competitor posts, filter by cluster or date, and export to CSV."}
+                {activeTab === "competitors" &&
+                  "Add new competitor websites, edit LinkedIn/RSS links, or pause monitoring anytime."}
+                {activeTab === "activity" &&
+                  "History of manual and daily GitHub Actions scans."}
+              </p>
             </div>
-          </div>
-
-          <div className="grid gap-4 lg:grid-cols-2">
-            {filteredSuggestions.map((s) => (
-              <article
-                key={s.cluster}
-                className="flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-900/75 p-5"
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handleExportMarkdown}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
               >
-                <div>
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/15 px-2.5 py-0.5 text-xs font-semibold text-sky-300">
-                        <Sparkles className="h-3.5 w-3.5" />
-                        {s.competitor_count} competitor{s.competitor_count > 1 ? "s" : ""} · {s.article_count} posts
-                        {s.new_count > 0 && (
-                          <span className="ml-1 rounded bg-emerald-500 px-1.5 py-0.2 text-[10px] font-bold text-slate-950">
-                            {s.new_count} NEW
-                          </span>
-                        )}
-                      </span>
-                      <h2 className="mt-2 text-lg font-semibold text-white">{s.cluster}</h2>
-                    </div>
-
-                    <select
-                      aria-label={`Status for ${s.cluster}`}
-                      value={s.status}
-                      onChange={(e) => handleTopicStatus(s.cluster, e.target.value as TopicStatus)}
-                      className={`rounded-lg border px-2.5 py-1 text-xs font-semibold capitalize outline-none ${STATUS_STYLES[s.status]}`}
-                    >
-                      <option value="idea" className="bg-slate-900 text-slate-200">Idea</option>
-                      <option value="planned" className="bg-slate-900 text-slate-200">Planned</option>
-                      <option value="published" className="bg-slate-900 text-slate-200">Published</option>
-                      <option value="dismissed" className="bg-slate-900 text-slate-200">Dismissed</option>
-                    </select>
-                  </div>
-
-                  <p className="mt-2 text-xs text-slate-400">
-                    <strong className="text-slate-300">Audience:</strong> {s.target_audience}
-                  </p>
-
-                  <div className="mt-3 rounded-lg border border-slate-800 bg-slate-950/70 p-3">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                      Suggested Titles
-                    </p>
-                    <ul className="mt-1.5 space-y-1 text-sm font-medium text-slate-100">
-                      {s.suggested_titles.map((t) => (
-                        <li key={t}>• {t}</li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <p className="mt-3 text-sm text-slate-300">
-                    <strong className="text-sky-300">UK Differentiation:</strong> {s.uk_angle}
-                  </p>
-                  <p className="mt-2 border-l-2 border-sky-500/60 pl-3 text-xs text-slate-400">
-                    {s.reactive_idea}
-                  </p>
-                </div>
-
-                <div className="mt-4 border-t border-slate-800 pt-3">
-                  <div className="mb-2 flex items-center justify-between">
-                    <span className="text-xs font-medium text-slate-400">
-                      Active: {s.competitors_active.join(", ")}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => handleCopyPrompt(s)}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-700"
-                    >
-                      {copiedKey === s.cluster ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-emerald-400" /> Copied!
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" /> Copy Brief Prompt
-                        </>
-                      )}
-                    </button>
-                  </div>
-
-                  <details className="text-xs text-slate-400">
-                    <summary className="cursor-pointer font-medium text-slate-300 hover:text-sky-300">
-                      View {s.source_articles.length} competitor trigger article(s)
-                    </summary>
-                    <ul className="mt-2 space-y-1.5">
-                      {s.source_articles.map((art) => (
-                        <li key={art.url} className="flex items-start justify-between gap-2">
-                          <a
-                            href={art.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-sky-400 hover:underline"
-                          >
-                            <span>{art.title}</span>
-                            <ExternalLink className="h-3 w-3 shrink-0" />
-                          </a>
-                          <span className="shrink-0 text-slate-500">
-                            {art.competitor_name} · {shortDate(art.published_at)}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* TAB 2: COMPETITOR BLOGS FEED */}
-      {activeTab === "articles" && (
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/70 p-3">
-            <div className="relative min-w-[220px] flex-1">
-              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-500" />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search blog titles, topics, keywords..."
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 py-2 pl-9 pr-3 text-sm text-white placeholder-slate-500 outline-none focus:border-sky-500"
-              />
+                <Download className="h-3.5 w-3.5" />
+                Export MD
+              </button>
+              <button
+                type="button"
+                onClick={handleExportCsv}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
+              >
+                <FileText className="h-3.5 w-3.5" />
+                Export CSV
+              </button>
             </div>
-
-            <select
-              value={selectedCompetitor}
-              onChange={(e) => setSelectedCompetitor(e.target.value)}
-              className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-200 outline-none focus:border-sky-500"
-            >
-              <option value="all">All Competitors</option>
-              {store.competitors.map((c) => (
-                <option key={c.id} value={c.id}>{c.name}</option>
-              ))}
-            </select>
-
-            <select
-              value={selectedCluster}
-              onChange={(e) => setSelectedCluster(e.target.value)}
-              className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-200 outline-none focus:border-sky-500"
-            >
-              <option value="all">All Topic Clusters</option>
-              {clusters.map((cl) => (
-                <option key={cl} value={cl}>{cl}</option>
-              ))}
-            </select>
-
-            <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-300">
-              <input
-                type="checkbox"
-                checked={onlyNew}
-                onChange={(e) => setOnlyNew(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-600 bg-slate-950 text-sky-500"
-              />
-              New Only
-            </label>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900/70">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="border-b border-slate-800 bg-slate-950/80 text-xs uppercase text-slate-400">
-                  <tr>
-                    <th className="px-4 py-3">Date</th>
-                    <th className="px-4 py-3">Competitor</th>
-                    <th className="px-4 py-3">Article &amp; Summary</th>
-                    <th className="px-4 py-3">Topic Cluster</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-800/80">
-                  {filteredArticles.map((art) => (
-                    <tr key={art.url} className="hover:bg-slate-800/35">
-                      <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-400">
-                        {shortDate(art.published_at)}
-                      </td>
-                      <td className="whitespace-nowrap px-4 py-3 font-medium text-slate-200">
-                        {art.competitor_name}
-                      </td>
-                      <td className="px-4 py-3">
-                        <div className="flex items-start gap-2">
-                          {art.is_new_in_last_run && (
-                            <span className="mt-0.5 shrink-0 rounded bg-emerald-500 px-1.5 py-0.5 text-[10px] font-bold text-slate-950">
-                              NEW
-                            </span>
-                          )}
-                          <div>
-                            <a
-                              href={art.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 font-medium text-sky-400 hover:underline"
-                            >
-                              {art.title}
-                              <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-                            </a>
-                            {art.summary && (
-                              <p className="mt-1 line-clamp-2 text-xs text-slate-400">{art.summary}</p>
+          {/* Toast */}
+          {toast && (
+            <div
+              className={`mb-5 flex items-center justify-between rounded-xl border px-4 py-3 text-sm font-medium shadow-sm ${
+                toast.tone === "ok"
+                  ? "border-emerald-200 bg-emerald-50 text-emerald-900"
+                  : toast.tone === "warn"
+                    ? "border-amber-200 bg-amber-50 text-amber-900"
+                    : "border-rose-200 bg-rose-50 text-rose-900"
+              }`}
+            >
+              <span>{toast.text}</span>
+              <button type="button" onClick={() => setToast(null)} className="ml-3 opacity-60 hover:opacity-100">
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          )}
+
+          {/* KPI Strip */}
+          <section className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <p className="text-xs font-medium text-slate-500">Active Competitors</p>
+              <p className="mt-1 text-2xl font-bold tabular-nums text-slate-900">
+                {enabledCount}
+                <span className="text-sm font-normal text-slate-400"> / {store.competitors.length}</span>
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <p className="text-xs font-medium text-slate-500">Tracked Posts</p>
+              <p className="mt-1 text-2xl font-bold tabular-nums text-slate-900">{store.articles.length}</p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <p className="text-xs font-medium text-slate-500">New in Last Scan</p>
+              <p className="mt-1 text-2xl font-bold tabular-nums text-emerald-600">{newCount}</p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <p className="text-xs font-medium text-slate-500">Planned / Published</p>
+              <p className="mt-1 text-2xl font-bold tabular-nums text-sky-600">{plannedOrPublished}</p>
+            </div>
+          </section>
+
+          {/* TAB 1: TOPIC SUGGESTIONS */}
+          {activeTab === "topics" && (
+            <div className="space-y-4">
+              <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+                <div className="relative flex-1 sm:max-w-xs">
+                  <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                  <input
+                    type="search"
+                    value={topicSearch}
+                    onChange={(e) => setTopicSearch(e.target.value)}
+                    placeholder="Filter topic clusters or audiences..."
+                    className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-9 pr-3 text-sm text-slate-900 outline-none focus:border-sky-500 focus:bg-white"
+                  />
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {(["active", "idea", "planned", "published", "all"] as const).map((st) => (
+                    <button
+                      key={st}
+                      type="button"
+                      onClick={() => setTopicStatusFilter(st)}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition ${
+                        topicStatusFilter === st
+                          ? "bg-slate-900 text-white"
+                          : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      }`}
+                    >
+                      {st}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid gap-4 md:grid-cols-2">
+                {filteredSuggestions.map((s) => {
+                  const pct = Math.min(100, Math.round((s.competitor_count / Math.max(1, enabledCount)) * 100));
+                  return (
+                    <article
+                      key={s.cluster}
+                      className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-sky-300 hover:shadow-md"
+                    >
+                      <div>
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-700">
+                            <Sparkles className="h-3.5 w-3.5" />
+                            {s.competitor_count} competitor{s.competitor_count > 1 ? "s" : ""} · {s.article_count} posts
+                            {s.new_count > 0 && (
+                              <span className="ml-1 rounded-full bg-emerald-500 px-1.5 py-0.2 text-[10px] font-bold text-white">
+                                {s.new_count} NEW
+                              </span>
                             )}
+                          </span>
+                          <select
+                            aria-label={`Status for ${s.cluster}`}
+                            value={s.status}
+                            onChange={(e) =>
+                              handleSaveTopic(s.cluster, e.target.value as TopicStatus, s.notes)
+                            }
+                            className={`rounded-lg border px-2.5 py-1 text-xs font-semibold capitalize outline-none ${STATUS_BADGE[s.status]}`}
+                          >
+                            <option value="idea">Idea</option>
+                            <option value="planned">Planned</option>
+                            <option value="published">Published</option>
+                            <option value="dismissed">Dismissed</option>
+                          </select>
+                        </div>
+
+                        <h3 className="mt-3 text-lg font-bold text-slate-900">{s.cluster}</h3>
+                        <p className="mt-0.5 text-xs text-slate-500">Audience: {s.target_audience}</p>
+
+                        {/* Momentum Bar */}
+                        <div className="mt-3">
+                          <div className="mb-1 flex justify-between text-[11px] font-medium text-slate-500">
+                            <span>Competitor Coverage</span>
+                            <span>{pct}% of active rivals</span>
+                          </div>
+                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                            <div className="h-full rounded-full bg-sky-500" style={{ width: `${pct}%` }} />
                           </div>
                         </div>
-                      </td>
-                      <td className="whitespace-nowrap px-4 py-3">
-                        <span className="rounded-full bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-300">
+
+                        <div className="mt-4 rounded-lg border border-slate-100 bg-slate-50 p-3">
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                            Top Title Idea
+                          </p>
+                          <p className="mt-1 text-sm font-semibold text-slate-900">{s.suggested_titles[0]}</p>
+                        </div>
+
+                        <p className="mt-3 text-xs leading-relaxed text-slate-600">
+                          <strong className="text-slate-900">UK Angle:</strong> {s.uk_angle}
+                        </p>
+                      </div>
+
+                      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+                        <button
+                          type="button"
+                          onClick={() => copyBriefPrompt(s)}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                        >
+                          {copiedKey === `prompt:${s.cluster}` ? (
+                            <>
+                              <Check className="h-3.5 w-3.5 text-emerald-600" /> Copied Prompt
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3.5 w-3.5" /> Copy Brief Prompt
+                            </>
+                          )}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openBriefDrawer(s)}
+                          className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
+                        >
+                          Open Brief &amp; Sources
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* TAB 2: BLOG RADAR FEED */}
+          {activeTab === "articles" && (
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+                <div className="relative min-w-[220px] flex-1">
+                  <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                  <input
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search titles, summaries, topics..."
+                    className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-9 pr-3 text-sm text-slate-900 outline-none focus:border-sky-500 focus:bg-white"
+                  />
+                </div>
+
+                <select
+                  value={selectedCompetitor}
+                  onChange={(e) => setSelectedCompetitor(e.target.value)}
+                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-700 outline-none"
+                >
+                  <option value="all">All Competitors</option>
+                  {store.competitors.map((c) => (
+                    <option key={c.id} value={c.id}>{c.name}</option>
+                  ))}
+                </select>
+
+                <select
+                  value={selectedCluster}
+                  onChange={(e) => setSelectedCluster(e.target.value)}
+                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-700 outline-none"
+                >
+                  <option value="all">All Clusters</option>
+                  {clusters.map((cl) => (
+                    <option key={cl} value={cl}>{cl}</option>
+                  ))}
+                </select>
+
+                <select
+                  value={dateWindow}
+                  onChange={(e) => setDateWindow(e.target.value as "all" | "7" | "30" | "90")}
+                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-700 outline-none"
+                >
+                  <option value="all">All Dates</option>
+                  <option value="7">Last 7 Days</option>
+                  <option value="30">Last 30 Days</option>
+                  <option value="90">Last 90 Days</option>
+                </select>
+
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700">
+                  <input
+                    type="checkbox"
+                    checked={onlyNew}
+                    onChange={(e) => setOnlyNew(e.target.checked)}
+                    className="h-3.5 w-3.5 rounded text-sky-600"
+                  />
+                  New Only
+                </label>
+              </div>
+
+              <div className="space-y-2.5">
+                {filteredArticles.map((art) => (
+                  <article
+                    key={art.url}
+                    className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-sky-300"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2 text-xs">
+                        <span className="font-semibold text-slate-900">{art.competitor_name}</span>
+                        <span className="text-slate-300">•</span>
+                        <span className="tabular-nums text-slate-500">{shortDate(art.published_at)}</span>
+                        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 font-medium text-slate-700">
                           {art.topic_cluster}
                         </span>
+                        {art.is_new_in_last_run && (
+                          <span className="rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold text-white">
+                            NEW
+                          </span>
+                        )}
+                      </div>
+                      <a
+                        href={art.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-sky-600 hover:text-sky-700"
+                      >
+                        Read Post <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
+                    <h3 className="mt-1.5 text-base font-semibold text-slate-900">
+                      <a href={art.url} target="_blank" rel="noopener noreferrer" className="hover:text-sky-700">
+                        {art.title}
+                      </a>
+                    </h3>
+                    {art.summary && (
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600">{art.summary}</p>
+                    )}
+                  </article>
+                ))}
+                {filteredArticles.length === 0 && (
+                  <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+                    No articles match your current filters.
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* TAB 3: COMPETITORS & LINKEDIN */}
+          {activeTab === "competitors" && (
+            <div className="space-y-6">
+              <form
+                onSubmit={handleAddCompetitor}
+                className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+              >
+                <h3 className="text-base font-bold text-slate-900">Add New Competitor</h3>
+                <p className="mt-0.5 text-xs text-slate-500">
+                  Paste any website URL — auto-discovers RSS feed, sitemap, blog path, and LinkedIn company page.
+                </p>
+                <div className="mt-4 grid gap-3 md:grid-cols-4">
+                  <input
+                    type="text"
+                    required
+                    value={newUrl}
+                    onChange={(e) => setNewUrl(e.target.value)}
+                    placeholder="https://competitor.com"
+                    className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-sky-500 focus:bg-white md:col-span-2"
+                  />
+                  <input
+                    type="text"
+                    value={newName}
+                    onChange={(e) => setNewName(e.target.value)}
+                    placeholder="Display Name (optional)"
+                    className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-sky-500 focus:bg-white"
+                  />
+                  <button
+                    type="submit"
+                    disabled={addingComp}
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60"
+                  >
+                    <Plus className="h-4 w-4" />
+                    {addingComp ? "Probing..." : "Add Competitor"}
+                  </button>
+                </div>
+                <input
+                  type="text"
+                  value={newLinkedin}
+                  onChange={(e) => setNewLinkedin(e.target.value)}
+                  placeholder="Optional LinkedIn Company URL (e.g. https://www.linkedin.com/company/...)"
+                  className="mt-3 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-sky-500 focus:bg-white"
+                />
+              </form>
+
+              <div className="grid gap-4 md:grid-cols-2">
+                {store.competitors.map((comp) => {
+                  const count = store.articles.filter((a) => a.competitor_id === comp.id).length;
+                  const active = comp.enabled !== false;
+                  const isEditing = editingCompId === comp.id;
+
+                  return (
+                    <div
+                      key={comp.id}
+                      className={`rounded-xl border bg-white p-4 shadow-sm transition ${
+                        active ? "border-slate-200" : "border-slate-200 opacity-65"
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span
+                              className={`h-2 w-2 rounded-full ${
+                                !active ? "bg-slate-400" : comp.last_error ? "bg-rose-500" : "bg-emerald-500"
+                              }`}
+                            />
+                            <h4 className="text-base font-bold text-slate-900">{comp.name}</h4>
+                          </div>
+                          <p className="mt-0.5 text-xs text-slate-500">
+                            {count} posts · Last scan: {shortDate(comp.last_scanned_at)}
+                          </p>
+                        </div>
+
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => (isEditing ? setEditingCompId(null) : startEditCompetitor(comp))}
+                            title="Edit links"
+                            className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100"
+                          >
+                            <Edit3 className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            disabled={scanning}
+                            onClick={() => handleScan(comp.id)}
+                            title="Scan this competitor"
+                            className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100"
+                          >
+                            <RefreshCw
+                              className={`h-3.5 w-3.5 ${
+                                scanning && scanningId === comp.id ? "animate-spin text-sky-600" : ""
+                              }`}
+                            />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleToggleCompetitor(comp)}
+                            title={active ? "Pause monitoring" : "Resume monitoring"}
+                            className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100"
+                          >
+                            {active ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5 text-emerald-600" />}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteCompetitor(comp)}
+                            title="Remove competitor"
+                            className="rounded-lg border border-rose-200 bg-rose-50 p-1.5 text-rose-600 hover:bg-rose-100"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </div>
+
+                      {isEditing ? (
+                        <div className="mt-3 space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
+                          <input
+                            type="text"
+                            value={editCompName}
+                            onChange={(e) => setEditCompName(e.target.value)}
+                            placeholder="Competitor name"
+                            className="w-full rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs"
+                          />
+                          <input
+                            type="text"
+                            value={editCompFeed}
+                            onChange={(e) => setEditCompFeed(e.target.value)}
+                            placeholder="RSS Feed URL (optional)"
+                            className="w-full rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs"
+                          />
+                          <input
+                            type="text"
+                            value={editCompLinkedin}
+                            onChange={(e) => setEditCompLinkedin(e.target.value)}
+                            placeholder="LinkedIn Company URL"
+                            className="w-full rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs"
+                          />
+                          <div className="flex justify-end gap-2">
+                            <button
+                              type="button"
+                              onClick={() => setEditingCompId(null)}
+                              className="rounded px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-200"
+                            >
+                              Cancel
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => saveEditCompetitor(comp.id)}
+                              className="inline-flex items-center gap-1 rounded bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white hover:bg-slate-800"
+                            >
+                              <Save className="h-3 w-3" /> Save
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="mt-3 flex flex-wrap gap-2 text-xs">
+                          <a
+                            href={comp.site_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-medium text-slate-700 hover:border-sky-300 hover:text-sky-700"
+                          >
+                            <Globe className="h-3.5 w-3.5" /> Website
+                          </a>
+                          {comp.feed_url ? (
+                            <a
+                              href={comp.feed_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-medium text-emerald-700"
+                            >
+                              <Rss className="h-3.5 w-3.5" /> RSS Feed
+                            </a>
+                          ) : (
+                            <span className="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-medium text-slate-500">
+                              Sitemap + Blog
+                            </span>
+                          )}
+                          {comp.linkedin_url && (
+                            <a
+                              href={comp.linkedin_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 rounded-md border border-sky-200 bg-sky-50 px-2.5 py-1 font-medium text-sky-700 hover:bg-sky-100"
+                            >
+                              <Linkedin className="h-3.5 w-3.5" /> LinkedIn
+                            </a>
+                          )}
+                        </div>
+                      )}
+
+                      {comp.last_error && (
+                        <p className="mt-2 flex items-center gap-1.5 rounded-md bg-rose-50 px-2.5 py-1.5 text-xs text-rose-700">
+                          <AlertTriangle className="h-3.5 w-3.5 shrink-0" /> {comp.last_error}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* TAB 4: SCAN HISTORY */}
+          {activeTab === "activity" && (
+            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+              <table className="w-full text-left text-sm">
+                <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
+                  <tr>
+                    <th className="px-4 py-3">Timestamp</th>
+                    <th className="px-4 py-3">Posts Fetched</th>
+                    <th className="px-4 py-3">New Discovered</th>
+                    <th className="px-4 py-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {store.runs.map((r, i) => (
+                    <tr key={`${r.run_at}-${i}`} className="hover:bg-slate-50">
+                      <td className="px-4 py-3 text-slate-700">{formatDateTime(r.run_at)}</td>
+                      <td className="px-4 py-3 tabular-nums font-medium text-slate-900">{r.total_fetched}</td>
+                      <td className="px-4 py-3 tabular-nums font-semibold text-emerald-600">{r.new_articles}</td>
+                      <td className="px-4 py-3">
+                        {r.errors?.length ? (
+                          <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700">
+                            {r.errors.length} warning(s)
+                          </span>
+                        ) : (
+                          <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+                            Healthy
+                          </span>
+                        )}
                       </td>
                     </tr>
                   ))}
-                  {filteredArticles.length === 0 && (
-                    <tr>
-                      <td colSpan={4} className="px-4 py-10 text-center text-slate-400">
-                        No articles match your current filters.
-                      </td>
-                    </tr>
-                  )}
                 </tbody>
               </table>
             </div>
-          </div>
+          )}
         </div>
-      )}
+      </main>
 
-      {/* TAB 3: COMPETITOR MANAGER & LINKEDIN */}
-      {activeTab === "competitors" && (
-        <div className="space-y-6">
-          {/* Add Competitor Form */}
-          <form
-            onSubmit={handleAddCompetitor}
-            className="rounded-xl border border-slate-800 bg-slate-900/75 p-5"
-          >
-            <h2 className="text-base font-semibold text-white">Add New Competitor</h2>
-            <p className="mt-1 text-xs text-slate-400">
-              Enter their website URL — the tool automatically probes their RSS feed, XML sitemap, blog URL, and LinkedIn company page.
-            </p>
-            <div className="mt-4 grid gap-3 md:grid-cols-4">
-              <input
-                type="text"
-                required
-                value={newUrl}
-                onChange={(e) => setNewUrl(e.target.value)}
-                placeholder="https://competitor.com"
-                className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 outline-none focus:border-sky-500 md:col-span-2"
-              />
-              <input
-                type="text"
-                value={newName}
-                onChange={(e) => setNewName(e.target.value)}
-                placeholder="Display Name (optional)"
-                className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 outline-none focus:border-sky-500"
-              />
+      {/* Slide-Over Topic Brief & Outline Drawer */}
+      {activeDrawerTopic && (
+        <div className="fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-[1px]">
+          <div className="flex h-full w-full max-w-xl flex-col bg-white shadow-2xl">
+            <div className="flex items-start justify-between border-b border-slate-200 px-6 py-4">
+              <div>
+                <span className="text-xs font-semibold uppercase tracking-wider text-sky-600">
+                  Content Brief Builder
+                </span>
+                <h3 className="mt-0.5 text-lg font-bold text-slate-900">{activeDrawerTopic.cluster}</h3>
+              </div>
               <button
-                type="submit"
-                disabled={addingComp}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:opacity-60"
+                type="button"
+                onClick={() => setDrawerCluster(null)}
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
               >
-                <Plus className="h-4 w-4" />
-                {addingComp ? "Probing..." : "Auto-Detect & Add"}
+                <X className="h-5 w-5" />
               </button>
             </div>
-            <input
-              type="text"
-              value={newLinkedin}
-              onChange={(e) => setNewLinkedin(e.target.value)}
-              placeholder="Optional LinkedIn Company URL (if not auto-detected)"
-              className="mt-3 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 outline-none focus:border-sky-500"
-            />
-          </form>
 
-          {/* Competitor Cards */}
-          <div className="grid gap-4 md:grid-cols-2">
-            {store.competitors.map((comp) => {
-              const articleCount = store.articles.filter((a) => a.competitor_id === comp.id).length;
-              const isEnabled = comp.enabled !== false;
-              return (
-                <div
-                  key={comp.id}
-                  className={`rounded-xl border p-4 transition ${
-                    isEnabled
-                      ? "border-slate-800 bg-slate-900/75"
-                      : "border-slate-800/60 bg-slate-950/60 opacity-70"
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <h3 className="text-base font-semibold text-white">{comp.name}</h3>
-                      <p className="text-xs text-slate-400">
-                        {articleCount} tracked article(s) · Last scan: {shortDate(comp.last_scanned_at)}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        disabled={scanning}
-                        onClick={() => handleScan(comp.id)}
-                        title="Scan this competitor now"
-                        className="rounded-lg border border-slate-700 bg-slate-800 p-2 text-slate-300 hover:bg-slate-700"
-                      >
-                        <RefreshCw
-                          className={`h-3.5 w-3.5 ${
-                            scanning && scanningId === comp.id ? "animate-spin text-sky-400" : ""
-                          }`}
-                        />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleToggleCompetitor(comp)}
-                        className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${
-                          isEnabled
-                            ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                            : "border-slate-700 bg-slate-800 text-slate-400"
-                        }`}
-                      >
-                        {isEnabled ? "Active" : "Paused"}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteCompetitor(comp)}
-                        title="Remove competitor"
-                        className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-2 text-rose-300 hover:bg-rose-500/20"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="mt-3 flex flex-wrap gap-2 text-xs">
-                    <a
-                      href={comp.site_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1 text-slate-300 hover:border-sky-500/50 hover:text-sky-300"
+            <div className="flex-1 space-y-5 overflow-y-auto px-6 py-5">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  Suggested Titles (Click to Copy)
+                </p>
+                <div className="mt-2 space-y-2">
+                  {activeDrawerTopic.suggested_titles.map((title) => (
+                    <button
+                      key={title}
+                      type="button"
+                      onClick={() => copyText(`title:${title}`, title)}
+                      className="flex w-full items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-left text-sm font-medium text-slate-900 hover:border-sky-300 hover:bg-sky-50/40"
                     >
-                      <Globe className="h-3.5 w-3.5" /> Website
-                    </a>
-                    {comp.feed_url ? (
-                      <a
-                        href={comp.feed_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1 text-emerald-300 hover:border-emerald-500/50"
-                      >
-                        <Rss className="h-3.5 w-3.5" /> RSS Feed
-                      </a>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-950 px-2.5 py-1 text-slate-400">
-                        Sitemap + Blog Mode
-                      </span>
-                    )}
-                    {comp.linkedin_url && (
-                      <a
-                        href={comp.linkedin_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-md border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 text-sky-300 hover:bg-sky-500/20"
-                      >
-                        <Linkedin className="h-3.5 w-3.5" /> LinkedIn Page
-                      </a>
-                    )}
-                  </div>
-
-                  {comp.last_error && (
-                    <p className="mt-2 rounded bg-rose-500/10 px-2.5 py-1 text-xs text-rose-300">
-                      Warning: {comp.last_error}
-                    </p>
-                  )}
+                      <span>{title}</span>
+                      {copiedKey === `title:${title}` ? (
+                        <Check className="h-4 w-4 shrink-0 text-emerald-600" />
+                      ) : (
+                        <Copy className="h-4 w-4 shrink-0 text-slate-400" />
+                      )}
+                    </button>
+                  ))}
                 </div>
-              );
-            })}
-          </div>
+              </div>
 
-          <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 text-xs text-slate-400">
-            <strong className="text-slate-200">LinkedIn Articles Note:</strong> LinkedIn blocks unauthenticated scraping and provides no public RSS feeds. Company LinkedIn links above give one-click access to check their LinkedIn articles/newsletters, while website blogs &amp; sitemaps are tracked automatically every day via GitHub Actions.
+              <div className="rounded-xl border border-sky-100 bg-sky-50/60 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wider text-sky-700">
+                  UK Differentiation Angle ({store.target_company.name})
+                </p>
+                <p className="mt-1 text-sm text-slate-700">{activeDrawerTopic.uk_angle}</p>
+                <p className="mt-2 text-xs text-slate-500">
+                  <strong>Target Audience:</strong> {activeDrawerTopic.target_audience}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  Starter H2 Outline
+                </p>
+                <ol className="mt-2 space-y-1.5 rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-700">
+                  {activeDrawerTopic.starter_outline.map((item, i) => (
+                    <li key={item} className="flex gap-2">
+                      <span className="font-semibold text-sky-600">{i + 1}.</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  Competitor Articles ({activeDrawerTopic.source_articles.length})
+                </p>
+                <ul className="mt-2 space-y-2">
+                  {activeDrawerTopic.source_articles.map((art) => (
+                    <li
+                      key={art.url}
+                      className="rounded-lg border border-slate-200 p-2.5 text-xs hover:border-sky-200"
+                    >
+                      <a
+                        href={art.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-semibold text-sky-700 hover:underline"
+                      >
+                        {art.title}
+                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                      </a>
+                      <p className="mt-0.5 text-slate-500">
+                        {art.competitor_name} · {shortDate(art.published_at)}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  Team Notes / Assigned Writer
+                </label>
+                <textarea
+                  rows={3}
+                  value={drawerNotes}
+                  onChange={(e) => setDrawerNotes(e.target.value)}
+                  placeholder="Add keywords, target publish date, or writer notes..."
+                  className="mt-1.5 w-full rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900 outline-none focus:border-sky-500 focus:bg-white"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-6 py-4">
+              <button
+                type="button"
+                onClick={() => copyBriefPrompt(activeDrawerTopic)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+              >
+                {copiedKey === `prompt:${activeDrawerTopic.cluster}` ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-emerald-600" /> Copied!
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" /> Copy AI Brief Prompt
+                  </>
+                )}
+              </button>
+
+              <div className="flex items-center gap-2">
+                <select
+                  value={activeDrawerTopic.status}
+                  onChange={(e) =>
+                    handleSaveTopic(activeDrawerTopic.cluster, e.target.value as TopicStatus, drawerNotes)
+                  }
+                  className={`rounded-lg border px-3 py-2 text-xs font-semibold capitalize outline-none ${STATUS_BADGE[activeDrawerTopic.status]}`}
+                >
+                  <option value="idea">Idea</option>
+                  <option value="planned">Planned</option>
+                  <option value="published">Published</option>
+                  <option value="dismissed">Dismissed</option>
+                </select>
+                <button
+                  type="button"
+                  disabled={savingTopic}
+                  onClick={() =>
+                    handleSaveTopic(activeDrawerTopic.cluster, activeDrawerTopic.status, drawerNotes)
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+                >
+                  <Save className="h-3.5 w-3.5" />
+                  {savingTopic ? "Saving..." : "Save Notes"}
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}

@@ -282,7 +282,14 @@ export function buildTopicSuggestions(
       meta?.uk_angle ??
       "Localize the topic for UK RIBA stages, ISO 19650 compliance, and measurable ROI.";
     const audience = meta?.target_audience ?? "Architects, Contractors & BIM Managers";
-    const status: TopicStatus = workflow[clusterName]?.status ?? "idea";
+    const workflowEntry = workflow[clusterName];
+    const status: TopicStatus = workflowEntry?.status ?? "idea";
+    const starterOutline = [
+      `Why UK AEC teams are focusing on ${clusterName} right now`,
+      `Core deliverables, LOD/tolerance benchmarks & common pitfalls`,
+      `How ${brand} delivers this under ISO 19650 & RIBA stages`,
+      `Pre-project brief checklist & turnaround expectations`,
+    ];
 
     return {
       cluster: clusterName,
@@ -294,8 +301,10 @@ export function buildTopicSuggestions(
       reactive_idea: `Counter-angle to "${newest.title.slice(0, 75)}": add UK RIBA tolerances, deliverable checklists, and real project benchmarks.`,
       uk_angle: ukAngle,
       target_audience: audience,
+      starter_outline: starterOutline,
       source_articles: sorted.slice(0, 6),
       status,
+      notes: workflowEntry?.notes ?? "",
     };
   });
 }
