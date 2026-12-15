@@ -76,6 +76,20 @@ async function fetchText(url, timeoutMs = 12000) {
   }
 }
 
+function cleanArticleUrl(raw) {
+  const trimmed = String(raw || "").trim();
+  try {
+    const u = new URL(trimmed);
+    u.hash = "";
+    for (const key of Array.from(u.searchParams.keys())) {
+      if (key.toLowerCase().startsWith("utm_")) u.searchParams.delete(key);
+    }
+    return u.toString();
+  } catch {
+    return trimmed.split("#")[0];
+  }
+}
+
 async function scanCompetitor(comp, nowIso) {
   if (comp.feed_url) {
     try {
@@ -86,7 +100,7 @@ async function scanCompetitor(comp, nowIso) {
         return {
           articles: items.slice(0, LIMIT).map((item) => {
             const title = stripHtml(textVal(item.title), 200);
-            const url = textVal(item.link).split("#")[0].trim();
+            const url = cleanArticleUrl(textVal(item.link));
             const published_at = normalizeDate(textVal(item.pubDate) || textVal(item["dc:date"]));
             const categories = asArray(item.category).map((c) => stripHtml(textVal(c), 60)).filter(Boolean);
             const summary = stripHtml(textVal(item.description) || textVal(item["content:encoded"]));

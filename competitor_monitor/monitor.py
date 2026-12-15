@@ -80,8 +80,8 @@ TOPIC_CLUSTERS: tuple[TopicCluster, ...] = (
         ),
         target_audience="Laser Scanning Surveyors, Renovation Architects, Facility Owners",
         suggested_formats=(
-            "Scan-to-BIM Tolerance & Pricing Matrix: LoA 200 vs. 300 vs. 400",
-            "How to Scope a Point-Cloud-to-Revit RFP (E57/RCP Specs & QA Checklist)",
+            "LoA vs. LOD Accuracy Matrix: Preventing Over-Modeling Costs",
+            "E57/RCP Point Cloud Handoff Standards: Fixing Coordinate Drift",
         ),
     ),
     TopicCluster(
@@ -153,8 +153,8 @@ TOPIC_CLUSTERS: tuple[TopicCluster, ...] = (
         ),
         target_audience="Hyperscale Developers, Mission-Critical MEP Engineers, EPC Contractors",
         suggested_formats=(
-            "Liquid Cooling & High-Density Power BIM Coordination for AI Data Centers",
-            "Zero-Downtime Brownfield Scan-to-BIM & Prefab Skid Workflows",
+            "Liquid Cooling, High-Density Power & Busway Coordination for AI Facilities",
+            "Chiller Plant & MEP Skid Tie-In Modeling for Live Facility Upgrades",
         ),
     ),
     TopicCluster(
@@ -179,8 +179,8 @@ TOPIC_CLUSTERS: tuple[TopicCluster, ...] = (
         ),
         target_audience="Structural Engineers, Steel Detailers, Precast & LGS Manufacturers",
         suggested_formats=(
-            "LOD 350 vs. LOD 400 Structural BIM: What Fabricators Need in Shop Drawings",
-            "Revit-to-Tekla Interoperability Best Practices",
+            "Connection Detailing, Embed Plates & Rebar Congestion Audits",
+            "Revit-to-Tekla Interoperability Playbook: Preventing Data Loss",
         ),
     ),
     TopicCluster(
@@ -231,8 +231,8 @@ TOPIC_CLUSTERS: tuple[TopicCluster, ...] = (
         ),
         target_audience="Architecture Principals, Engineering Partners, Fit-Out Contractors",
         suggested_formats=(
-            "High-Performance Revit Families Without File Bloat",
-            "How AEC Firms Scale CD Sets Without Compromising Model QA",
+            "Manufacturer Content QA Specs: Geometry Budgets & OmniClass Tagging",
+            "Scaling Multi-Discipline CD Production Pods Without Model Bloat",
         ),
     ),
     TopicCluster(
@@ -260,8 +260,8 @@ TOPIC_CLUSTERS: tuple[TopicCluster, ...] = (
         ),
         target_audience="BIM Leads, Sustainability Engineers, Public & Private Tender Teams",
         suggested_formats=(
-            "ISO 19650 & OpenBIM (IFC4) Execution Playbook for Multi-Vendor Teams",
-            "Using Coordinated BIM Quantities for Embodied Carbon & DfMA Optimization",
+            "MIDP, TIDP & CDE Container Rules for Multi-Vendor Model Federation",
+            "Coordinated QTOs for Early-Stage Embodied Carbon & DfMA",
         ),
     ),
 )

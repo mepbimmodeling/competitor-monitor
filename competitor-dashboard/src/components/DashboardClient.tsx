@@ -30,7 +30,44 @@ import {
 } from "lucide-react";
 import type { StorageMode } from "@/lib/storage";
 import { buildIndustryTrends } from "@/lib/trends";
-import type { Competitor, MonitorStore, TopicStatus, TopicSuggestion } from "@/lib/types";
+import type { Competitor, MonitorStore, TopicStatus, TopicSuggestion, UniquenessCheck } from "@/lib/types";
+
+function UniquenessBadge({ check }: { check?: UniquenessCheck }) {
+  if (!check) return null;
+  if (check.status === "overlap_warning") {
+    return (
+      <span
+        title={
+          check.closest_article
+            ? `Near-match (${check.max_overlap_pct}%): ${check.closest_article.title} (${check.closest_article.competitor_name})`
+            : undefined
+        }
+        className="inline-flex items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800"
+      >
+        Overlap {check.max_overlap_pct}%
+      </span>
+    );
+  }
+  if (check.status === "distinct_angle") {
+    return (
+      <span
+        title={
+          check.closest_article
+            ? `Distinct angle (${check.max_overlap_pct}% keyword overlap with "${check.closest_article.title}")`
+            : undefined
+        }
+        className="inline-flex items-center gap-1 rounded bg-sky-100 px-1.5 py-0.5 text-[10px] font-semibold text-sky-800"
+      >
+        Distinct · {check.max_overlap_pct}% overlap
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-1 rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800">
+      Verified Unique
+    </span>
+  );
+}
 
 interface Props {
   initialStore: MonitorStore;
@@ -675,9 +712,12 @@ export default function DashboardClient({
                         </div>
 
                         <div className="mt-4 rounded-lg border border-slate-100 bg-slate-50 p-3">
-                          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                            Top Title Idea
-                          </p>
+                          <div className="flex items-center justify-between gap-2">
+                            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                              Top Title Idea
+                            </p>
+                            <UniquenessBadge check={s.title_uniqueness?.[0]} />
+                          </div>
                           <p className="mt-1 text-sm font-semibold text-slate-900">{s.suggested_titles[0]}</p>
                         </div>
 
@@ -820,7 +860,7 @@ export default function DashboardClient({
                                 className="flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-3.5 transition hover:border-sky-300"
                               >
                                 <div>
-                                  <div className="flex items-center justify-between gap-2">
+                                  <div className="flex flex-wrap items-center justify-between gap-1.5">
                                     <span
                                       className={`rounded px-2 py-0.5 text-[10px] font-bold ${
                                         idea.intent.startsWith("BOFU")
@@ -830,6 +870,7 @@ export default function DashboardClient({
                                     >
                                       {idea.intent}
                                     </span>
+                                    <UniquenessBadge check={idea.uniqueness} />
                                   </div>
                                   <h4 className="mt-2 text-sm font-semibold leading-snug text-slate-900">
                                     {idea.title}
@@ -1268,21 +1309,33 @@ export default function DashboardClient({
                   Suggested Titles (Click to Copy)
                 </p>
                 <div className="mt-2 space-y-2">
-                  {activeDrawerTopic.suggested_titles.map((title) => (
-                    <button
-                      key={title}
-                      type="button"
-                      onClick={() => copyText(`title:${title}`, title)}
-                      className="flex w-full items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-left text-sm font-medium text-slate-900 hover:border-sky-300 hover:bg-sky-50/40"
-                    >
-                      <span>{title}</span>
-                      {copiedKey === `title:${title}` ? (
-                        <Check className="h-4 w-4 shrink-0 text-emerald-600" />
-                      ) : (
-                        <Copy className="h-4 w-4 shrink-0 text-slate-400" />
-                      )}
-                    </button>
-                  ))}
+                  {activeDrawerTopic.suggested_titles.map((title, idx) => {
+                    const uq = activeDrawerTopic.title_uniqueness?.[idx];
+                    return (
+                      <div key={title} className="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
+                        <button
+                          type="button"
+                          onClick={() => copyText(`title:${title}`, title)}
+                          className="flex w-full items-center justify-between gap-2 text-left text-sm font-medium text-slate-900 hover:text-sky-700"
+                        >
+                          <span>{title}</span>
+                          {copiedKey === `title:${title}` ? (
+                            <Check className="h-4 w-4 shrink-0 text-emerald-600" />
+                          ) : (
+                            <Copy className="h-4 w-4 shrink-0 text-slate-400" />
+                          )}
+                        </button>
+                        <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+                          <UniquenessBadge check={uq} />
+                          {uq?.closest_article && (
+                            <span className="truncate">
+                              Closest: &ldquo;{uq.closest_article.title}&rdquo; ({uq.closest_article.competitor_name})
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 

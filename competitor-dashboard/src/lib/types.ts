@@ -58,6 +58,17 @@ export interface MonitorStore {
   topic_workflow: Record<string, TopicWorkflowEntry>;
 }
 
+export interface UniquenessCheck {
+  status: "unique" | "distinct_angle" | "overlap_warning";
+  max_overlap_pct: number;
+  shared_terms: string[];
+  closest_article?: {
+    title: string;
+    url: string;
+    competitor_name: string;
+  };
+}
+
 export interface TopicSuggestion {
   cluster: string;
   competitor_count: number;
@@ -65,6 +76,7 @@ export interface TopicSuggestion {
   new_count: number;
   competitors_active: string[];
   suggested_titles: string[];
+  title_uniqueness: UniquenessCheck[];
   reactive_idea: string;
   differentiation_angle: string;
   target_audience: string;
@@ -79,6 +91,7 @@ export interface IndustryTrendIdea {
   target_buyer: string;
   intent: "BOFU · Lead Gen" | "MOFU · Authority";
   angle: string;
+  uniqueness?: UniquenessCheck;
 }
 
 export interface IndustryTrend {

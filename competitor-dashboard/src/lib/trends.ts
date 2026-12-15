@@ -1,3 +1,4 @@
+import { checkTitleUniqueness } from "./uniqueness";
 import type { Article, IndustryTrend } from "./types";
 
 export const GLOBAL_AEC_INDUSTRY_TRENDS: IndustryTrend[] = [
@@ -19,16 +20,16 @@ export const GLOBAL_AEC_INDUSTRY_TRENDS: IndustryTrend[] = [
         angle: "Show exact rack-row, containment, and pipe-rack tolerance rules for zero-rework installation.",
       },
       {
-        title: "Live Data Center Retrofits with Scan-to-BIM: Capturing As-Builts Without Downtime",
+        title: "Raised-Floor, Busway & CDU Clearance Rules for Phased Data Center Expansions",
         target_buyer: "Data Center Operators & Facility Engineers",
         intent: "BOFU · Lead Gen",
         angle: "Cover non-intrusive LiDAR scanning windows, point cloud registration accuracy, and tie-in verification.",
       },
       {
-        title: "Pre-Assembled MEP Skid & White-Space Modularization Using LOD 400 Models",
+        title: "Pre-Assembled MEP Skid & White-Space Modularization for Rapid Capacity Rollouts",
         target_buyer: "Design-Build Contractors & Prefab Shops",
         intent: "MOFU · Authority",
-        angle: "Explain how fabrication-grade BIM cuts site labor bottlenecks on tight speed-to-market schedules.",
+        angle: "Explain how fabrication-grade coordination cuts site labor bottlenecks on tight speed-to-market schedules.",
       },
     ],
   },
@@ -44,22 +45,22 @@ export const GLOBAL_AEC_INDUSTRY_TRENDS: IndustryTrend[] = [
     matching_clusters: ["Scan to BIM & Point Cloud"],
     article_ideas: [
       {
-        title: "LOA vs. LOD in Scan-to-BIM: How to Scope As-Built Precision Without Blowing Your Budget",
+        title: "LOA vs. LOD Accuracy Matrix: Preventing Over-Modeling Costs in Point Cloud Projects",
         target_buyer: "Survey Firms & Renovation Architects",
         intent: "BOFU · Lead Gen",
         angle: "Include a clear scope matrix comparing LOA 20/30/40 tolerances against modeling cost and turnaround.",
       },
       {
-        title: "Adaptive Reuse BIM Playbook: Turning Heritage & Commercial Point Clouds into Clean Revit Models",
+        title: "Out-of-Plumb Walls & Concealed MEP: Modeling Reality in Historic Commercial Conversions",
         target_buyer: "Architectural Principals & Developers",
         intent: "MOFU · Authority",
         angle: "Address out-of-plumb walls, concealed MEP assumptions, and deviation heatmaps.",
       },
       {
-        title: "Scan-to-CAD vs. Scan-to-BIM: Real Cost, Deliverable & Downstream Clash Trade-Offs",
+        title: "Point Cloud Registration & Deviation Heatmaps: Proving As-Built Accuracy to Owners",
         target_buyer: "Project Managers & MEP Retrofit Teams",
         intent: "BOFU · Lead Gen",
-        angle: "Give an honest decision framework for when 2D DWG elevations suffice vs. full 3D BIM.",
+        angle: "Show how verifiable deviation tolerances prevent disputes between surveyors, modelers, and GCs.",
       },
     ],
   },
@@ -75,13 +76,13 @@ export const GLOBAL_AEC_INDUSTRY_TRENDS: IndustryTrend[] = [
     matching_clusters: ["Structural BIM, Steel Detailing & Fabrication", "MEP Coordination & Clash Detection"],
     article_ideas: [
       {
-        title: "Why LOD 300 Fails on the Shop Floor: Upgrading MEP & Steel Models to True LOD 400",
+        title: "Hanger Loads, Weld Gaps & Spool Sheets: Preparing Mechanical Models for Offsite Prefab",
         target_buyer: "M&E Subcontractors & Steel Fabricators",
         intent: "BOFU · Lead Gen",
         angle: "Break down valve/fitting specs, spool numbering, hanger spacing, and fabrication BOM accuracy.",
       },
       {
-        title: "BIM-to-Fabrication for Glazing, Curtain Wall & Facade Contractors: Shop Drawing QA Checklist",
+        title: "Curtain Wall Embeds, Slab-Edge Tolerances & Facade Fabrication Checklists",
         target_buyer: "Facade & Envelope Contractors",
         intent: "BOFU · Lead Gen",
         angle: "Highlight anchor embed coordination, thermal break details, and slab-edge tolerances.",
@@ -112,10 +113,10 @@ export const GLOBAL_AEC_INDUSTRY_TRENDS: IndustryTrend[] = [
         angle: "Show a real clash priority matrix (hard vs. clearance vs. false positive) that cuts coordination meetings in half.",
       },
       {
-        title: "Building Lightweight Parametric Revit Families Without File Bloat (Performance Benchmark Guide)",
+        title: "Manufacturer Content QA Specs: Geometry Budgets, Shared Parameters & OmniClass Tagging",
         target_buyer: "Building Product Manufacturers & BIM Managers",
         intent: "BOFU · Lead Gen",
-        angle: "Specify file-size ceilings, nested geometry rules, and LOD visibility settings.",
+        angle: "Specify polygon/file-size ceilings, nested geometry rules, and LOD visibility settings.",
       },
       {
         title: "Automated Revit Model Health Audits: 8 Checks Before Every CDE Submission",
@@ -137,7 +138,7 @@ export const GLOBAL_AEC_INDUSTRY_TRENDS: IndustryTrend[] = [
     matching_clusters: ["Standards, Compliance & Sustainability", "General BIM & AEC Insights"],
     article_ideas: [
       {
-        title: "Practical ISO 19650 BIM Execution Plan (BEP) Guide for Multi-Discipline Delivery Teams",
+        title: "MIDP, TIDP & CDE Container Rules: Making Multi-Vendor Model Federation Actually Work",
         target_buyer: "Project Directors & Lead Appointed Parties",
         intent: "MOFU · Authority",
         angle: "Translate TIDP/MIDP, container naming, and status codes into a repeatable weekly workflow.",
@@ -180,10 +181,10 @@ export const GLOBAL_AEC_INDUSTRY_TRENDS: IndustryTrend[] = [
         angle: "Show how clean material takeoff classification feeds LCA tools without manual spreadsheet rework.",
       },
       {
-        title: "Constructability Review vs. Value Engineering: Quantifying RFI Savings Before Tender",
+        title: "Pre-Bid Clash & Sequencing Audits: How General Contractors De-Risk Lump-Sum Tenders",
         target_buyer: "General Contractors & Owners' Reps",
         intent: "BOFU · Lead Gen",
-        angle: "Highlight measurable ROI of pre-bid BIM constructability checks.",
+        angle: "Highlight measurable ROI of pre-bid constructability checks and RFI avoidance before award.",
       },
     ],
   },
@@ -203,6 +204,10 @@ export function buildIndustryTrends(articles: Article[]): EnrichedIndustryTrend[
     const competitors = Array.from(new Set(related.map((a) => a.competitor_name))).sort();
     return {
       ...trend,
+      article_ideas: trend.article_ideas.map((idea) => ({
+        ...idea,
+        uniqueness: checkTitleUniqueness(idea.title, articles),
+      })),
       competitor_post_count: related.length,
       competitors_covering: competitors,
       related_articles: related.slice(0, 5),

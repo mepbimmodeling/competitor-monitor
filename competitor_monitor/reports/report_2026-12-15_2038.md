@@ -1,9 +1,9 @@
 # Competitor Blog & Topic Intelligence Report — BIM & CAD Intelligence
 
-- **Generated (UTC):** 2026-12-15T14:51:56Z
+- **Generated (UTC):** 2026-12-15T15:08:41Z
 - **Competitors Monitored:** 8
 - **Articles Scanned This Run:** 64
-- **Newly Discovered Articles:** 1
+- **Newly Discovered Articles:** 0
 
 ## 1. Recommended New Blog Topics (Prioritized)
 
@@ -16,7 +16,7 @@
 - **Differentiation Angle (BIM & CAD Intelligence):** Target field pain points: false-positive clash filtering, sloped gravity piping vs. structural steel, hanger/maintenance clearance rules, and reducing MEP RFIs.
 - **Quick Win:** Fresh Counter-Angle to '3D BIM Electrical Modeling for Better Design Coordination': Add exact project tolerances, deliverable checklists, and turnaround benchmarks.
 - **Competitor Articles Triggering This:**
-  - [3D BIM Electrical Modeling for Better Design Coordination](https://www.virtualbuildingstudio.com/blog/3d-bim-electrical-modeling-design-coordination/) — *Virtual Building Studio* (2026-12-15) **[NEW]**
+  - [3D BIM Electrical Modeling for Better Design Coordination](https://www.virtualbuildingstudio.com/blog/3d-bim-electrical-modeling-design-coordination/) — *Virtual Building Studio* (2026-12-15)
   - [BIM Used in Construction Management: 9 Practical Applications](https://bimservices.net/blog/how-is-bim-used-in-construction-management/) — *BIM Services (bimservices.net)* (2026-12-14)
   - [What Is BIM Model in Construction? A Complete Guide](https://bimservices.net/blog/what-is-bim-in-construction-an-in-depth-guide/) — *BIM Services (bimservices.net)* (2026-12-14)
   - [BIM Coordination Services in Boston: Improving Construction Accuracy](https://bimservices.net/blog/streamlining-construction-excellence-with-bim-coordination-services-in-boston/) — *BIM Services (bimservices.net)* (2026-12-10)
@@ -40,8 +40,8 @@
 - **Active Competitors:** Archdraw Outsourcing, Tejjy Inc., United-BIM, Virtual Building Studio
 - **Target Audience:** Laser Scanning Surveyors, Renovation Architects, Facility Owners
 - **Suggested Blog Titles:**
-  - *Scan-to-BIM Tolerance & Pricing Matrix: LoA 200 vs. 300 vs. 400*
-  - *How to Scope a Point-Cloud-to-Revit RFP (E57/RCP Specs & QA Checklist)*
+  - *LoA vs. LOD Accuracy Matrix: Preventing Over-Modeling Costs*
+  - *E57/RCP Point Cloud Handoff Standards: Fixing Coordinate Drift*
 - **Differentiation Angle (BIM & CAD Intelligence):** Skip generic intros—focus on point cloud density vs. modeling tolerance (mm/inch), LoA/LOD pricing trade-offs, and QA for active brownfield retrofits globally.
 - **Quick Win:** Fresh Counter-Angle to 'Scan to CAD vs Scan to BIM: Which Deliverable Do You Need?': Add exact project tolerances, deliverable checklists, and turnaround benchmarks.
 - **Competitor Articles Triggering This:**
@@ -55,8 +55,8 @@
 - **Active Competitors:** Archdraw Outsourcing, Tejjy Inc., United-BIM, Virtual Building Studio
 - **Target Audience:** Architecture Principals, Engineering Partners, Fit-Out Contractors
 - **Suggested Blog Titles:**
-  - *High-Performance Revit Families Without File Bloat*
-  - *How AEC Firms Scale CD Sets Without Compromising Model QA*
+  - *Manufacturer Content QA Specs: Geometry Budgets & OmniClass Tagging*
+  - *Scaling Multi-Discipline CD Production Pods Without Model Bloat*
 - **Differentiation Angle (BIM & CAD Intelligence):** Focus on buyer risk reduction: NDA/IP security, CDE naming conventions, low-poly parametric Revit families (zero file bloat), and dedicated pod QA benchmarks.
 - **Quick Win:** Fresh Counter-Angle to 'Revit Drafting vs. Modeling: Key Differences for Architects': Add exact project tolerances, deliverable checklists, and turnaround benchmarks.
 - **Competitor Articles Triggering This:**
@@ -70,8 +70,8 @@
 - **Active Competitors:** BIM Services (bimservices.net)
 - **Target Audience:** Structural Engineers, Steel Detailers, Precast & LGS Manufacturers
 - **Suggested Blog Titles:**
-  - *LOD 350 vs. LOD 400 Structural BIM: What Fabricators Need in Shop Drawings*
-  - *Revit-to-Tekla Interoperability Best Practices*
+  - *Connection Detailing, Embed Plates & Rebar Congestion Audits*
+  - *Revit-to-Tekla Interoperability Playbook: Preventing Data Loss*
 - **Differentiation Angle (BIM & CAD Intelligence):** Bridge the design-to-fabrication gap: BIMForum LOD 350 vs. LOD 400 connection rules, Revit-to-Tekla IFC round-tripping, and rebar congestion clash checks.
 - **Quick Win:** Fresh Counter-Angle to 'AutoCAD Architecture vs Revit: 9 Key Differences Architects Should Kno': Add exact project tolerances, deliverable checklists, and turnaround benchmarks.
 - **Competitor Articles Triggering This:**
@@ -82,8 +82,8 @@
 - **Active Competitors:** United-BIM
 - **Target Audience:** Hyperscale Developers, Mission-Critical MEP Engineers, EPC Contractors
 - **Suggested Blog Titles:**
-  - *Liquid Cooling & High-Density Power BIM Coordination for AI Data Centers*
-  - *Zero-Downtime Brownfield Scan-to-BIM & Prefab Skid Workflows*
+  - *Liquid Cooling, High-Density Power & Busway Coordination for AI Facilities*
+  - *Chiller Plant & MEP Skid Tie-In Modeling for Live Facility Upgrades*
 - **Differentiation Angle (BIM & CAD Intelligence):** Speak directly to schedule-driven hyperscale and cleanroom delivery: liquid cooling / busway routing, white-space rack coordination, and modular MEP skids.
 - **Quick Win:** Fresh Counter-Angle to 'Data Center Layout and Floor Plan: White Space, Aisles and Rack Layout': Add exact project tolerances, deliverable checklists, and turnaround benchmarks.
 - **Competitor Articles Triggering This:**
@@ -94,8 +94,8 @@
 - **Active Competitors:** BIM Services (bimservices.net)
 - **Target Audience:** BIM Leads, Sustainability Engineers, Public & Private Tender Teams
 - **Suggested Blog Titles:**
-  - *ISO 19650 & OpenBIM (IFC4) Execution Playbook for Multi-Vendor Teams*
-  - *Using Coordinated BIM Quantities for Embodied Carbon & DfMA Optimization*
+  - *MIDP, TIDP & CDE Container Rules for Multi-Vendor Model Federation*
+  - *Coordinated QTOs for Early-Stage Embodied Carbon & DfMA*
 - **Differentiation Angle (BIM & CAD Intelligence):** Make international standards actionable: practical ISO 19650 BEP templates, OpenBIM IFC 4.3 workflows, DfMA tolerance rules, and BIM-driven embodied carbon checks.
 - **Quick Win:** Fresh Counter-Angle to 'BIM and Information Management: What ISO 19650 Means': Add exact project tolerances, deliverable checklists, and turnaround benchmarks.
 - **Competitor Articles Triggering This:**
@@ -177,7 +177,7 @@
 ### Virtual Building Studio
 - **Website:** https://www.virtualbuildingstudio.com/ | **Feed:** Sitemap/Blog fallback
 - **LinkedIn (for manual/search review):** https://www.linkedin.com/company/virtual-building-studio-inc/
-- `2026-12-15` [3D BIM Electrical Modeling for Better Design Coordination](https://www.virtualbuildingstudio.com/blog/3d-bim-electrical-modeling-design-coordination/) *(MEP Coordination & Clash Detection)* **[NEW]**
+- `2026-12-15` [3D BIM Electrical Modeling for Better Design Coordination](https://www.virtualbuildingstudio.com/blog/3d-bim-electrical-modeling-design-coordination/) *(MEP Coordination & Clash Detection)*
 - `2026-12-14` [Scan to CAD vs Scan to BIM: Which Deliverable Do You Need?](https://www.virtualbuildingstudio.com/blog/scan-to-cad-vs-scan-to-bim/) *(Scan to BIM & Point Cloud)*
 - `2026-12-11` [Revit Drafting vs. Modeling: Key Differences for Architects](https://www.virtualbuildingstudio.com/blog/revit-drafting-vs-modeling/) *(CAD to BIM, Construction Docs & Outsourcing)*
 - `2026-12-10` [How to Model Sloped Pipes in Revit for Sanitary Drainage](https://www.virtualbuildingstudio.com/blog/revit-sloped-pipe-modeling/) *(MEP Coordination & Clash Detection)*

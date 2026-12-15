@@ -68,6 +68,22 @@ function textVal(node: unknown): string {
   return "";
 }
 
+function cleanArticleUrl(raw: string): string {
+  const trimmed = raw.trim();
+  try {
+    const u = new URL(trimmed);
+    u.hash = "";
+    for (const key of Array.from(u.searchParams.keys())) {
+      if (key.toLowerCase().startsWith("utm_")) {
+        u.searchParams.delete(key);
+      }
+    }
+    return u.toString();
+  } catch {
+    return trimmed.split("#")[0];
+  }
+}
+
 function parseFeedXml(xmlText: string, comp: Competitor, limit: number, nowIso: string): Article[] {
   const cleanXml = xmlText.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, "");
   const doc = xmlParser.parse(cleanXml);
@@ -77,7 +93,7 @@ function parseFeedXml(xmlText: string, comp: Competitor, limit: number, nowIso: 
   if (rssItems.length > 0) {
     for (const item of rssItems.slice(0, limit)) {
       const title = stripHtml(textVal(item.title), 200);
-      const link = textVal(item.link).split("#")[0].trim();
+      const link = cleanArticleUrl(textVal(item.link));
       const pubAt = normalizeDate(textVal(item.pubDate) || textVal(item["dc:date"]));
       const cats = asArray(item.category).map((c) => stripHtml(textVal(c), 60)).filter(Boolean);
       const rawDesc = textVal(item.description) || textVal(item["content:encoded"]);
@@ -124,7 +140,7 @@ function parseFeedXml(xmlText: string, comp: Competitor, limit: number, nowIso: 
     const summary = stripHtml(textVal(entry.summary) || textVal(entry.content));
     if (title && link) {
       articles.push({
-        url: link.split("#")[0].trim(),
+        url: cleanArticleUrl(link),
         competitor_id: comp.id,
         competitor_name: comp.name,
         title,

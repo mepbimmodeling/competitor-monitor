@@ -1,3 +1,4 @@
+import { checkTitleUniqueness } from "./uniqueness";
 import type { Article, TargetCompany, TopicStatus, TopicSuggestion, TopicWorkflowEntry } from "./types";
 
 export interface TopicClusterDef {
@@ -27,8 +28,8 @@ export const TOPIC_CLUSTERS: TopicClusterDef[] = [
       "Skip generic 'what is Scan-to-BIM' intros—focus on point cloud density vs. modeling tolerance (mm/inch), LoA/LOD pricing trade-offs, and QA for active brownfield retrofits.",
     target_audience: "Laser Scanning Surveyors, Renovation Architects, Facility Owners",
     suggested_formats: [
-      "Scan-to-BIM Tolerance & Pricing Matrix: Choosing LoA 200 vs. 300 vs. 400 Without Over-Modeling",
-      "How to Scope a Point-Cloud-to-Revit RFP (E57/RCP Specs, Coordinate Alignment & QA Checklist)",
+      "LoA vs. LOD Accuracy Matrix: Preventing Over-Modeling Costs in Point Cloud Projects",
+      "E57/RCP Point Cloud Handoff Standards: Fixing Coordinate Drift & Level Misalignment",
     ],
   },
   {
@@ -94,8 +95,8 @@ export const TOPIC_CLUSTERS: TopicClusterDef[] = [
       "Speak directly to schedule-driven hyperscale and cleanroom delivery: liquid cooling / busway routing, white-space rack coordination, and modular MEP skids.",
     target_audience: "Hyperscale Developers, Mission-Critical MEP Engineers, EPC Contractors",
     suggested_formats: [
-      "Liquid Cooling, High-Density Power & Busway BIM Coordination for AI Data Centers",
-      "Zero-Downtime Brownfield Scan-to-BIM & Prefab Skid Workflows for Live Facilities",
+      "Liquid Cooling, High-Density Power & Busway Coordination for AI Facilities",
+      "Chiller Plant & MEP Skid Tie-In Modeling: Eliminating Field Rework in Live Upgrades",
     ],
   },
   {
@@ -118,8 +119,8 @@ export const TOPIC_CLUSTERS: TopicClusterDef[] = [
       "Bridge the design-to-fabrication gap: BIMForum LOD 350 vs. LOD 400 connection rules, Revit-to-Tekla IFC round-tripping, and rebar congestion clash checks.",
     target_audience: "Structural Engineers, Steel Detailers, Precast & LGS Manufacturers",
     suggested_formats: [
-      "LOD 350 vs. LOD 400 Structural BIM: What Fabricators Actually Need in Shop Drawings",
-      "Revit-to-Tekla Interoperability Guide: Preventing Connection & Rebar Data Loss",
+      "Connection Detailing, Embed Plates & Rebar Congestion: Pre-Release Structural Audits",
+      "Revit-to-Tekla Interoperability Playbook: Preventing Steel & Rebar Data Loss",
     ],
   },
   {
@@ -166,8 +167,8 @@ export const TOPIC_CLUSTERS: TopicClusterDef[] = [
       "Focus on buyer risk reduction: NDA/IP security, CDE naming conventions, low-poly parametric Revit families (zero file bloat), and dedicated pod QA benchmarks.",
     target_audience: "Architecture Principals, Engineering Partners, Millwork & Fit-Out Contractors",
     suggested_formats: [
-      "High-Performance Revit Families Without Model Bloat: Specs Every Manufacturer & Team Should Enforce",
-      "How Architecture & Engineering Firms Scale CD Sets Without Sacrificing Model QA",
+      "Manufacturer Content QA Specs: Geometry Budgets, Shared Parameters & OmniClass Tagging",
+      "Scaling Multi-Discipline CD Production Pods Without Compromising Model Hygiene",
     ],
   },
   {
@@ -193,8 +194,8 @@ export const TOPIC_CLUSTERS: TopicClusterDef[] = [
       "Make international standards actionable: practical ISO 19650 BEP templates, OpenBIM IFC 4.3 workflows, DfMA tolerance rules, and BIM-driven embodied carbon checks.",
     target_audience: "BIM Leads, Sustainability Engineers, Public & Private Tender Teams",
     suggested_formats: [
-      "ISO 19650 & OpenBIM (IFC4) Execution Playbook for Multi-Vendor AEC Teams",
-      "Using Coordinated BIM Quantities for Early-Stage Embodied Carbon & DfMA Optimization",
+      "MIDP, TIDP & CDE Container Rules: Making Multi-Vendor Model Federation Work",
+      "Coordinated QTOs for Early-Stage Embodied Carbon & DfMA Optimization",
     ],
   },
 ];
@@ -297,6 +298,7 @@ export function buildTopicSuggestions(
       new_count: sorted.filter((i) => i.is_new_in_last_run).length,
       competitors_active: activeComps,
       suggested_titles: suggestedTitles,
+      title_uniqueness: suggestedTitles.map((t) => checkTitleUniqueness(t, articles)),
       reactive_idea: `Beat "${newest.title.slice(0, 72)}" by adding exact tolerance tables, sample deliverable screenshots, and RFI reduction math.`,
       differentiation_angle: diffAngle,
       target_audience: audience,
