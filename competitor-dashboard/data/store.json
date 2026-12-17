@@ -34,7 +34,7 @@
       "blog_url": "https://bimservices.net/",
       "linkedin_url": "https://www.linkedin.com/company/bim-services-llc/",
       "enabled": true,
-      "last_scanned_at": "2026-12-16T14:08:31Z",
+      "last_scanned_at": "2026-12-17T09:30:29Z",
       "last_error": null
     },
     {
@@ -46,7 +46,7 @@
       "blog_url": "https://www.united-bim.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/united-bim/",
       "enabled": true,
-      "last_scanned_at": "2026-12-16T14:08:31Z",
+      "last_scanned_at": "2026-12-17T09:30:29Z",
       "last_error": null
     },
     {
@@ -58,7 +58,7 @@
       "blog_url": "https://bim-services.us/blog/",
       "linkedin_url": "https://www.linkedin.com/company/eagle-bim/",
       "enabled": true,
-      "last_scanned_at": "2026-12-16T14:08:31Z",
+      "last_scanned_at": "2026-12-17T09:30:29Z",
       "last_error": null
     },
     {
@@ -70,7 +70,7 @@
       "blog_url": "https://www.archdrawoutsourcing.com/blogs/",
       "linkedin_url": "https://www.linkedin.com/company/archdraw/",
       "enabled": true,
-      "last_scanned_at": "2026-12-16T14:08:31Z",
+      "last_scanned_at": "2026-12-17T09:30:29Z",
       "last_error": "HTTP 403"
     },
     {
@@ -82,7 +82,7 @@
       "blog_url": "https://www.marsbim.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/mars-bim-solutions/",
       "enabled": true,
-      "last_scanned_at": "2026-12-16T14:08:31Z",
+      "last_scanned_at": "2026-12-17T09:30:29Z",
       "last_error": null
     },
     {
@@ -94,7 +94,7 @@
       "blog_url": "https://www.chudasamaoutsourcing.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/chudasama-outsourcing-pvt-ltd/",
       "enabled": true,
-      "last_scanned_at": "2026-12-16T14:08:31Z",
+      "last_scanned_at": "2026-12-17T09:30:29Z",
       "last_error": null
     },
     {
@@ -107,7 +107,7 @@
       "article_url_contains": "/blog/",
       "linkedin_url": "https://www.linkedin.com/company/virtual-building-studio-inc/",
       "enabled": true,
-      "last_scanned_at": "2026-12-16T14:08:31Z",
+      "last_scanned_at": "2026-12-17T09:30:29Z",
       "last_error": null
     },
     {
@@ -119,11 +119,24 @@
       "blog_url": "https://www.tejjy.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/tejjyengineering/",
       "enabled": true,
-      "last_scanned_at": "2026-12-16T14:08:31Z",
+      "last_scanned_at": "2026-12-17T09:30:29Z",
       "last_error": "HTTP 403"
     }
   ],
   "articles": [
+    {
+      "url": "https://www.virtualbuildingstudio.com/blog/cost-of-poor-revit-families/",
+      "competitor_id": "virtual_building_studio",
+      "competitor_name": "Virtual Building Studio",
+      "title": "The True Cost of Poor Revit Families: Rework & Errors",
+      "published_at": "",
+      "discovered_at": "2026-12-17T09:30:29Z",
+      "source_type": "sitemap+blog",
+      "categories": [],
+      "summary": "Poor Revit families can add rework, schedule errors and slow models. See how they affect BIM coordination and documentation, and how to prevent them.",
+      "topic_cluster": "CAD to BIM, Construction Docs & Outsourcing",
+      "is_new_in_last_run": true
+    },
     {
       "url": "https://bimservices.net/blog/ai-in-bim-modeling-mepf-coordination/",
       "competitor_id": "bimservices_net",
@@ -137,7 +150,7 @@
       ],
       "summary": "Picture a late design change. The structural engineer moves a transfer beam, and a ceiling void that was coordinated last week is suddenly full of clashes. Today, a BIM coordinator re-runs the checks, opens each model and works out which ducts, pipes and cable trays need to move. A growing number of AI-enabled platforms are […]",
       "topic_cluster": "AI, Automation & Dynamo in BIM",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://bimservices.net/blog/what-is-revit-software-in-civil-engineering/",
@@ -152,7 +165,7 @@
       ],
       "summary": "The structural drawings show a 600 mm (24 in) deep beam, while the mechanical drawings show a duct passing through the same space. When coordinated using Revit software, these design conflicts can be identified in the digital model before construction begins. Without proper coordination, each drawing may look correct on its own, and the problem […]",
       "topic_cluster": "MEP Coordination & Clash Detection",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.united-bim.com/blog/contract-drawings-vs-working-drawings/",
@@ -168,7 +181,7 @@
       ],
       "summary": "",
       "topic_cluster": "General BIM & AEC Insights",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.virtualbuildingstudio.com/blog/3d-bim-electrical-modeling-design-coordination/",
@@ -1233,6 +1246,21 @@
     }
   ],
   "runs": [
+    {
+      "run_at": "2026-12-17T09:30:29Z",
+      "total_fetched": 48,
+      "new_articles": 1,
+      "errors": [
+        {
+          "competitor": "Archdraw Outsourcing",
+          "error": "HTTP 403"
+        },
+        {
+          "competitor": "Tejjy Inc.",
+          "error": "HTTP 403"
+        }
+      ]
+    },
     {
       "run_at": "2026-12-16T14:08:31Z",
       "total_fetched": 48,
