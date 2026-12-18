@@ -34,7 +34,7 @@
       "blog_url": "https://bimservices.net/",
       "linkedin_url": "https://www.linkedin.com/company/bim-services-llc/",
       "enabled": true,
-      "last_scanned_at": "2026-12-17T09:30:29Z",
+      "last_scanned_at": "2026-12-18T09:21:24Z",
       "last_error": null
     },
     {
@@ -46,7 +46,7 @@
       "blog_url": "https://www.united-bim.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/united-bim/",
       "enabled": true,
-      "last_scanned_at": "2026-12-17T09:30:29Z",
+      "last_scanned_at": "2026-12-18T09:21:24Z",
       "last_error": null
     },
     {
@@ -58,7 +58,7 @@
       "blog_url": "https://bim-services.us/blog/",
       "linkedin_url": "https://www.linkedin.com/company/eagle-bim/",
       "enabled": true,
-      "last_scanned_at": "2026-12-17T09:30:29Z",
+      "last_scanned_at": "2026-12-18T09:21:24Z",
       "last_error": null
     },
     {
@@ -70,7 +70,7 @@
       "blog_url": "https://www.archdrawoutsourcing.com/blogs/",
       "linkedin_url": "https://www.linkedin.com/company/archdraw/",
       "enabled": true,
-      "last_scanned_at": "2026-12-17T09:30:29Z",
+      "last_scanned_at": "2026-12-18T09:21:24Z",
       "last_error": "HTTP 403"
     },
     {
@@ -82,7 +82,7 @@
       "blog_url": "https://www.marsbim.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/mars-bim-solutions/",
       "enabled": true,
-      "last_scanned_at": "2026-12-17T09:30:29Z",
+      "last_scanned_at": "2026-12-18T09:21:24Z",
       "last_error": null
     },
     {
@@ -94,7 +94,7 @@
       "blog_url": "https://www.chudasamaoutsourcing.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/chudasama-outsourcing-pvt-ltd/",
       "enabled": true,
-      "last_scanned_at": "2026-12-17T09:30:29Z",
+      "last_scanned_at": "2026-12-18T09:21:24Z",
       "last_error": null
     },
     {
@@ -107,7 +107,7 @@
       "article_url_contains": "/blog/",
       "linkedin_url": "https://www.linkedin.com/company/virtual-building-studio-inc/",
       "enabled": true,
-      "last_scanned_at": "2026-12-17T09:30:29Z",
+      "last_scanned_at": "2026-12-18T09:21:24Z",
       "last_error": null
     },
     {
@@ -119,11 +119,57 @@
       "blog_url": "https://www.tejjy.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/tejjyengineering/",
       "enabled": true,
-      "last_scanned_at": "2026-12-17T09:30:29Z",
+      "last_scanned_at": "2026-12-18T09:21:24Z",
       "last_error": "HTTP 403"
     }
   ],
   "articles": [
+    {
+      "url": "https://bimservices.net/blog/bim-data-management-digital-product-information/",
+      "competitor_id": "bimservices_net",
+      "competitor_name": "BIM Services (bimservices.net)",
+      "title": "BIM Data Management: 7 Smart Ways to Improve Construction",
+      "published_at": "2026-12-18T07:10:43Z",
+      "discovered_at": "2026-12-18T09:21:24Z",
+      "source_type": "rss",
+      "categories": [
+        "Uncategorized"
+      ],
+      "summary": "Imagine an MEPF contractor preparing to buy out a hospital project. The model contains hundreds of air handlers, pumps, valves, electrical panels and fire protection components. But the technical details sit elsewhere: a PDF submittal for the chillers, a spreadsheet of pump duties, a manufacturer web page for the dampers, and model parameters copied […]",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": true
+    },
+    {
+      "url": "https://bimservices.net/blog/revolutionizing-construction-the-power-of-bim-project-management-software/",
+      "competitor_id": "bimservices_net",
+      "competitor_name": "BIM Services (bimservices.net)",
+      "title": "BIM Project Management Software: 9 Powerful Features",
+      "published_at": "2026-12-18T04:02:29Z",
+      "discovered_at": "2026-12-18T09:21:24Z",
+      "source_type": "rss",
+      "categories": [
+        "Uncategorized"
+      ],
+      "summary": "It is Tuesday afternoon on a mixed-use project. The mechanical engineer has re-routed a main supply duct, the plumbing team is still working from last week’s model, and the fire protection designer has just placed a sprinkler main through the same corridor ceiling. Nobody notices until the trades meet on site, and a change that […]",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": true
+    },
+    {
+      "url": "https://www.united-bim.com/blog/foundation-plan-drawings/",
+      "competitor_id": "united_bim",
+      "competitor_name": "United-BIM",
+      "title": "Foundation Plan Drawings: What They Show, an Example and How to Read Them",
+      "published_at": "2026-12-17T17:17:37Z",
+      "discovered_at": "2026-12-18T09:21:24Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM",
+        "Foundation Plan Drawings"
+      ],
+      "summary": "",
+      "topic_cluster": "General BIM & AEC Insights",
+      "is_new_in_last_run": true
+    },
     {
       "url": "https://www.virtualbuildingstudio.com/blog/cost-of-poor-revit-families/",
       "competitor_id": "virtual_building_studio",
@@ -135,7 +181,7 @@
       "categories": [],
       "summary": "Poor Revit families can add rework, schedule errors and slow models. See how they affect BIM coordination and documentation, and how to prevent them.",
       "topic_cluster": "CAD to BIM, Construction Docs & Outsourcing",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://bimservices.net/blog/ai-in-bim-modeling-mepf-coordination/",
@@ -1246,6 +1292,21 @@
     }
   ],
   "runs": [
+    {
+      "run_at": "2026-12-18T09:21:24Z",
+      "total_fetched": 40,
+      "new_articles": 3,
+      "errors": [
+        {
+          "competitor": "Archdraw Outsourcing",
+          "error": "HTTP 403"
+        },
+        {
+          "competitor": "Tejjy Inc.",
+          "error": "HTTP 403"
+        }
+      ]
+    },
     {
       "run_at": "2026-12-17T09:30:29Z",
       "total_fetched": 48,
