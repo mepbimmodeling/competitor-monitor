@@ -34,7 +34,7 @@
       "blog_url": "https://bimservices.net/",
       "linkedin_url": "https://www.linkedin.com/company/bim-services-llc/",
       "enabled": true,
-      "last_scanned_at": "2026-12-19T09:00:11Z",
+      "last_scanned_at": "2026-12-20T09:11:56Z",
       "last_error": null
     },
     {
@@ -46,7 +46,7 @@
       "blog_url": "https://www.united-bim.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/united-bim/",
       "enabled": true,
-      "last_scanned_at": "2026-12-19T09:00:11Z",
+      "last_scanned_at": "2026-12-20T09:11:56Z",
       "last_error": null
     },
     {
@@ -58,7 +58,7 @@
       "blog_url": "https://bim-services.us/blog/",
       "linkedin_url": "https://www.linkedin.com/company/eagle-bim/",
       "enabled": true,
-      "last_scanned_at": "2026-12-19T09:00:11Z",
+      "last_scanned_at": "2026-12-20T09:11:56Z",
       "last_error": null
     },
     {
@@ -70,7 +70,7 @@
       "blog_url": "https://www.archdrawoutsourcing.com/blogs/",
       "linkedin_url": "https://www.linkedin.com/company/archdraw/",
       "enabled": true,
-      "last_scanned_at": "2026-12-19T09:00:11Z",
+      "last_scanned_at": "2026-12-20T09:11:56Z",
       "last_error": "HTTP 403"
     },
     {
@@ -82,7 +82,7 @@
       "blog_url": "https://www.marsbim.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/mars-bim-solutions/",
       "enabled": true,
-      "last_scanned_at": "2026-12-19T09:00:11Z",
+      "last_scanned_at": "2026-12-20T09:11:56Z",
       "last_error": null
     },
     {
@@ -94,7 +94,7 @@
       "blog_url": "https://www.chudasamaoutsourcing.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/chudasama-outsourcing-pvt-ltd/",
       "enabled": true,
-      "last_scanned_at": "2026-12-19T09:00:11Z",
+      "last_scanned_at": "2026-12-20T09:11:56Z",
       "last_error": null
     },
     {
@@ -107,7 +107,7 @@
       "article_url_contains": "/blog/",
       "linkedin_url": "https://www.linkedin.com/company/virtual-building-studio-inc/",
       "enabled": true,
-      "last_scanned_at": "2026-12-19T09:00:11Z",
+      "last_scanned_at": "2026-12-20T09:11:56Z",
       "last_error": null
     },
     {
@@ -119,7 +119,7 @@
       "blog_url": "https://www.tejjy.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/tejjyengineering/",
       "enabled": true,
-      "last_scanned_at": "2026-12-19T09:00:11Z",
+      "last_scanned_at": "2026-12-20T09:11:56Z",
       "last_error": "HTTP 403"
     }
   ],
@@ -1292,6 +1292,21 @@
     }
   ],
   "runs": [
+    {
+      "run_at": "2026-12-20T09:11:56Z",
+      "total_fetched": 48,
+      "new_articles": 0,
+      "errors": [
+        {
+          "competitor": "Archdraw Outsourcing",
+          "error": "HTTP 403"
+        },
+        {
+          "competitor": "Tejjy Inc.",
+          "error": "HTTP 403"
+        }
+      ]
+    },
     {
       "run_at": "2026-12-19T09:00:11Z",
       "total_fetched": 48,
