@@ -34,7 +34,7 @@
       "blog_url": "https://bimservices.net/",
       "linkedin_url": "https://www.linkedin.com/company/bim-services-llc/",
       "enabled": true,
-      "last_scanned_at": "2026-12-20T09:11:56Z",
+      "last_scanned_at": "2026-12-21T10:19:42Z",
       "last_error": null
     },
     {
@@ -46,7 +46,7 @@
       "blog_url": "https://www.united-bim.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/united-bim/",
       "enabled": true,
-      "last_scanned_at": "2026-12-20T09:11:56Z",
+      "last_scanned_at": "2026-12-21T10:19:42Z",
       "last_error": null
     },
     {
@@ -58,7 +58,7 @@
       "blog_url": "https://bim-services.us/blog/",
       "linkedin_url": "https://www.linkedin.com/company/eagle-bim/",
       "enabled": true,
-      "last_scanned_at": "2026-12-20T09:11:56Z",
+      "last_scanned_at": "2026-12-21T10:19:42Z",
       "last_error": null
     },
     {
@@ -70,7 +70,7 @@
       "blog_url": "https://www.archdrawoutsourcing.com/blogs/",
       "linkedin_url": "https://www.linkedin.com/company/archdraw/",
       "enabled": true,
-      "last_scanned_at": "2026-12-20T09:11:56Z",
+      "last_scanned_at": "2026-12-21T10:19:42Z",
       "last_error": "HTTP 403"
     },
     {
@@ -82,7 +82,7 @@
       "blog_url": "https://www.marsbim.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/mars-bim-solutions/",
       "enabled": true,
-      "last_scanned_at": "2026-12-20T09:11:56Z",
+      "last_scanned_at": "2026-12-21T10:19:42Z",
       "last_error": null
     },
     {
@@ -94,8 +94,8 @@
       "blog_url": "https://www.chudasamaoutsourcing.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/chudasama-outsourcing-pvt-ltd/",
       "enabled": true,
-      "last_scanned_at": "2026-12-20T09:11:56Z",
-      "last_error": null
+      "last_scanned_at": "2026-12-21T10:19:42Z",
+      "last_error": "fetch failed"
     },
     {
       "id": "virtual_building_studio",
@@ -107,7 +107,7 @@
       "article_url_contains": "/blog/",
       "linkedin_url": "https://www.linkedin.com/company/virtual-building-studio-inc/",
       "enabled": true,
-      "last_scanned_at": "2026-12-20T09:11:56Z",
+      "last_scanned_at": "2026-12-21T10:19:42Z",
       "last_error": null
     },
     {
@@ -119,11 +119,24 @@
       "blog_url": "https://www.tejjy.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/tejjyengineering/",
       "enabled": true,
-      "last_scanned_at": "2026-12-20T09:11:56Z",
+      "last_scanned_at": "2026-12-21T10:19:42Z",
       "last_error": "HTTP 403"
     }
   ],
   "articles": [
+    {
+      "url": "https://www.virtualbuildingstudio.com/blog/scan-to-bim-shopping-mall-renovation-expansion/",
+      "competitor_id": "virtual_building_studio",
+      "competitor_name": "Virtual Building Studio",
+      "title": "Scan to BIM for Shopping Mall Renovation and Expansion",
+      "published_at": "",
+      "discovered_at": "2026-12-21T10:19:42Z",
+      "source_type": "sitemap+blog",
+      "categories": [],
+      "summary": "Discover how Scan to BIM supports shopping mall renovation and expansion through accurate existing-condition models, MEP coordination, and better project planning.",
+      "topic_cluster": "Scan to BIM & Point Cloud",
+      "is_new_in_last_run": true
+    },
     {
       "url": "https://bimservices.net/blog/bim-data-management-digital-product-information/",
       "competitor_id": "bimservices_net",
@@ -1292,6 +1305,25 @@
     }
   ],
   "runs": [
+    {
+      "run_at": "2026-12-21T10:19:42Z",
+      "total_fetched": 32,
+      "new_articles": 1,
+      "errors": [
+        {
+          "competitor": "Archdraw Outsourcing",
+          "error": "HTTP 403"
+        },
+        {
+          "competitor": "Chudasama Outsourcing",
+          "error": "fetch failed"
+        },
+        {
+          "competitor": "Tejjy Inc.",
+          "error": "HTTP 403"
+        }
+      ]
+    },
     {
       "run_at": "2026-12-20T09:11:56Z",
       "total_fetched": 48,
