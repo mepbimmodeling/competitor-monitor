@@ -34,7 +34,7 @@
       "blog_url": "https://bimservices.net/",
       "linkedin_url": "https://www.linkedin.com/company/bim-services-llc/",
       "enabled": true,
-      "last_scanned_at": "2026-12-22T09:58:34Z",
+      "last_scanned_at": "2026-12-23T09:45:11Z",
       "last_error": null
     },
     {
@@ -46,7 +46,7 @@
       "blog_url": "https://www.united-bim.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/united-bim/",
       "enabled": true,
-      "last_scanned_at": "2026-12-22T09:58:34Z",
+      "last_scanned_at": "2026-12-23T09:45:11Z",
       "last_error": null
     },
     {
@@ -58,7 +58,7 @@
       "blog_url": "https://bim-services.us/blog/",
       "linkedin_url": "https://www.linkedin.com/company/eagle-bim/",
       "enabled": true,
-      "last_scanned_at": "2026-12-22T09:58:34Z",
+      "last_scanned_at": "2026-12-23T09:45:11Z",
       "last_error": null
     },
     {
@@ -70,7 +70,7 @@
       "blog_url": "https://www.archdrawoutsourcing.com/blogs/",
       "linkedin_url": "https://www.linkedin.com/company/archdraw/",
       "enabled": true,
-      "last_scanned_at": "2026-12-22T09:58:34Z",
+      "last_scanned_at": "2026-12-23T09:45:11Z",
       "last_error": "HTTP 403"
     },
     {
@@ -82,8 +82,8 @@
       "blog_url": "https://www.marsbim.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/mars-bim-solutions/",
       "enabled": true,
-      "last_scanned_at": "2026-12-22T09:58:34Z",
-      "last_error": null
+      "last_scanned_at": "2026-12-23T09:45:11Z",
+      "last_error": "fetch failed"
     },
     {
       "id": "chudasama",
@@ -94,7 +94,7 @@
       "blog_url": "https://www.chudasamaoutsourcing.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/chudasama-outsourcing-pvt-ltd/",
       "enabled": true,
-      "last_scanned_at": "2026-12-22T09:58:34Z",
+      "last_scanned_at": "2026-12-23T09:45:11Z",
       "last_error": null
     },
     {
@@ -107,7 +107,7 @@
       "article_url_contains": "/blog/",
       "linkedin_url": "https://www.linkedin.com/company/virtual-building-studio-inc/",
       "enabled": true,
-      "last_scanned_at": "2026-12-22T09:58:34Z",
+      "last_scanned_at": "2026-12-23T09:45:11Z",
       "last_error": null
     },
     {
@@ -119,11 +119,56 @@
       "blog_url": "https://www.tejjy.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/tejjyengineering/",
       "enabled": true,
-      "last_scanned_at": "2026-12-22T09:58:34Z",
+      "last_scanned_at": "2026-12-23T09:45:11Z",
       "last_error": "HTTP 403"
     }
   ],
   "articles": [
+    {
+      "url": "https://www.virtualbuildingstudio.com/blog/architectural-visualization-trends/",
+      "competitor_id": "virtual_building_studio",
+      "competitor_name": "Virtual Building Studio",
+      "title": "Architectural Visualization Trends to Watch by 2030",
+      "published_at": "",
+      "discovered_at": "2026-12-23T09:45:11Z",
+      "source_type": "sitemap+blog",
+      "categories": [],
+      "summary": "See the future of architectural visualization: digital twins, AI rendering, VR/AR, and real-time tools that architects and developers should plan for by 2030.",
+      "topic_cluster": "AI, Automation & Dynamo in BIM",
+      "is_new_in_last_run": true
+    },
+    {
+      "url": "https://bimservices.net/blog/foundation-bim-coordination-mep-clashes/",
+      "competitor_id": "bimservices_net",
+      "competitor_name": "BIM Services (bimservices.net)",
+      "title": "Foundation BIM Coordination: How to Prevent Underground MEP Clashes",
+      "published_at": "2026-12-23T06:12:40Z",
+      "discovered_at": "2026-12-23T09:45:11Z",
+      "source_type": "rss",
+      "categories": [
+        "Uncategorized"
+      ],
+      "summary": "The excavation is open, footing rebar is tied and the concrete pour is booked. Then the plumbing contractor finds that the main building drain, set at its design invert, runs straight through a column footing. Now the crew waits. The pipe may need a new route, the footing may need redesign, and either change can […]",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": true
+    },
+    {
+      "url": "https://www.united-bim.com/blog/bim-coordination-meetings/",
+      "competitor_id": "united_bim",
+      "competitor_name": "United-BIM",
+      "title": "BIM Coordination Meetings: How to Run Them",
+      "published_at": "2026-12-22T17:56:25Z",
+      "discovered_at": "2026-12-23T09:45:11Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM Coordination",
+        "BIM coordination services",
+        "BIM Coordinations Meetings"
+      ],
+      "summary": "",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": true
+    },
     {
       "url": "https://www.virtualbuildingstudio.com/blog/scan-to-bim-shopping-mall-renovation-expansion/",
       "competitor_id": "virtual_building_studio",
@@ -1132,7 +1177,7 @@
       ],
       "summary": "The construction industry is undergoing a massive digital transformation. Traditional drafting methods, once considered the backbone of design and construction, are now being replaced by smarter, data-driven technologies. While AutoCAD has played a crucial role in shaping the industry for decades, it is no longer sufficient to meet the demands of modern…",
       "topic_cluster": "CAD to BIM, Construction Docs & Outsourcing",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.marsbim.com/how-electrical-contractors-can-use-bim-to-win-more-commercial-projects/",
@@ -1324,6 +1369,25 @@
     }
   ],
   "runs": [
+    {
+      "run_at": "2026-12-23T09:45:11Z",
+      "total_fetched": 40,
+      "new_articles": 3,
+      "errors": [
+        {
+          "competitor": "Archdraw Outsourcing",
+          "error": "HTTP 403"
+        },
+        {
+          "competitor": "MaRS BIM Solutions",
+          "error": "fetch failed"
+        },
+        {
+          "competitor": "Tejjy Inc.",
+          "error": "HTTP 403"
+        }
+      ]
+    },
     {
       "run_at": "2026-12-22T09:58:34Z",
       "total_fetched": 48,
