@@ -34,7 +34,7 @@
       "blog_url": "https://bimservices.net/",
       "linkedin_url": "https://www.linkedin.com/company/bim-services-llc/",
       "enabled": true,
-      "last_scanned_at": "2026-12-23T09:45:11Z",
+      "last_scanned_at": "2026-12-24T10:00:30Z",
       "last_error": null
     },
     {
@@ -46,7 +46,7 @@
       "blog_url": "https://www.united-bim.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/united-bim/",
       "enabled": true,
-      "last_scanned_at": "2026-12-23T09:45:11Z",
+      "last_scanned_at": "2026-12-24T10:00:30Z",
       "last_error": null
     },
     {
@@ -58,7 +58,7 @@
       "blog_url": "https://bim-services.us/blog/",
       "linkedin_url": "https://www.linkedin.com/company/eagle-bim/",
       "enabled": true,
-      "last_scanned_at": "2026-12-23T09:45:11Z",
+      "last_scanned_at": "2026-12-24T10:00:30Z",
       "last_error": null
     },
     {
@@ -70,7 +70,7 @@
       "blog_url": "https://www.archdrawoutsourcing.com/blogs/",
       "linkedin_url": "https://www.linkedin.com/company/archdraw/",
       "enabled": true,
-      "last_scanned_at": "2026-12-23T09:45:11Z",
+      "last_scanned_at": "2026-12-24T10:00:30Z",
       "last_error": "HTTP 403"
     },
     {
@@ -82,8 +82,8 @@
       "blog_url": "https://www.marsbim.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/mars-bim-solutions/",
       "enabled": true,
-      "last_scanned_at": "2026-12-23T09:45:11Z",
-      "last_error": "fetch failed"
+      "last_scanned_at": "2026-12-24T10:00:30Z",
+      "last_error": null
     },
     {
       "id": "chudasama",
@@ -94,7 +94,7 @@
       "blog_url": "https://www.chudasamaoutsourcing.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/chudasama-outsourcing-pvt-ltd/",
       "enabled": true,
-      "last_scanned_at": "2026-12-23T09:45:11Z",
+      "last_scanned_at": "2026-12-24T10:00:30Z",
       "last_error": null
     },
     {
@@ -107,7 +107,7 @@
       "article_url_contains": "/blog/",
       "linkedin_url": "https://www.linkedin.com/company/virtual-building-studio-inc/",
       "enabled": true,
-      "last_scanned_at": "2026-12-23T09:45:11Z",
+      "last_scanned_at": "2026-12-24T10:00:30Z",
       "last_error": null
     },
     {
@@ -119,7 +119,7 @@
       "blog_url": "https://www.tejjy.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/tejjyengineering/",
       "enabled": true,
-      "last_scanned_at": "2026-12-23T09:45:11Z",
+      "last_scanned_at": "2026-12-24T10:00:30Z",
       "last_error": "HTTP 403"
     }
   ],
@@ -135,7 +135,7 @@
       "categories": [],
       "summary": "See the future of architectural visualization: digital twins, AI rendering, VR/AR, and real-time tools that architects and developers should plan for by 2030.",
       "topic_cluster": "AI, Automation & Dynamo in BIM",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://bimservices.net/blog/foundation-bim-coordination-mep-clashes/",
@@ -150,7 +150,7 @@
       ],
       "summary": "The excavation is open, footing rebar is tied and the concrete pour is booked. Then the plumbing contractor finds that the main building drain, set at its design invert, runs straight through a column footing. Now the crew waits. The pipe may need a new route, the footing may need redesign, and either change can […]",
       "topic_cluster": "MEP Coordination & Clash Detection",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.united-bim.com/blog/bim-coordination-meetings/",
@@ -167,7 +167,7 @@
       ],
       "summary": "",
       "topic_cluster": "MEP Coordination & Clash Detection",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.virtualbuildingstudio.com/blog/scan-to-bim-shopping-mall-renovation-expansion/",
@@ -535,6 +535,25 @@
       "summary": "",
       "topic_cluster": "Scan to BIM & Point Cloud",
       "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.marsbim.com/empire-state-building-project/",
+      "competitor_id": "marsbim",
+      "competitor_name": "MaRS BIM Solutions",
+      "title": "Well-marked Empire State Building project with structural and architectural significance",
+      "published_at": "2026-12-04T13:11:00Z",
+      "discovered_at": "2026-12-24T10:00:30Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM in United States",
+        "Empire State Building",
+        "Empire State Design",
+        "New York City skyline",
+        "New York Skyscrapers"
+      ],
+      "summary": "The Empire State Building is till date seen as one of the most creative and crucial forms of architecture. Looking at this project, the power of BIM can be fathomed in its true form. The post Well-marked Empire State Building project with structural and architectural significance appeared first on MaRS BIM Solutions.",
+      "topic_cluster": "Structural BIM, Steel Detailing & Fabrication",
+      "is_new_in_last_run": true
     },
     {
       "url": "https://www.virtualbuildingstudio.com/blog/as-built-services-california/",
@@ -1369,6 +1388,21 @@
     }
   ],
   "runs": [
+    {
+      "run_at": "2026-12-24T10:00:30Z",
+      "total_fetched": 48,
+      "new_articles": 1,
+      "errors": [
+        {
+          "competitor": "Archdraw Outsourcing",
+          "error": "HTTP 403"
+        },
+        {
+          "competitor": "Tejjy Inc.",
+          "error": "HTTP 403"
+        }
+      ]
+    },
     {
       "run_at": "2026-12-23T09:45:11Z",
       "total_fetched": 40,
