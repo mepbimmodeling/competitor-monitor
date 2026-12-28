@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Activity,
   AlertTriangle,
@@ -14,6 +14,7 @@ import {
   Globe,
   Lightbulb,
   Linkedin,
+  Moon,
   Newspaper,
   Pause,
   Play,
@@ -23,6 +24,7 @@ import {
   Save,
   Search,
   Sparkles,
+  Sun,
   Trash2,
   TrendingUp,
   Users,
@@ -42,7 +44,7 @@ function UniquenessBadge({ check }: { check?: UniquenessCheck }) {
             ? `Near-match (${check.max_overlap_pct}%): ${check.closest_article.title} (${check.closest_article.competitor_name})`
             : undefined
         }
-        className="inline-flex items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800"
+        className="inline-flex items-center gap-1 rounded bg-[var(--highlight-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--highlight-ink)]"
       >
         Overlap {check.max_overlap_pct}%
       </span>
@@ -56,14 +58,14 @@ function UniquenessBadge({ check }: { check?: UniquenessCheck }) {
             ? `Distinct angle (${check.max_overlap_pct}% keyword overlap with "${check.closest_article.title}")`
             : undefined
         }
-        className="inline-flex items-center gap-1 rounded bg-sky-100 px-1.5 py-0.5 text-[10px] font-semibold text-sky-800"
+        className="inline-flex items-center gap-1 rounded bg-[var(--accent-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent)]"
       >
         Distinct · {check.max_overlap_pct}% overlap
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800">
+    <span className="inline-flex items-center gap-1 rounded bg-[var(--success-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--success)]">
       Verified Unique
     </span>
   );
@@ -78,10 +80,10 @@ interface Props {
 type NavTab = "topics" | "trends" | "articles" | "competitors" | "activity";
 
 const STATUS_BADGE: Record<TopicStatus, string> = {
-  idea: "bg-sky-50 text-sky-700 border-sky-200",
-  planned: "bg-amber-50 text-amber-700 border-amber-200",
-  published: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  dismissed: "bg-slate-100 text-slate-500 border-slate-200",
+  idea: "bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--border)]",
+  planned: "bg-[var(--highlight-soft)] text-[var(--highlight-ink)] border-[var(--border)]",
+  published: "bg-[var(--success-soft)] text-[var(--success)] border-[var(--border)]",
+  dismissed: "bg-[var(--surface-2)] text-[var(--ink-3)] border-[var(--border)]",
 };
 
 function shortDate(iso?: string | null): string {
@@ -111,6 +113,21 @@ export default function DashboardClient({
   const [suggestions, setSuggestions] = useState<TopicSuggestion[]>(initialSuggestions);
   const [storageMode, setStorageMode] = useState<StorageMode>(initialStorageMode);
   const [activeTab, setActiveTab] = useState<NavTab>("topics");
+  const [themeMode, setThemeMode] = useState<"light" | "dark">("light");
+
+  useEffect(() => {
+    const saved = localStorage.getItem("theme");
+    const attr = document.body.getAttribute("data-theme");
+    const initial = saved === "dark" || attr === "dark" ? "dark" : "light";
+    document.body.setAttribute("data-theme", initial);
+    setThemeMode(initial);
+  }, []);
+
+  const setTheme = (mode: "light" | "dark") => {
+    document.body.setAttribute("data-theme", mode);
+    localStorage.setItem("theme", mode);
+    setThemeMode(mode);
+  };
 
   const [scanning, setScanning] = useState(false);
   const [scanningId, setScanningId] = useState<string | null>(null);
@@ -474,22 +491,22 @@ export default function DashboardClient({
         : "Vercel Read-Only Snapshot";
 
   return (
-    <div className="flex min-h-screen flex-col lg:flex-row">
+    <div className="flex min-h-screen flex-col bg-[var(--bg)] text-[var(--ink)] lg:flex-row">
       {/* Left Sidebar */}
-      <aside className="flex w-full shrink-0 flex-col justify-between bg-slate-950 text-slate-200 lg:sticky lg:top-0 lg:h-screen lg:w-64">
+      <aside className="flex w-full shrink-0 flex-col justify-between border-b border-[var(--sidebar-border)] bg-[var(--sidebar-bg)] text-[var(--sidebar-ink)] lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:border-b-0 lg:border-r">
         <div className="p-5">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-sky-400">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
                 {store.target_company.name}
               </p>
-              <h1 className="text-lg font-bold tracking-tight text-white">Competitor Radar</h1>
+              <h1 className="text-lg font-bold tracking-tight text-[var(--sidebar-ink)]">Competitor Radar</h1>
             </div>
             <span
               title="Search engines blocked via noindex + X-Robots-Tag + robots.txt"
-              className="inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-900 px-2 py-0.5 text-[10px] font-medium text-slate-300"
+              className="inline-flex items-center gap-1 rounded-full border border-[var(--sidebar-border)] bg-[var(--sidebar-surface)] px-2 py-0.5 text-[10px] font-medium text-[var(--sidebar-muted)]"
             >
-              <EyeOff className="h-3 w-3 text-emerald-400" />
+              <EyeOff className="h-3 w-3 text-[var(--success)]" />
               noindex
             </span>
           </div>
@@ -502,20 +519,22 @@ export default function DashboardClient({
                   key={item.id}
                   type="button"
                   onClick={() => setActiveTab(item.id)}
-                  className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-medium transition ${
+                  className={`flex items-center justify-between rounded-lg border px-3 py-2.5 text-left text-sm font-medium transition ${
                     active
-                      ? "bg-sky-500/15 text-white ring-1 ring-sky-500/40"
-                      : "text-slate-400 hover:bg-slate-900 hover:text-slate-200"
+                      ? "border-[var(--sidebar-active-border)] bg-[var(--sidebar-active-bg)] text-[var(--sidebar-ink)]"
+                      : "border-transparent text-[var(--sidebar-muted)] hover:bg-[var(--sidebar-surface)] hover:text-[var(--sidebar-ink)]"
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
-                    <span className={active ? "text-sky-400" : "text-slate-500"}>{item.icon}</span>
+                    <span className={active ? "text-[var(--accent)]" : "text-[var(--sidebar-muted)]"}>{item.icon}</span>
                     {item.label}
                   </span>
                   {item.badge !== undefined && (
                     <span
                       className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                        active ? "bg-sky-500 text-slate-950" : "bg-slate-800 text-slate-300"
+                        active
+                          ? "bg-[var(--accent)] text-[var(--accent-ink)]"
+                          : "bg-[var(--sidebar-surface)] text-[var(--sidebar-muted)]"
                       }`}
                     >
                       {item.badge}
@@ -527,16 +546,46 @@ export default function DashboardClient({
           </nav>
         </div>
 
-        <div className="border-t border-slate-800/80 p-5">
-          <div className="mb-3 rounded-lg bg-slate-900/90 p-3 text-xs">
-            <p className="font-semibold text-slate-200">{syncLabel}</p>
-            <p className="mt-1 text-slate-400">Last scan: {formatDateTime(latestRun?.run_at)}</p>
+        <div className="border-t border-[var(--sidebar-border)] p-5">
+          <div className="mb-3 flex items-center justify-between rounded-lg border border-[var(--sidebar-border)] bg-[var(--sidebar-surface)] p-2 text-xs">
+            <span className="px-1 font-medium text-[var(--sidebar-muted)]">Theme</span>
+            <div className="inline-flex rounded-md bg-[var(--sidebar-bg)] p-0.5">
+              <button
+                type="button"
+                onClick={() => setTheme("light")}
+                className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-semibold transition ${
+                  themeMode === "light"
+                    ? "bg-[var(--accent)] text-[var(--accent-ink)]"
+                    : "text-[var(--sidebar-muted)] hover:text-[var(--sidebar-ink)]"
+                }`}
+              >
+                <Sun className="h-3 w-3" />
+                Light
+              </button>
+              <button
+                type="button"
+                onClick={() => setTheme("dark")}
+                className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-semibold transition ${
+                  themeMode === "dark"
+                    ? "bg-[var(--accent)] text-[var(--accent-ink)]"
+                    : "text-[var(--sidebar-muted)] hover:text-[var(--sidebar-ink)]"
+                }`}
+              >
+                <Moon className="h-3 w-3" />
+                Dark
+              </button>
+            </div>
+          </div>
+
+          <div className="mb-3 rounded-lg border border-[var(--sidebar-border)] bg-[var(--sidebar-surface)] p-3 text-xs">
+            <p className="font-semibold text-[var(--sidebar-ink)]">{syncLabel}</p>
+            <p className="mt-1 text-[var(--sidebar-muted)]">Last scan: {formatDateTime(latestRun?.run_at)}</p>
           </div>
           <button
             type="button"
             disabled={scanning}
             onClick={() => handleScan()}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-sky-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-sky-400 disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-ink)] shadow-sm transition hover:bg-[var(--accent-hover)] disabled:opacity-60"
           >
             <RefreshCw className={`h-4 w-4 ${scanning && scanningId === "all" ? "animate-spin" : ""}`} />
             {scanning && scanningId === "all" ? "Scanning Feeds..." : "Scan All Now"}
@@ -550,14 +599,14 @@ export default function DashboardClient({
           {/* Top Bar */}
           <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
+              <h2 className="text-xl font-bold text-[var(--ink)] sm:text-2xl">
                 {activeTab === "topics" && "Recommended Blog & Content Topics"}
                 {activeTab === "trends" && "Global AEC & BIM Industry Trends"}
                 {activeTab === "articles" && "Competitor Blog Radar"}
                 {activeTab === "competitors" && "Tracked Competitors & LinkedIn"}
                 {activeTab === "activity" && "Automated Scan History"}
               </h2>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-[var(--ink-2)]">
                 {activeTab === "topics" &&
                   "Prioritized by competitor momentum. Open any card to inspect the starter outline and competitor triggers."}
                 {activeTab === "trends" &&
@@ -574,7 +623,7 @@ export default function DashboardClient({
               <button
                 type="button"
                 onClick={handleExportMarkdown}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-semibold text-[var(--ink-2)] shadow-sm transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]"
               >
                 <Download className="h-3.5 w-3.5" />
                 Export MD
@@ -582,7 +631,7 @@ export default function DashboardClient({
               <button
                 type="button"
                 onClick={handleExportCsv}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-semibold text-[var(--ink-2)] shadow-sm transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]"
               >
                 <FileText className="h-3.5 w-3.5" />
                 Export CSV
@@ -595,10 +644,10 @@ export default function DashboardClient({
             <div
               className={`mb-5 flex items-center justify-between rounded-xl border px-4 py-3 text-sm font-medium shadow-sm ${
                 toast.tone === "ok"
-                  ? "border-emerald-200 bg-emerald-50 text-emerald-900"
+                  ? "border-[var(--border)] bg-[var(--success-soft)] text-[var(--success)]"
                   : toast.tone === "warn"
-                    ? "border-amber-200 bg-amber-50 text-amber-900"
-                    : "border-rose-200 bg-rose-50 text-rose-900"
+                    ? "border-[var(--border)] bg-[var(--highlight-soft)] text-[var(--highlight-ink)]"
+                    : "border-rose-500/30 bg-rose-500/10 text-rose-500"
               }`}
             >
               <span>{toast.text}</span>
@@ -610,39 +659,39 @@ export default function DashboardClient({
 
           {/* KPI Strip */}
           <section className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-              <p className="text-xs font-medium text-slate-500">Active Competitors</p>
-              <p className="mt-1 text-2xl font-bold tabular-nums text-slate-900">
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
+              <p className="text-xs font-medium text-[var(--ink-3)]">Active Competitors</p>
+              <p className="mt-1 text-2xl font-bold tabular-nums text-[var(--ink)]">
                 {enabledCount}
-                <span className="text-sm font-normal text-slate-400"> / {store.competitors.length}</span>
+                <span className="text-sm font-normal text-[var(--ink-3)]"> / {store.competitors.length}</span>
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-              <p className="text-xs font-medium text-slate-500">Tracked Posts</p>
-              <p className="mt-1 text-2xl font-bold tabular-nums text-slate-900">{store.articles.length}</p>
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
+              <p className="text-xs font-medium text-[var(--ink-3)]">Tracked Posts</p>
+              <p className="mt-1 text-2xl font-bold tabular-nums text-[var(--ink)]">{store.articles.length}</p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-              <p className="text-xs font-medium text-slate-500">New in Last Scan</p>
-              <p className="mt-1 text-2xl font-bold tabular-nums text-emerald-600">{newCount}</p>
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
+              <p className="text-xs font-medium text-[var(--ink-3)]">New in Last Scan</p>
+              <p className="mt-1 text-2xl font-bold tabular-nums text-[var(--success)]">{newCount}</p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-              <p className="text-xs font-medium text-slate-500">Planned / Published</p>
-              <p className="mt-1 text-2xl font-bold tabular-nums text-sky-600">{plannedOrPublished}</p>
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
+              <p className="text-xs font-medium text-[var(--ink-3)]">Planned / Published</p>
+              <p className="mt-1 text-2xl font-bold tabular-nums text-[var(--accent)]">{plannedOrPublished}</p>
             </div>
           </section>
 
           {/* TAB 1: TOPIC SUGGESTIONS */}
           {activeTab === "topics" && (
             <div className="space-y-4">
-              <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm sm:flex-row sm:items-center sm:justify-between">
                 <div className="relative flex-1 sm:max-w-xs">
-                  <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                  <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[var(--ink-3)]" />
                   <input
                     type="search"
                     value={topicSearch}
                     onChange={(e) => setTopicSearch(e.target.value)}
                     placeholder="Filter topic clusters or audiences..."
-                    className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-9 pr-3 text-sm text-slate-900 outline-none focus:border-sky-500 focus:bg-white"
+                    className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-2)] py-1.5 pl-9 pr-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-3)] outline-none focus:border-[var(--accent)] focus:bg-[var(--surface)]"
                   />
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -653,8 +702,8 @@ export default function DashboardClient({
                       onClick={() => setTopicStatusFilter(st)}
                       className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition ${
                         topicStatusFilter === st
-                          ? "bg-slate-900 text-white"
-                          : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                          ? "bg-[var(--accent)] text-[var(--accent-ink)]"
+                          : "bg-[var(--surface-2)] text-[var(--ink-2)] hover:text-[var(--ink)]"
                       }`}
                     >
                       {st}
@@ -669,15 +718,15 @@ export default function DashboardClient({
                   return (
                     <article
                       key={s.cluster}
-                      className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-sky-300 hover:shadow-md"
+                      className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm transition hover:border-[var(--border-strong)] hover:shadow-md"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-700">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--accent)]">
                             <Sparkles className="h-3.5 w-3.5" />
                             {s.competitor_count} competitor{s.competitor_count > 1 ? "s" : ""} · {s.article_count} posts
                             {s.new_count > 0 && (
-                              <span className="ml-1 rounded-full bg-emerald-500 px-1.5 py-0.2 text-[10px] font-bold text-white">
+                              <span className="ml-1 rounded-full bg-[var(--highlight)] px-1.5 py-0.2 text-[10px] font-bold text-white">
                                 {s.new_count} NEW
                               </span>
                             )}
@@ -697,44 +746,44 @@ export default function DashboardClient({
                           </select>
                         </div>
 
-                        <h3 className="mt-3 text-lg font-bold text-slate-900">{s.cluster}</h3>
-                        <p className="mt-0.5 text-xs text-slate-500">Audience: {s.target_audience}</p>
+                        <h3 className="mt-3 text-lg font-bold text-[var(--ink)]">{s.cluster}</h3>
+                        <p className="mt-0.5 text-xs text-[var(--ink-3)]">Audience: {s.target_audience}</p>
 
                         {/* Momentum Bar */}
                         <div className="mt-3">
-                          <div className="mb-1 flex justify-between text-[11px] font-medium text-slate-500">
+                          <div className="mb-1 flex justify-between text-[11px] font-medium text-[var(--ink-3)]">
                             <span>Competitor Coverage</span>
                             <span>{pct}% of active rivals</span>
                           </div>
-                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                            <div className="h-full rounded-full bg-sky-500" style={{ width: `${pct}%` }} />
+                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-2)]">
+                            <div className="h-full rounded-full bg-[var(--accent)]" style={{ width: `${pct}%` }} />
                           </div>
                         </div>
 
-                        <div className="mt-4 rounded-lg border border-slate-100 bg-slate-50 p-3">
+                        <div className="mt-4 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-3">
                           <div className="flex items-center justify-between gap-2">
-                            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                            <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">
                               Top Title Idea
                             </p>
                             <UniquenessBadge check={s.title_uniqueness?.[0]} />
                           </div>
-                          <p className="mt-1 text-sm font-semibold text-slate-900">{s.suggested_titles[0]}</p>
+                          <p className="mt-1 text-sm font-semibold text-[var(--ink)]">{s.suggested_titles[0]}</p>
                         </div>
 
-                        <p className="mt-3 text-xs leading-relaxed text-slate-600">
-                          <strong className="text-slate-900">Strategic Angle:</strong> {s.differentiation_angle}
+                        <p className="mt-3 text-xs leading-relaxed text-[var(--ink-2)]">
+                          <strong className="text-[var(--ink)]">Strategic Angle:</strong> {s.differentiation_angle}
                         </p>
                       </div>
 
-                      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+                      <div className="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-3">
                         <button
                           type="button"
                           onClick={() => copyBriefPrompt(s)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-2)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]"
                         >
                           {copiedKey === `prompt:${s.cluster}` ? (
                             <>
-                              <Check className="h-3.5 w-3.5 text-emerald-600" /> Copied Prompt
+                              <Check className="h-3.5 w-3.5 text-[var(--success)]" /> Copied Prompt
                             </>
                           ) : (
                             <>
@@ -745,7 +794,7 @@ export default function DashboardClient({
                         <button
                           type="button"
                           onClick={() => openBriefDrawer(s)}
-                          className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
+                          className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
                         >
                           Open Brief &amp; Sources
                           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -761,15 +810,15 @@ export default function DashboardClient({
           {/* TAB 1B: INDUSTRY TRENDS & IDEAS */}
           {activeTab === "trends" && (
             <div className="space-y-5">
-              <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm sm:flex-row sm:items-center sm:justify-between">
                 <div className="relative flex-1 sm:max-w-xs">
-                  <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                  <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[var(--ink-3)]" />
                   <input
                     type="search"
                     value={trendSearch}
                     onChange={(e) => setTrendSearch(e.target.value)}
                     placeholder="Search AEC trends or article ideas..."
-                    className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-9 pr-3 text-sm text-slate-900 outline-none focus:border-sky-500 focus:bg-white"
+                    className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-2)] py-1.5 pl-9 pr-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-3)] outline-none focus:border-[var(--accent)] focus:bg-[var(--surface)]"
                   />
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -780,8 +829,8 @@ export default function DashboardClient({
                       onClick={() => setTrendMomentumFilter(m)}
                       className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                         trendMomentumFilter === m
-                          ? "bg-slate-900 text-white"
-                          : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                          ? "bg-[var(--accent)] text-[var(--accent-ink)]"
+                          : "bg-[var(--surface-2)] text-[var(--ink-2)] hover:text-[var(--ink)]"
                       }`}
                     >
                       {m === "all" ? "All Momentum" : m}
@@ -794,14 +843,14 @@ export default function DashboardClient({
                 {filteredTrends.map((trend) => {
                   const momentumCls =
                     trend.momentum === "Surging"
-                      ? "bg-rose-50 text-rose-700 border-rose-200"
+                      ? "bg-[var(--highlight-soft)] text-[var(--highlight-ink)] border-[var(--border)]"
                       : trend.momentum === "High Growth"
-                        ? "bg-sky-50 text-sky-700 border-sky-200"
-                        : "bg-slate-100 text-slate-700 border-slate-200";
+                        ? "bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--border)]"
+                        : "bg-[var(--surface-2)] text-[var(--ink-2)] border-[var(--border)]";
                   return (
                     <section
                       key={trend.id}
-                      className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+                      className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
@@ -812,26 +861,26 @@ export default function DashboardClient({
                               <TrendingUp className="h-3.5 w-3.5" />
                               {trend.momentum}
                             </span>
-                            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
+                            <span className="rounded-full bg-[var(--surface-2)] px-2.5 py-0.5 text-xs font-medium text-[var(--ink-2)]">
                               {trend.category}
                             </span>
-                            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+                            <span className="rounded-full bg-[var(--success-soft)] px-2.5 py-0.5 text-xs font-medium text-[var(--success)]">
                               {trend.competitor_post_count} competitor post(s) tracked
                             </span>
                           </div>
-                          <h3 className="mt-2 text-lg font-bold text-slate-900">{trend.title}</h3>
+                          <h3 className="mt-2 text-lg font-bold text-[var(--ink)]">{trend.title}</h3>
                         </div>
                       </div>
 
                       <div className="mt-3 grid gap-3 md:grid-cols-2">
-                        <div className="rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs leading-relaxed text-slate-700">
-                          <p className="font-semibold uppercase tracking-wider text-slate-500">
+                        <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-3 text-xs leading-relaxed text-[var(--ink-2)]">
+                          <p className="font-semibold uppercase tracking-wider text-[var(--ink-3)]">
                             Why It&apos;s Trending Globally
                           </p>
                           <p className="mt-1">{trend.why_trending}</p>
                         </div>
-                        <div className="rounded-lg border border-amber-100 bg-amber-50/50 p-3 text-xs leading-relaxed text-slate-700">
-                          <p className="font-semibold uppercase tracking-wider text-amber-800">
+                        <div className="rounded-lg border border-[var(--border)] bg-[var(--highlight-soft)] p-3 text-xs leading-relaxed text-[var(--ink)]">
+                          <p className="font-semibold uppercase tracking-wider text-[var(--highlight-ink)]">
                             Competitor Gap (How to Win)
                           </p>
                           <p className="mt-1">{trend.competitor_gap}</p>
@@ -839,7 +888,7 @@ export default function DashboardClient({
                       </div>
 
                       <div className="mt-4">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-3)]">
                           Ready-to-Publish Content Ideas
                         </p>
                         <div className="mt-2 grid gap-3 lg:grid-cols-3">
@@ -857,38 +906,38 @@ export default function DashboardClient({
                             return (
                               <div
                                 key={idea.title}
-                                className="flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-3.5 transition hover:border-sky-300"
+                                className="flex flex-col justify-between rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3.5 transition hover:border-[var(--border-strong)]"
                               >
                                 <div>
                                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                                     <span
                                       className={`rounded px-2 py-0.5 text-[10px] font-bold ${
                                         idea.intent.startsWith("BOFU")
-                                          ? "bg-emerald-100 text-emerald-800"
-                                          : "bg-sky-100 text-sky-800"
+                                          ? "bg-[var(--success-soft)] text-[var(--success)]"
+                                          : "bg-[var(--accent-soft)] text-[var(--accent)]"
                                       }`}
                                     >
                                       {idea.intent}
                                     </span>
                                     <UniquenessBadge check={idea.uniqueness} />
                                   </div>
-                                  <h4 className="mt-2 text-sm font-semibold leading-snug text-slate-900">
+                                  <h4 className="mt-2 text-sm font-semibold leading-snug text-[var(--ink)]">
                                     {idea.title}
                                   </h4>
-                                  <p className="mt-1.5 text-xs text-slate-500">
-                                    <strong className="text-slate-700">Buyer:</strong> {idea.target_buyer}
+                                  <p className="mt-1.5 text-xs text-[var(--ink-3)]">
+                                    <strong className="text-[var(--ink-2)]">Buyer:</strong> {idea.target_buyer}
                                   </p>
-                                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{idea.angle}</p>
+                                  <p className="mt-1 text-xs leading-relaxed text-[var(--ink-2)]">{idea.angle}</p>
                                 </div>
 
                                 <button
                                   type="button"
                                   onClick={() => copyText(copyId, ideaPrompt)}
-                                  className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                                  className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-2)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
                                 >
                                   {copiedKey === copyId ? (
                                     <>
-                                      <Check className="h-3.5 w-3.5 text-emerald-600" /> Copied Brief!
+                                      <Check className="h-3.5 w-3.5 text-[var(--success)]" /> Copied Brief!
                                     </>
                                   ) : (
                                     <>
@@ -903,8 +952,8 @@ export default function DashboardClient({
                       </div>
 
                       {trend.related_articles.length > 0 && (
-                        <details className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">
-                          <summary className="cursor-pointer font-semibold text-slate-700 hover:text-sky-700">
+                        <details className="mt-4 border-t border-[var(--border)] pt-3 text-xs text-[var(--ink-3)]">
+                          <summary className="cursor-pointer font-semibold text-[var(--ink-2)] hover:text-[var(--accent)]">
                             Related Competitor Posts ({trend.related_articles.length} shown ·{" "}
                             {trend.competitors_covering.join(", ")})
                           </summary>
@@ -915,12 +964,12 @@ export default function DashboardClient({
                                   href={art.url}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 font-medium text-sky-700 hover:underline"
+                                  className="inline-flex items-center gap-1 font-medium text-[var(--accent)] hover:underline"
                                 >
                                   {art.title}
                                   <ArrowUpRight className="h-3 w-3 shrink-0" />
                                 </a>
-                                <span className="text-slate-400">
+                                <span className="text-[var(--ink-3)]">
                                   {art.competitor_name} · {shortDate(art.published_at)}
                                 </span>
                               </li>
@@ -938,22 +987,22 @@ export default function DashboardClient({
           {/* TAB 2: BLOG RADAR FEED */}
           {activeTab === "articles" && (
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+              <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm">
                 <div className="relative min-w-[220px] flex-1">
-                  <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                  <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[var(--ink-3)]" />
                   <input
                     type="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search titles, summaries, topics..."
-                    className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-9 pr-3 text-sm text-slate-900 outline-none focus:border-sky-500 focus:bg-white"
+                    className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-2)] py-1.5 pl-9 pr-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-3)] outline-none focus:border-[var(--accent)] focus:bg-[var(--surface)]"
                   />
                 </div>
 
                 <select
                   value={selectedCompetitor}
                   onChange={(e) => setSelectedCompetitor(e.target.value)}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-700 outline-none"
+                  className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-sm text-[var(--ink)] outline-none focus:border-[var(--accent)]"
                 >
                   <option value="all">All Competitors</option>
                   {store.competitors.map((c) => (
@@ -964,7 +1013,7 @@ export default function DashboardClient({
                 <select
                   value={selectedCluster}
                   onChange={(e) => setSelectedCluster(e.target.value)}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-700 outline-none"
+                  className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-sm text-[var(--ink)] outline-none focus:border-[var(--accent)]"
                 >
                   <option value="all">All Clusters</option>
                   {clusters.map((cl) => (
@@ -975,7 +1024,7 @@ export default function DashboardClient({
                 <select
                   value={dateWindow}
                   onChange={(e) => setDateWindow(e.target.value as "all" | "7" | "30" | "90")}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-700 outline-none"
+                  className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-sm text-[var(--ink)] outline-none focus:border-[var(--accent)]"
                 >
                   <option value="all">All Dates</option>
                   <option value="7">Last 7 Days</option>
@@ -983,12 +1032,12 @@ export default function DashboardClient({
                   <option value="90">Last 90 Days</option>
                 </select>
 
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)]">
                   <input
                     type="checkbox"
                     checked={onlyNew}
                     onChange={(e) => setOnlyNew(e.target.checked)}
-                    className="h-3.5 w-3.5 rounded text-sky-600"
+                    className="h-3.5 w-3.5 rounded accent-[var(--accent)]"
                   />
                   New Only
                 </label>
@@ -998,18 +1047,18 @@ export default function DashboardClient({
                 {filteredArticles.map((art) => (
                   <article
                     key={art.url}
-                    className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-sky-300"
+                    className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm transition hover:border-[var(--border-strong)]"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2 text-xs">
-                        <span className="font-semibold text-slate-900">{art.competitor_name}</span>
-                        <span className="text-slate-300">•</span>
-                        <span className="tabular-nums text-slate-500">{shortDate(art.published_at)}</span>
-                        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 font-medium text-slate-700">
+                        <span className="font-semibold text-[var(--ink)]">{art.competitor_name}</span>
+                        <span className="text-[var(--ink-3)]">•</span>
+                        <span className="tabular-nums text-[var(--ink-3)]">{shortDate(art.published_at)}</span>
+                        <span className="rounded-full bg-[var(--surface-2)] px-2.5 py-0.5 font-medium text-[var(--ink-2)]">
                           {art.topic_cluster}
                         </span>
                         {art.is_new_in_last_run && (
-                          <span className="rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold text-white">
+                          <span className="rounded-full bg-[var(--highlight)] px-2 py-0.5 text-[10px] font-bold text-white">
                             NEW
                           </span>
                         )}
@@ -1018,23 +1067,23 @@ export default function DashboardClient({
                         href={art.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-sky-600 hover:text-sky-700"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:underline"
                       >
                         Read Post <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>
                     </div>
-                    <h3 className="mt-1.5 text-base font-semibold text-slate-900">
-                      <a href={art.url} target="_blank" rel="noopener noreferrer" className="hover:text-sky-700">
+                    <h3 className="mt-1.5 text-base font-semibold text-[var(--ink)]">
+                      <a href={art.url} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent)]">
                         {art.title}
                       </a>
                     </h3>
                     {art.summary && (
-                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600">{art.summary}</p>
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--ink-2)]">{art.summary}</p>
                     )}
                   </article>
                 ))}
                 {filteredArticles.length === 0 && (
-                  <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+                  <div className="rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--surface)] p-10 text-center text-sm text-[var(--ink-3)]">
                     No articles match your current filters.
                   </div>
                 )}
@@ -1047,10 +1096,10 @@ export default function DashboardClient({
             <div className="space-y-6">
               <form
                 onSubmit={handleAddCompetitor}
-                className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
               >
-                <h3 className="text-base font-bold text-slate-900">Add New Competitor</h3>
-                <p className="mt-0.5 text-xs text-slate-500">
+                <h3 className="text-base font-bold text-[var(--ink)]">Add New Competitor</h3>
+                <p className="mt-0.5 text-xs text-[var(--ink-3)]">
                   Paste any website URL — auto-discovers RSS feed, sitemap, blog path, and LinkedIn company page.
                 </p>
                 <div className="mt-4 grid gap-3 md:grid-cols-4">
@@ -1060,19 +1109,19 @@ export default function DashboardClient({
                     value={newUrl}
                     onChange={(e) => setNewUrl(e.target.value)}
                     placeholder="https://competitor.com"
-                    className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-sky-500 focus:bg-white md:col-span-2"
+                    className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-3)] outline-none focus:border-[var(--accent)] focus:bg-[var(--surface)] md:col-span-2"
                   />
                   <input
                     type="text"
                     value={newName}
                     onChange={(e) => setNewName(e.target.value)}
                     placeholder="Display Name (optional)"
-                    className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-sky-500 focus:bg-white"
+                    className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-3)] outline-none focus:border-[var(--accent)] focus:bg-[var(--surface)]"
                   />
                   <button
                     type="submit"
                     disabled={addingComp}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-ink)] transition hover:bg-[var(--accent-hover)] disabled:opacity-60"
                   >
                     <Plus className="h-4 w-4" />
                     {addingComp ? "Probing..." : "Add Competitor"}
@@ -1083,7 +1132,7 @@ export default function DashboardClient({
                   value={newLinkedin}
                   onChange={(e) => setNewLinkedin(e.target.value)}
                   placeholder="Optional LinkedIn Company URL (e.g. https://www.linkedin.com/company/...)"
-                  className="mt-3 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-sky-500 focus:bg-white"
+                  className="mt-3 w-full rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--ink-3)] outline-none focus:border-[var(--accent)] focus:bg-[var(--surface)]"
                 />
               </form>
 
@@ -1096,8 +1145,8 @@ export default function DashboardClient({
                   return (
                     <div
                       key={comp.id}
-                      className={`rounded-xl border bg-white p-4 shadow-sm transition ${
-                        active ? "border-slate-200" : "border-slate-200 opacity-65"
+                      className={`rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm transition ${
+                        active ? "" : "opacity-65"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -1105,12 +1154,12 @@ export default function DashboardClient({
                           <div className="flex items-center gap-2">
                             <span
                               className={`h-2 w-2 rounded-full ${
-                                !active ? "bg-slate-400" : comp.last_error ? "bg-rose-500" : "bg-emerald-500"
+                                !active ? "bg-[var(--ink-3)]" : comp.last_error ? "bg-rose-500" : "bg-[var(--success)]"
                               }`}
                             />
-                            <h4 className="text-base font-bold text-slate-900">{comp.name}</h4>
+                            <h4 className="text-base font-bold text-[var(--ink)]">{comp.name}</h4>
                           </div>
-                          <p className="mt-0.5 text-xs text-slate-500">
+                          <p className="mt-0.5 text-xs text-[var(--ink-3)]">
                             {count} posts · Last scan: {shortDate(comp.last_scanned_at)}
                           </p>
                         </div>
@@ -1120,7 +1169,7 @@ export default function DashboardClient({
                             type="button"
                             onClick={() => (isEditing ? setEditingCompId(null) : startEditCompetitor(comp))}
                             title="Edit links"
-                            className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100"
+                            className="rounded-lg border border-[var(--border)] p-1.5 text-[var(--ink-2)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]"
                           >
                             <Edit3 className="h-3.5 w-3.5" />
                           </button>
@@ -1129,11 +1178,11 @@ export default function DashboardClient({
                             disabled={scanning}
                             onClick={() => handleScan(comp.id)}
                             title="Scan this competitor"
-                            className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100"
+                            className="rounded-lg border border-[var(--border)] p-1.5 text-[var(--ink-2)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]"
                           >
                             <RefreshCw
                               className={`h-3.5 w-3.5 ${
-                                scanning && scanningId === comp.id ? "animate-spin text-sky-600" : ""
+                                scanning && scanningId === comp.id ? "animate-spin text-[var(--accent)]" : ""
                               }`}
                             />
                           </button>
@@ -1141,15 +1190,15 @@ export default function DashboardClient({
                             type="button"
                             onClick={() => handleToggleCompetitor(comp)}
                             title={active ? "Pause monitoring" : "Resume monitoring"}
-                            className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100"
+                            className="rounded-lg border border-[var(--border)] p-1.5 text-[var(--ink-2)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]"
                           >
-                            {active ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5 text-emerald-600" />}
+                            {active ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5 text-[var(--success)]" />}
                           </button>
                           <button
                             type="button"
                             onClick={() => handleDeleteCompetitor(comp)}
                             title="Remove competitor"
-                            className="rounded-lg border border-rose-200 bg-rose-50 p-1.5 text-rose-600 hover:bg-rose-100"
+                            className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-1.5 text-rose-500 hover:bg-rose-500/20"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -1157,40 +1206,40 @@ export default function DashboardClient({
                       </div>
 
                       {isEditing ? (
-                        <div className="mt-3 space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
+                        <div className="mt-3 space-y-2 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-3">
                           <input
                             type="text"
                             value={editCompName}
                             onChange={(e) => setEditCompName(e.target.value)}
                             placeholder="Competitor name"
-                            className="w-full rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs"
+                            className="w-full rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs text-[var(--ink)]"
                           />
                           <input
                             type="text"
                             value={editCompFeed}
                             onChange={(e) => setEditCompFeed(e.target.value)}
                             placeholder="RSS Feed URL (optional)"
-                            className="w-full rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs"
+                            className="w-full rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs text-[var(--ink)]"
                           />
                           <input
                             type="text"
                             value={editCompLinkedin}
                             onChange={(e) => setEditCompLinkedin(e.target.value)}
                             placeholder="LinkedIn Company URL"
-                            className="w-full rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs"
+                            className="w-full rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs text-[var(--ink)]"
                           />
                           <div className="flex justify-end gap-2">
                             <button
                               type="button"
                               onClick={() => setEditingCompId(null)}
-                              className="rounded px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-200"
+                              className="rounded px-2.5 py-1 text-xs font-medium text-[var(--ink-2)] hover:bg-[var(--surface)]"
                             >
                               Cancel
                             </button>
                             <button
                               type="button"
                               onClick={() => saveEditCompetitor(comp.id)}
-                              className="inline-flex items-center gap-1 rounded bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white hover:bg-slate-800"
+                              className="inline-flex items-center gap-1 rounded bg-[var(--accent)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
                             >
                               <Save className="h-3 w-3" /> Save
                             </button>
@@ -1202,7 +1251,7 @@ export default function DashboardClient({
                             href={comp.site_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-medium text-slate-700 hover:border-sky-300 hover:text-sky-700"
+                            className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 font-medium text-[var(--ink-2)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
                           >
                             <Globe className="h-3.5 w-3.5" /> Website
                           </a>
@@ -1211,12 +1260,12 @@ export default function DashboardClient({
                               href={comp.feed_url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-medium text-emerald-700"
+                              className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--success-soft)] px-2.5 py-1 font-medium text-[var(--success)]"
                             >
                               <Rss className="h-3.5 w-3.5" /> RSS Feed
                             </a>
                           ) : (
-                            <span className="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-medium text-slate-500">
+                            <span className="inline-flex items-center rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 font-medium text-[var(--ink-3)]">
                               Sitemap + Blog
                             </span>
                           )}
@@ -1225,7 +1274,7 @@ export default function DashboardClient({
                               href={comp.linkedin_url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 rounded-md border border-sky-200 bg-sky-50 px-2.5 py-1 font-medium text-sky-700 hover:bg-sky-100"
+                              className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--accent-soft)] px-2.5 py-1 font-medium text-[var(--accent)] hover:opacity-90"
                             >
                               <Linkedin className="h-3.5 w-3.5" /> LinkedIn
                             </a>
@@ -1234,7 +1283,7 @@ export default function DashboardClient({
                       )}
 
                       {comp.last_error && (
-                        <p className="mt-2 flex items-center gap-1.5 rounded-md bg-rose-50 px-2.5 py-1.5 text-xs text-rose-700">
+                        <p className="mt-2 flex items-center gap-1.5 rounded-md bg-rose-500/10 px-2.5 py-1.5 text-xs text-rose-500">
                           <AlertTriangle className="h-3.5 w-3.5 shrink-0" /> {comp.last_error}
                         </p>
                       )}
@@ -1247,9 +1296,9 @@ export default function DashboardClient({
 
           {/* TAB 4: SCAN HISTORY */}
           {activeTab === "activity" && (
-            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
+                <thead className="border-b border-[var(--border)] bg-[var(--surface-2)] text-xs font-semibold uppercase text-[var(--ink-3)]">
                   <tr>
                     <th className="px-4 py-3">Timestamp</th>
                     <th className="px-4 py-3">Posts Fetched</th>
@@ -1257,19 +1306,19 @@ export default function DashboardClient({
                     <th className="px-4 py-3">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[var(--border)]">
                   {store.runs.map((r, i) => (
-                    <tr key={`${r.run_at}-${i}`} className="hover:bg-slate-50">
-                      <td className="px-4 py-3 text-slate-700">{formatDateTime(r.run_at)}</td>
-                      <td className="px-4 py-3 tabular-nums font-medium text-slate-900">{r.total_fetched}</td>
-                      <td className="px-4 py-3 tabular-nums font-semibold text-emerald-600">{r.new_articles}</td>
+                    <tr key={`${r.run_at}-${i}`} className="hover:bg-[var(--surface-2)]">
+                      <td className="px-4 py-3 text-[var(--ink-2)]">{formatDateTime(r.run_at)}</td>
+                      <td className="px-4 py-3 tabular-nums font-medium text-[var(--ink)]">{r.total_fetched}</td>
+                      <td className="px-4 py-3 tabular-nums font-semibold text-[var(--success)]">{r.new_articles}</td>
                       <td className="px-4 py-3">
                         {r.errors?.length ? (
-                          <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700">
+                          <span className="rounded-full bg-[var(--highlight-soft)] px-2.5 py-0.5 text-xs font-medium text-[var(--highlight-ink)]">
                             {r.errors.length} warning(s)
                           </span>
                         ) : (
-                          <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+                          <span className="rounded-full bg-[var(--success-soft)] px-2.5 py-0.5 text-xs font-medium text-[var(--success)]">
                             Healthy
                           </span>
                         )}
@@ -1285,19 +1334,19 @@ export default function DashboardClient({
 
       {/* Slide-Over Topic Brief & Outline Drawer */}
       {activeDrawerTopic && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-[1px]">
-          <div className="flex h-full w-full max-w-xl flex-col bg-white shadow-2xl">
-            <div className="flex items-start justify-between border-b border-slate-200 px-6 py-4">
+        <div className="fixed inset-0 z-50 flex justify-end bg-black/55 backdrop-blur-[1px]">
+          <div className="flex h-full w-full max-w-xl flex-col border-l border-[var(--border)] bg-[var(--surface)] shadow-2xl">
+            <div className="flex items-start justify-between border-b border-[var(--border)] px-6 py-4">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-sky-600">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
                   Content Brief Builder
                 </span>
-                <h3 className="mt-0.5 text-lg font-bold text-slate-900">{activeDrawerTopic.cluster}</h3>
+                <h3 className="mt-0.5 text-lg font-bold text-[var(--ink)]">{activeDrawerTopic.cluster}</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setDrawerCluster(null)}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                className="rounded-lg p-1.5 text-[var(--ink-3)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -1305,27 +1354,27 @@ export default function DashboardClient({
 
             <div className="flex-1 space-y-5 overflow-y-auto px-6 py-5">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-3)]">
                   Suggested Titles (Click to Copy)
                 </p>
                 <div className="mt-2 space-y-2">
                   {activeDrawerTopic.suggested_titles.map((title, idx) => {
                     const uq = activeDrawerTopic.title_uniqueness?.[idx];
                     return (
-                      <div key={title} className="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
+                      <div key={title} className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-2.5">
                         <button
                           type="button"
                           onClick={() => copyText(`title:${title}`, title)}
-                          className="flex w-full items-center justify-between gap-2 text-left text-sm font-medium text-slate-900 hover:text-sky-700"
+                          className="flex w-full items-center justify-between gap-2 text-left text-sm font-medium text-[var(--ink)] hover:text-[var(--accent)]"
                         >
                           <span>{title}</span>
                           {copiedKey === `title:${title}` ? (
-                            <Check className="h-4 w-4 shrink-0 text-emerald-600" />
+                            <Check className="h-4 w-4 shrink-0 text-[var(--success)]" />
                           ) : (
-                            <Copy className="h-4 w-4 shrink-0 text-slate-400" />
+                            <Copy className="h-4 w-4 shrink-0 text-[var(--ink-3)]" />
                           )}
                         </button>
-                        <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+                        <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-[var(--ink-3)]">
                           <UniquenessBadge check={uq} />
                           {uq?.closest_article && (
                             <span className="truncate">
@@ -1339,24 +1388,24 @@ export default function DashboardClient({
                 </div>
               </div>
 
-              <div className="rounded-xl border border-sky-100 bg-sky-50/60 p-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-sky-700">
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--accent-soft)] p-4">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
                   Differentiation Angle ({store.target_company.name})
                 </p>
-                <p className="mt-1 text-sm text-slate-700">{activeDrawerTopic.differentiation_angle}</p>
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="mt-1 text-sm text-[var(--ink)]">{activeDrawerTopic.differentiation_angle}</p>
+                <p className="mt-2 text-xs text-[var(--ink-2)]">
                   <strong>Target Audience:</strong> {activeDrawerTopic.target_audience}
                 </p>
               </div>
 
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-3)]">
                   Starter H2 Outline
                 </p>
-                <ol className="mt-2 space-y-1.5 rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-700">
+                <ol className="mt-2 space-y-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-3 text-sm text-[var(--ink-2)]">
                   {activeDrawerTopic.starter_outline.map((item, i) => (
                     <li key={item} className="flex gap-2">
-                      <span className="font-semibold text-sky-600">{i + 1}.</span>
+                      <span className="font-semibold text-[var(--accent)]">{i + 1}.</span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -1364,25 +1413,25 @@ export default function DashboardClient({
               </div>
 
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-3)]">
                   Competitor Articles ({activeDrawerTopic.source_articles.length})
                 </p>
                 <ul className="mt-2 space-y-2">
                   {activeDrawerTopic.source_articles.map((art) => (
                     <li
                       key={art.url}
-                      className="rounded-lg border border-slate-200 p-2.5 text-xs hover:border-sky-200"
+                      className="rounded-lg border border-[var(--border)] p-2.5 text-xs hover:border-[var(--border-strong)]"
                     >
                       <a
                         href={art.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-semibold text-sky-700 hover:underline"
+                        className="inline-flex items-center gap-1 font-semibold text-[var(--accent)] hover:underline"
                       >
                         {art.title}
                         <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                       </a>
-                      <p className="mt-0.5 text-slate-500">
+                      <p className="mt-0.5 text-[var(--ink-3)]">
                         {art.competitor_name} · {shortDate(art.published_at)}
                       </p>
                     </li>
@@ -1391,7 +1440,7 @@ export default function DashboardClient({
               </div>
 
               <div>
-                <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <label className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-3)]">
                   Team Notes / Assigned Writer
                 </label>
                 <textarea
@@ -1399,20 +1448,20 @@ export default function DashboardClient({
                   value={drawerNotes}
                   onChange={(e) => setDrawerNotes(e.target.value)}
                   placeholder="Add keywords, target publish date, or writer notes..."
-                  className="mt-1.5 w-full rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900 outline-none focus:border-sky-500 focus:bg-white"
+                  className="mt-1.5 w-full rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-3)] outline-none focus:border-[var(--accent)] focus:bg-[var(--surface)]"
                 />
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-6 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--surface-2)] px-6 py-4">
               <button
                 type="button"
                 onClick={() => copyBriefPrompt(activeDrawerTopic)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-semibold text-[var(--ink-2)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
               >
                 {copiedKey === `prompt:${activeDrawerTopic.cluster}` ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-emerald-600" /> Copied!
+                    <Check className="h-3.5 w-3.5 text-[var(--success)]" /> Copied!
                   </>
                 ) : (
                   <>
@@ -1440,7 +1489,7 @@ export default function DashboardClient({
                   onClick={() =>
                     handleSaveTopic(activeDrawerTopic.cluster, activeDrawerTopic.status, drawerNotes)
                   }
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] disabled:opacity-60"
                 >
                   <Save className="h-3.5 w-3.5" />
                   {savingTopic ? "Saving..." : "Save Notes"}
