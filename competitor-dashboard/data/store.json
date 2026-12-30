@@ -34,7 +34,7 @@
       "blog_url": "https://bimservices.net/",
       "linkedin_url": "https://www.linkedin.com/company/bim-services-llc/",
       "enabled": true,
-      "last_scanned_at": "2026-12-29T10:41:23Z",
+      "last_scanned_at": "2026-12-30T10:29:18Z",
       "last_error": null
     },
     {
@@ -46,7 +46,7 @@
       "blog_url": "https://www.united-bim.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/united-bim/",
       "enabled": true,
-      "last_scanned_at": "2026-12-29T10:41:23Z",
+      "last_scanned_at": "2026-12-30T10:29:18Z",
       "last_error": null
     },
     {
@@ -58,7 +58,7 @@
       "blog_url": "https://bim-services.us/blog/",
       "linkedin_url": "https://www.linkedin.com/company/eagle-bim/",
       "enabled": true,
-      "last_scanned_at": "2026-12-29T10:41:23Z",
+      "last_scanned_at": "2026-12-30T10:29:18Z",
       "last_error": null
     },
     {
@@ -70,7 +70,7 @@
       "blog_url": "https://www.archdrawoutsourcing.com/blogs/",
       "linkedin_url": "https://www.linkedin.com/company/archdraw/",
       "enabled": true,
-      "last_scanned_at": "2026-12-29T10:41:23Z",
+      "last_scanned_at": "2026-12-30T10:29:18Z",
       "last_error": "HTTP 403"
     },
     {
@@ -82,7 +82,7 @@
       "blog_url": "https://www.marsbim.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/mars-bim-solutions/",
       "enabled": true,
-      "last_scanned_at": "2026-12-29T10:41:23Z",
+      "last_scanned_at": "2026-12-30T10:29:18Z",
       "last_error": null
     },
     {
@@ -94,7 +94,7 @@
       "blog_url": "https://www.chudasamaoutsourcing.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/chudasama-outsourcing-pvt-ltd/",
       "enabled": true,
-      "last_scanned_at": "2026-12-29T10:41:23Z",
+      "last_scanned_at": "2026-12-30T10:29:18Z",
       "last_error": null
     },
     {
@@ -107,7 +107,7 @@
       "article_url_contains": "/blog/",
       "linkedin_url": "https://www.linkedin.com/company/virtual-building-studio-inc/",
       "enabled": true,
-      "last_scanned_at": "2026-12-29T10:41:23Z",
+      "last_scanned_at": "2026-12-30T10:29:18Z",
       "last_error": null
     },
     {
@@ -119,11 +119,30 @@
       "blog_url": "https://www.tejjy.com/blog/",
       "linkedin_url": "https://www.linkedin.com/company/tejjyengineering/",
       "enabled": true,
-      "last_scanned_at": "2026-12-29T10:41:23Z",
+      "last_scanned_at": "2026-12-30T10:29:18Z",
       "last_error": "HTTP 403"
     }
   ],
   "articles": [
+    {
+      "url": "https://www.united-bim.com/blog/reflected-ceiling-plan-rcp/",
+      "competitor_id": "united_bim",
+      "competitor_name": "United-BIM",
+      "title": "Reflected Ceiling Plan (RCP): What It Shows and How MEP Coordination Uses It",
+      "published_at": "2026-12-29T16:16:42Z",
+      "discovered_at": "2026-12-30T10:29:18Z",
+      "source_type": "rss",
+      "categories": [
+        "MEP",
+        "MEP BIM Coordination services",
+        "MEP coordination",
+        "MEP-FP",
+        "Reflected Ceiling Plan"
+      ],
+      "summary": "",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": true
+    },
     {
       "url": "https://www.virtualbuildingstudio.com/blog/underground-electrical-duct-bank/",
       "competitor_id": "virtual_building_studio",
@@ -135,7 +154,7 @@
       "categories": [],
       "summary": "Explore how underground electrical duct bank BIM coordination improves Revit modeling, utility clash detection, field layouts, and construction planning.",
       "topic_cluster": "MEP Coordination & Clash Detection",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://bimservices.net/blog/above-ceiling-mepf-coordination/",
@@ -600,6 +619,19 @@
       "is_new_in_last_run": false
     },
     {
+      "url": "https://www.marsbim.com/blog/empire-state-building-project/",
+      "competitor_id": "marsbim",
+      "competitor_name": "MaRS BIM Solutions",
+      "title": "Well-marked Empire State Building project with structural and architectural significance",
+      "published_at": "2026-12-04T13:11:00Z",
+      "discovered_at": "2026-12-30T10:29:18Z",
+      "source_type": "rss",
+      "categories": [],
+      "summary": "The Empire State Building is till date seen as one of the most creative and crucial forms of architecture. Looking at this project, the power of BIM can be fathomed in its true form.",
+      "topic_cluster": "Structural BIM, Steel Detailing & Fabrication",
+      "is_new_in_last_run": true
+    },
+    {
       "url": "https://www.virtualbuildingstudio.com/blog/as-built-services-california/",
       "competitor_id": "virtual_building_studio",
       "competitor_name": "Virtual Building Studio",
@@ -691,6 +723,19 @@
       "summary": "AI has changed what a data center is. Facilities once designed around air-cooled racks drawing a few kilowatts are now being built for GPU clusters that need many times that power, cooled by liquid instead of air, and delivered on schedules that leave almost no room for rework. The International Energy Agency projects that global […] The post Why BIM Is the Backbone of AI-Era…",
       "topic_cluster": "AI, Automation & Dynamo in BIM",
       "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.marsbim.com/blog/why-bim-is-the-backbone-of-ai-era-data-center-construction/",
+      "competitor_id": "marsbim",
+      "competitor_name": "MaRS BIM Solutions",
+      "title": "Why BIM Is the Backbone of AI-Era Data Center Construction?",
+      "published_at": "2026-11-30T06:48:09Z",
+      "discovered_at": "2026-12-30T10:29:18Z",
+      "source_type": "rss",
+      "categories": [],
+      "summary": "AI has changed what a data center is. Facilities once designed around air-cooled racks drawing a few kilowatts are now being built for GPU clusters that need many times that power, cooled by liquid instead of air, and delivered on schedules that leave almost no room for rework. The International Energy Agency projects that global…",
+      "topic_cluster": "AI, Automation & Dynamo in BIM",
+      "is_new_in_last_run": true
     },
     {
       "url": "https://www.united-bim.com/blog/cut-sheets-in-construction/",
@@ -923,6 +968,19 @@
       "is_new_in_last_run": false
     },
     {
+      "url": "https://www.marsbim.com/blog/bim-adoption-across-the-usa-which-states-are-leading-and-why/",
+      "competitor_id": "marsbim",
+      "competitor_name": "MaRS BIM Solutions",
+      "title": "BIM Adoption Across the USA: Which States Are Leading and Why?",
+      "published_at": "2026-09-29T07:05:38Z",
+      "discovered_at": "2026-12-30T10:29:18Z",
+      "source_type": "rss",
+      "categories": [],
+      "summary": "The United States has no single national BIM mandate, so adoption is being driven state by state. In 2026 the clear leaders are Wisconsin, Texas, New York, Massachusetts, Pennsylvania, Utah, California and Florida, each for different reasons. If you design, build or own buildings and infrastructure in the US, where you work shapes how much…",
+      "topic_cluster": "General BIM & AEC Insights",
+      "is_new_in_last_run": true
+    },
+    {
       "url": "https://www.marsbim.com/bim-for-houston-and-dallas-contractors-faster-coordination-fewer-change-orders/",
       "competitor_id": "marsbim",
       "competitor_name": "MaRS BIM Solutions",
@@ -936,6 +994,19 @@
       "summary": "Houston and Dallas–Fort Worth are two of the busiest construction markets in the country, and that volume puts pressure on schedules, trades and budgets. Building Information Modeling (BIM) helps contractors coordinate trades before they reach the site and catch conflicts that would otherwise become change orders. This article looks at the market in both metros, […] The post…",
       "topic_cluster": "MEP Coordination & Clash Detection",
       "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.marsbim.com/blog/bim-for-houston-and-dallas-contractors-faster-coordination-fewer-change-orders/",
+      "competitor_id": "marsbim",
+      "competitor_name": "MaRS BIM Solutions",
+      "title": "BIM for Houston and Dallas Contractors: Faster Coordination, Fewer Change Orders",
+      "published_at": "2026-09-28T08:35:05Z",
+      "discovered_at": "2026-12-30T10:29:18Z",
+      "source_type": "rss",
+      "categories": [],
+      "summary": "Houston and Dallas–Fort Worth are two of the busiest construction markets in the country, and that volume puts pressure on schedules, trades and budgets. Building Information Modeling (BIM) helps contractors coordinate trades before they reach the site and catch conflicts that would otherwise become change orders. This article looks at the market in both…",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": true
     },
     {
       "url": "https://www.chudasamaoutsourcing.com/convert-pdf-to-cad-drawing-dwg-dxf-guide/",
@@ -1113,6 +1184,19 @@
       "is_new_in_last_run": false
     },
     {
+      "url": "https://www.marsbim.com/blog/how-bim-outsourcing-solves-the-resource-scaling-problem-for-aec-firms/",
+      "competitor_id": "marsbim",
+      "competitor_name": "MaRS BIM Solutions",
+      "title": "How BIM Outsourcing Solves the Resource Scaling Problem for AEC Firms?",
+      "published_at": "2026-06-16T06:37:37Z",
+      "discovered_at": "2026-12-30T10:29:18Z",
+      "source_type": "rss",
+      "categories": [],
+      "summary": "Your project pipeline grew. Your BIM capacity didn’t. That’s where the problem starts. When construction firms win more contracts but keep the same in-house BIM team size, coordinators get stretched, deadlines slip, and quality drops. This is the core challenge of fixed capacity versus variable workload that many AEC companies face today. The solution? BIM…",
+      "topic_cluster": "General BIM & AEC Insights",
+      "is_new_in_last_run": true
+    },
+    {
       "url": "https://bim-services.us/architectural-bim-services-guide/",
       "competitor_id": "bim_services_us",
       "competitor_name": "BIM Services US",
@@ -1258,6 +1342,19 @@
       "is_new_in_last_run": false
     },
     {
+      "url": "https://www.marsbim.com/blog/how-electrical-contractors-can-use-bim-to-win-more-commercial-projects/",
+      "competitor_id": "marsbim",
+      "competitor_name": "MaRS BIM Solutions",
+      "title": "How Electrical Contractors Can Use BIM to Win More Commercial Projects?",
+      "published_at": "2026-04-20T11:16:07Z",
+      "discovered_at": "2026-12-30T10:29:18Z",
+      "source_type": "rss",
+      "categories": [],
+      "summary": "The commercial construction landscape in the United States has become increasingly competitive. Owners and general contractors are demanding more from their trade partners before a single conduit is run or a panel is set. Building Information Modeling (BIM) has shifted from a nice-to-have technology to a baseline expectation on most mid-to-large commercial…",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": true
+    },
+    {
       "url": "https://www.marsbim.com/using-bim-to-streamline-electrical-conduit-routing-in-complex-buildings/",
       "competitor_id": "marsbim",
       "competitor_name": "MaRS BIM Solutions",
@@ -1271,6 +1368,19 @@
       "summary": "For electrical contractors, general contractors, and MEP coordinators working on large commercial, healthcare, or mixed-use projects in the United States, routing electrical conduit through a complex building is rarely straightforward. Structural steel, HVAC ductwork, plumbing lines, fire suppression systems, and architectural elements all compete for the same ceiling and…",
       "topic_cluster": "MEP Coordination & Clash Detection",
       "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.marsbim.com/blog/using-bim-to-streamline-electrical-conduit-routing-in-complex-buildings/",
+      "competitor_id": "marsbim",
+      "competitor_name": "MaRS BIM Solutions",
+      "title": "Using BIM to Streamline Electrical Conduit Routing in Complex Buildings",
+      "published_at": "2026-04-20T08:56:18Z",
+      "discovered_at": "2026-12-30T10:29:18Z",
+      "source_type": "rss",
+      "categories": [],
+      "summary": "For electrical contractors, general contractors, and MEP coordinators working on large commercial, healthcare, or mixed-use projects in the United States, routing electrical conduit through a complex building is rarely straightforward. Structural steel, HVAC ductwork, plumbing lines, fire suppression systems, and architectural elements all compete for the…",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": true
     },
     {
       "url": "https://www.marsbim.com/what-electrical-contractors-need-to-know-about-bim-level-2-compliance/",
@@ -1287,6 +1397,19 @@
       "summary": "The construction industry in the United States is evolving fast, and BIM for electrical contractors is no longer a future concept. It is a present-day operational requirement on a growing number of public and private projects. Building Information Modeling, or BIM, has become the standard method for planning, designing, coordinating, and delivering complex construction…",
       "topic_cluster": "MEP Coordination & Clash Detection",
       "is_new_in_last_run": false
+    },
+    {
+      "url": "https://www.marsbim.com/blog/what-electrical-contractors-need-to-know-about-bim-level-2-compliance/",
+      "competitor_id": "marsbim",
+      "competitor_name": "MaRS BIM Solutions",
+      "title": "What Electrical Contractors Need to Know About BIM Level 2 Compliance?",
+      "published_at": "2026-03-31T06:10:27Z",
+      "discovered_at": "2026-12-30T10:29:18Z",
+      "source_type": "rss",
+      "categories": [],
+      "summary": "The construction industry in the United States is evolving fast, and BIM for electrical contractors is no longer a future concept. It is a present-day operational requirement on a growing number of public and private projects. Building Information Modeling, or BIM, has become the standard method for planning, designing, coordinating, and delivering complex…",
+      "topic_cluster": "MEP Coordination & Clash Detection",
+      "is_new_in_last_run": true
     },
     {
       "url": "https://www.marsbim.com/a-practical-guide-to-bim-adoption-for-electrical-contracting-firms/",
@@ -1432,6 +1555,21 @@
     }
   ],
   "runs": [
+    {
+      "run_at": "2026-12-30T10:29:18Z",
+      "total_fetched": 48,
+      "new_articles": 9,
+      "errors": [
+        {
+          "competitor": "Archdraw Outsourcing",
+          "error": "HTTP 403"
+        },
+        {
+          "competitor": "Tejjy Inc.",
+          "error": "HTTP 403"
+        }
+      ]
+    },
     {
       "run_at": "2026-12-29T10:41:23Z",
       "total_fetched": 48,
