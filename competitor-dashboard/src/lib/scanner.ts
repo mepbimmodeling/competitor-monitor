@@ -271,44 +271,118 @@ async function fetchViaBlogAndSitemap(comp: Competitor, limit: number, nowIso: s
     .map((r) => r.value as Article);
 }
 
+function defaultLinkedInQuery(comp: Pick<Competitor, "name" | "site_url">): string {
+  const host = (() => {
+    try {
+      return new URL(comp.site_url).host.replace(/^www\./, "");
+    } catch {
+      return "";
+    }
+  })();
+  const cleanName = comp.name.replace(/\([^)]*\)/g, "").trim();
+  const terms = [cleanName, host].filter((t) => t.length >= 3).map((t) => `"${t}"`);
+  return terms.length > 0 ? `site:linkedin.com/pulse (${terms.join(" OR ")})` : "";
+}
+
+async function fetchLinkedInPulseArticles(
+  comp: Competitor,
+  limit: number,
+  nowIso: string,
+): Promise<Article[]> {
+  const query = (comp.linkedin_query ?? defaultLinkedInQuery(comp)).trim();
+  if (!query) return [];
+
+  const rssUrl =
+    "https://news.google.com/rss/search?q=" +
+    encodeURIComponent(query) +
+    "&hl=en-US&gl=US&ceid=US:en";
+
+  try {
+    const xmlText = await fetchText(rssUrl, 10000);
+    const cleanXml = xmlText.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, "");
+    const doc = xmlParser.parse(cleanXml);
+    const items = asArray(doc?.rss?.channel?.item);
+    const parsed: Article[] = [];
+
+    for (const item of items) {
+      const rawTitle = stripHtml(textVal(item.title), 220);
+      const title = rawTitle.replace(/\s*[-|]\s*LinkedIn$/i, "").trim();
+      const link = cleanArticleUrl(textVal(item.link));
+      const pubAt = normalizeDate(textVal(item.pubDate));
+      const summary = stripHtml(textVal(item.description));
+      if (!title || !link) continue;
+      if (pubAt && pubAt < "2025-01-01T00:00:00Z") continue;
+
+      parsed.push({
+        url: link,
+        competitor_id: comp.id,
+        competitor_name: comp.name,
+        title,
+        published_at: pubAt,
+        discovered_at: nowIso,
+        source_type: "linkedin",
+        categories: ["LinkedIn Article"],
+        summary,
+        topic_cluster: classifyTopic(title, summary, ["LinkedIn"]),
+      });
+    }
+
+    parsed.sort((a, b) => (b.published_at || "").localeCompare(a.published_at || ""));
+    return parsed.slice(0, Math.min(limit, 5));
+  } catch {
+    return [];
+  }
+}
+
 export async function scanSingleCompetitor(
   comp: Competitor,
   limit = 8,
   nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
 ): Promise<{ articles: Article[]; error: string | null }> {
-  if (comp.feed_url) {
-    try {
-      const xml = await fetchText(comp.feed_url, 12000);
-      const parsed = parseFeedXml(xml, comp, limit, nowIso);
-      if (parsed.length > 0) {
-        return { articles: parsed, error: null };
-      }
-    } catch (err) {
-      // Fall back to blog/sitemap below, recording error if fallback also fails
+  const scanWebsite = async (): Promise<{ articles: Article[]; error: string | null }> => {
+    if (comp.feed_url) {
       try {
-        const fallback = await fetchViaBlogAndSitemap(comp, limit, nowIso);
-        if (fallback.length > 0) {
-          return { articles: fallback, error: null };
+        const xml = await fetchText(comp.feed_url, 12000);
+        const parsed = parseFeedXml(xml, comp, limit, nowIso);
+        if (parsed.length > 0) {
+          return { articles: parsed, error: null };
         }
-      } catch {
-        // ignore secondary error
+      } catch (err) {
+        try {
+          const fallback = await fetchViaBlogAndSitemap(comp, limit, nowIso);
+          if (fallback.length > 0) {
+            return { articles: fallback, error: null };
+          }
+        } catch {
+          // ignore secondary error
+        }
+        return {
+          articles: [],
+          error: err instanceof Error ? err.message : String(err),
+        };
       }
+    }
+
+    try {
+      const articles = await fetchViaBlogAndSitemap(comp, limit, nowIso);
+      return { articles, error: null };
+    } catch (err) {
       return {
         articles: [],
         error: err instanceof Error ? err.message : String(err),
       };
     }
-  }
+  };
 
-  try {
-    const articles = await fetchViaBlogAndSitemap(comp, limit, nowIso);
-    return { articles, error: null };
-  } catch (err) {
-    return {
-      articles: [],
-      error: err instanceof Error ? err.message : String(err),
-    };
-  }
+  const [siteRes, liArticles] = await Promise.all([
+    scanWebsite(),
+    fetchLinkedInPulseArticles(comp, limit, nowIso),
+  ]);
+
+  return {
+    articles: [...siteRes.articles, ...liArticles],
+    error: siteRes.error,
+  };
 }
 
 export async function probeCompetitorEndpoints(rawUrl: string, customName?: string): Promise<Competitor> {
@@ -374,6 +448,7 @@ export async function probeCompetitorEndpoints(rawUrl: string, customName?: stri
     sitemap_url: sitemapUrl,
     blog_url: blogUrl ?? `${siteUrl}blog/`,
     linkedin_url: linkedinUrl,
+    linkedin_query: defaultLinkedInQuery({ name, site_url: siteUrl }),
     enabled: true,
     last_scanned_at: null,
     last_error: null,

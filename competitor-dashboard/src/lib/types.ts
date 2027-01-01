@@ -17,6 +17,7 @@ export interface Competitor {
   blog_url: string | null;
   article_url_contains?: string;
   linkedin_url: string | null;
+  linkedin_query?: string | null;
   enabled: boolean;
   last_scanned_at?: string | null;
   last_error?: string | null;
@@ -29,7 +30,7 @@ export interface Article {
   title: string;
   published_at: string;
   discovered_at: string;
-  source_type: "rss" | "atom" | "sitemap+blog" | "manual";
+  source_type: "rss" | "atom" | "sitemap+blog" | "linkedin" | "manual";
   categories: string[];
   summary: string;
   topic_cluster: string;

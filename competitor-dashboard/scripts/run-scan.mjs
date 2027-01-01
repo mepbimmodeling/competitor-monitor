@@ -90,102 +90,163 @@ function cleanArticleUrl(raw) {
   }
 }
 
+function defaultLinkedInQuery(comp) {
+  let host = "";
+  try {
+    host = new URL(comp.site_url).host.replace(/^www\./, "");
+  } catch {}
+  const cleanName = String(comp.name || "").replace(/\([^)]*\)/g, "").trim();
+  const terms = [cleanName, host].filter((t) => t.length >= 3).map((t) => `"${t}"`);
+  return terms.length > 0 ? `site:linkedin.com/pulse (${terms.join(" OR ")})` : "";
+}
+
+async function fetchLinkedInPulseArticles(comp, nowIso) {
+  const query = (comp.linkedin_query || defaultLinkedInQuery(comp)).trim();
+  if (!query) return [];
+  const rssUrl =
+    "https://news.google.com/rss/search?q=" +
+    encodeURIComponent(query) +
+    "&hl=en-US&gl=US&ceid=US:en";
+  try {
+    const xml = await fetchText(rssUrl, 10000);
+    const doc = xmlParser.parse(xml.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, ""));
+    const items = asArray(doc?.rss?.channel?.item);
+    const parsed = [];
+    for (const item of items) {
+      const title = stripHtml(textVal(item.title), 220).replace(/\s*[-|]\s*LinkedIn$/i, "").trim();
+      const url = cleanArticleUrl(textVal(item.link));
+      const published_at = normalizeDate(textVal(item.pubDate));
+      const summary = stripHtml(textVal(item.description));
+      if (!title || !url) continue;
+      if (published_at && published_at < "2025-01-01T00:00:00Z") continue;
+      parsed.push({
+        url,
+        competitor_id: comp.id,
+        competitor_name: comp.name,
+        title,
+        published_at,
+        discovered_at: nowIso,
+        source_type: "linkedin",
+        categories: ["LinkedIn Article"],
+        summary,
+        topic_cluster: classifyTopic(title, summary, ["LinkedIn"]),
+      });
+    }
+    parsed.sort((a, b) => (b.published_at || "").localeCompare(a.published_at || ""));
+    return parsed.slice(0, Math.min(LIMIT, 5));
+  } catch {
+    return [];
+  }
+}
+
 async function scanCompetitor(comp, nowIso) {
-  if (comp.feed_url) {
-    try {
-      const xml = await fetchText(comp.feed_url);
-      const doc = xmlParser.parse(xml.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, ""));
-      const items = asArray(doc?.rss?.channel?.item);
-      if (items.length > 0) {
-        return {
-          articles: items.slice(0, LIMIT).map((item) => {
-            const title = stripHtml(textVal(item.title), 200);
-            const url = cleanArticleUrl(textVal(item.link));
-            const published_at = normalizeDate(textVal(item.pubDate) || textVal(item["dc:date"]));
-            const categories = asArray(item.category).map((c) => stripHtml(textVal(c), 60)).filter(Boolean);
-            const summary = stripHtml(textVal(item.description) || textVal(item["content:encoded"]));
-            return {
-              url,
-              competitor_id: comp.id,
-              competitor_name: comp.name,
-              title,
-              published_at,
-              discovered_at: nowIso,
-              source_type: "rss",
-              categories,
-              summary,
-              topic_cluster: classifyTopic(title, summary, categories),
-            };
-          }).filter((a) => a.title && a.url),
-          error: null,
-        };
-      }
-    } catch (err) {
-      if (!comp.blog_url && !comp.sitemap_url) {
-        return { articles: [], error: err instanceof Error ? err.message : String(err) };
+  const scanSite = async () => {
+    if (comp.feed_url) {
+      try {
+        const xml = await fetchText(comp.feed_url);
+        const doc = xmlParser.parse(xml.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, ""));
+        const items = asArray(doc?.rss?.channel?.item);
+        if (items.length > 0) {
+          return {
+            articles: items.slice(0, LIMIT).map((item) => {
+              const title = stripHtml(textVal(item.title), 200);
+              const url = cleanArticleUrl(textVal(item.link));
+              const published_at = normalizeDate(textVal(item.pubDate) || textVal(item["dc:date"]));
+              const categories = asArray(item.category).map((c) => stripHtml(textVal(c), 60)).filter(Boolean);
+              const summary = stripHtml(textVal(item.description) || textVal(item["content:encoded"]));
+              return {
+                url,
+                competitor_id: comp.id,
+                competitor_name: comp.name,
+                title,
+                published_at,
+                discovered_at: nowIso,
+                source_type: "rss",
+                categories,
+                summary,
+                topic_cluster: classifyTopic(title, summary, categories),
+              };
+            }).filter((a) => a.title && a.url),
+            error: null,
+          };
+        }
+      } catch (err) {
+        if (!comp.blog_url && !comp.sitemap_url) {
+          return { articles: [], error: err instanceof Error ? err.message : String(err) };
+        }
       }
     }
-  }
 
-  // Blog + sitemap fallback
-  try {
-    const siteUrl = comp.site_url.replace(/\/$/, "");
-    const blogUrl = comp.blog_url || `${siteUrl}/blog/`;
-    const marker = (comp.article_url_contains || "/blog/").replace(/\/$/, "").toLowerCase();
-    const host = new URL(siteUrl).host;
-    const links = [];
+    // Blog + sitemap fallback
+    try {
+      const siteUrl = comp.site_url.replace(/\/$/, "");
+      const blogUrl = comp.blog_url || `${siteUrl}/blog/`;
+      const marker = (comp.article_url_contains || "/blog/").replace(/\/$/, "").toLowerCase();
+      const host = new URL(siteUrl).host;
+      const links = [];
 
-    const blogHtml = await fetchText(blogUrl);
-    const $ = cheerio.load(blogHtml);
-    $("a[href]").each((_, el) => {
-      const href = $(el).attr("href");
-      if (!href) return;
-      try {
-        const abs = new URL(href, blogUrl);
-        abs.hash = "";
-        abs.search = "";
-        const clean = abs.toString();
-        const norm = clean.replace(/\/$/, "").toLowerCase();
-        if (abs.host === host && norm.includes(marker) && !norm.endsWith(marker) && !/\.(jpg|jpeg|png|webp|svg|css|js|pdf)$|\/page\/\d+$/i.test(norm)) {
-          if (!links.includes(clean)) links.push(clean);
-        }
-      } catch {}
-    });
+      const blogHtml = await fetchText(blogUrl);
+      const $ = cheerio.load(blogHtml);
+      $("a[href]").each((_, el) => {
+        const href = $(el).attr("href");
+        if (!href) return;
+        try {
+          const abs = new URL(href, blogUrl);
+          abs.hash = "";
+          abs.search = "";
+          const clean = abs.toString();
+          const norm = clean.replace(/\/$/, "").toLowerCase();
+          if (abs.host === host && norm.includes(marker) && !norm.endsWith(marker) && !/\.(jpg|jpeg|png|webp|svg|css|js|pdf)$|\/page\/\d+$/i.test(norm)) {
+            if (!links.includes(clean)) links.push(clean);
+          }
+        } catch {}
+      });
 
-    const settled = await Promise.allSettled(
-      links.slice(0, LIMIT).map(async (artUrl) => {
-        const html = await fetchText(artUrl, 10000);
-        const $p = cheerio.load(html);
-        const title = stripHtml($p('meta[property="og:title"]').attr("content") || $p("h1").first().text() || $p("title").text() || "", 200);
-        const summary = stripHtml($p('meta[name="description"]').attr("content") || $p('meta[property="og:description"]').attr("content") || "");
-        let pubRaw = $p('meta[property="article:published_time"]').attr("content") || $p("time[datetime]").first().attr("datetime") || "";
-        if (!pubRaw) {
-          const m = html.match(/"datePublished"\s*:\s*"([^"]+)"/i);
-          if (m) pubRaw = m[1];
-        }
-        if (!title) return null;
-        return {
-          url: artUrl,
-          competitor_id: comp.id,
-          competitor_name: comp.name,
-          title,
-          published_at: normalizeDate(pubRaw),
-          discovered_at: nowIso,
-          source_type: "sitemap+blog",
-          categories: [],
-          summary,
-          topic_cluster: classifyTopic(title, summary, []),
-        };
-      }),
-    );
+      const settled = await Promise.allSettled(
+        links.slice(0, LIMIT).map(async (artUrl) => {
+          const html = await fetchText(artUrl, 10000);
+          const $p = cheerio.load(html);
+          const title = stripHtml($p('meta[property="og:title"]').attr("content") || $p("h1").first().text() || $p("title").text() || "", 200);
+          const summary = stripHtml($p('meta[name="description"]').attr("content") || $p('meta[property="og:description"]').attr("content") || "");
+          let pubRaw = $p('meta[property="article:published_time"]').attr("content") || $p("time[datetime]").first().attr("datetime") || "";
+          if (!pubRaw) {
+            const m = html.match(/"datePublished"\s*:\s*"([^"]+)"/i);
+            if (m) pubRaw = m[1];
+          }
+          if (!title) return null;
+          return {
+            url: artUrl,
+            competitor_id: comp.id,
+            competitor_name: comp.name,
+            title,
+            published_at: normalizeDate(pubRaw),
+            discovered_at: nowIso,
+            source_type: "sitemap+blog",
+            categories: [],
+            summary,
+            topic_cluster: classifyTopic(title, summary, []),
+          };
+        }),
+      );
 
-    return {
-      articles: settled.filter((r) => r.status === "fulfilled" && r.value).map((r) => r.value),
-      error: null,
-    };
-  } catch (err) {
-    return { articles: [], error: err instanceof Error ? err.message : String(err) };
-  }
+      return {
+        articles: settled.filter((r) => r.status === "fulfilled" && r.value).map((r) => r.value),
+        error: null,
+      };
+    } catch (err) {
+      return { articles: [], error: err instanceof Error ? err.message : String(err) };
+    }
+  };
+
+  const [siteRes, liArticles] = await Promise.all([
+    scanSite(),
+    fetchLinkedInPulseArticles(comp, nowIso),
+  ]);
+
+  return {
+    articles: [...siteRes.articles, ...liArticles],
+    error: siteRes.error,
+  };
 }
 
 async function main() {

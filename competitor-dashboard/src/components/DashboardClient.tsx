@@ -149,6 +149,7 @@ export default function DashboardClient({
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCompetitor, setSelectedCompetitor] = useState("all");
   const [selectedCluster, setSelectedCluster] = useState("all");
+  const [selectedSource, setSelectedSource] = useState<"all" | "website" | "linkedin">("all");
   const [dateWindow, setDateWindow] = useState<"all" | "7" | "30" | "90">("all");
   const [onlyNew, setOnlyNew] = useState(false);
 
@@ -207,6 +208,8 @@ export default function DashboardClient({
       if (onlyNew && !a.is_new_in_last_run) return false;
       if (selectedCompetitor !== "all" && a.competitor_id !== selectedCompetitor) return false;
       if (selectedCluster !== "all" && a.topic_cluster !== selectedCluster) return false;
+      if (selectedSource === "linkedin" && a.source_type !== "linkedin") return false;
+      if (selectedSource === "website" && a.source_type === "linkedin") return false;
       if (cutoff > 0 && a.published_at) {
         const ts = Date.parse(a.published_at);
         if (!Number.isNaN(ts) && ts < cutoff) return false;
@@ -217,7 +220,7 @@ export default function DashboardClient({
       }
       return true;
     });
-  }, [store.articles, searchQuery, selectedCompetitor, selectedCluster, dateWindow, onlyNew]);
+  }, [store.articles, searchQuery, selectedCompetitor, selectedCluster, selectedSource, dateWindow, onlyNew]);
 
   const clusters = useMemo(
     () => Array.from(new Set(store.articles.map((a) => a.topic_cluster))).sort(),
@@ -1022,6 +1025,16 @@ export default function DashboardClient({
                 </select>
 
                 <select
+                  value={selectedSource}
+                  onChange={(e) => setSelectedSource(e.target.value as "all" | "website" | "linkedin")}
+                  className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-sm text-[var(--ink)] outline-none focus:border-[var(--accent)]"
+                >
+                  <option value="all">All Sources</option>
+                  <option value="website">Website Blogs</option>
+                  <option value="linkedin">LinkedIn Articles</option>
+                </select>
+
+                <select
                   value={dateWindow}
                   onChange={(e) => setDateWindow(e.target.value as "all" | "7" | "30" | "90")}
                   className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-sm text-[var(--ink)] outline-none focus:border-[var(--accent)]"
@@ -1057,6 +1070,12 @@ export default function DashboardClient({
                         <span className="rounded-full bg-[var(--surface-2)] px-2.5 py-0.5 font-medium text-[var(--ink-2)]">
                           {art.topic_cluster}
                         </span>
+                        {art.source_type === "linkedin" && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-bold text-[var(--accent)]">
+                            <Linkedin className="h-3 w-3" />
+                            LinkedIn
+                          </span>
+                        )}
                         {art.is_new_in_last_run && (
                           <span className="rounded-full bg-[var(--highlight)] px-2 py-0.5 text-[10px] font-bold text-white">
                             NEW
