@@ -35,7 +35,7 @@
       "linkedin_url": "https://www.linkedin.com/company/bim-services-llc/",
       "linkedin_query": "site:linkedin.com/pulse \"bimservices.net\"",
       "enabled": true,
-      "last_scanned_at": "2027-01-01T05:44:03Z",
+      "last_scanned_at": "2027-01-01T10:52:27Z",
       "last_error": null
     },
     {
@@ -48,7 +48,7 @@
       "linkedin_url": "https://www.linkedin.com/company/united-bim/",
       "linkedin_query": "site:linkedin.com/pulse \"United-BIM\"",
       "enabled": true,
-      "last_scanned_at": "2027-01-01T05:44:03Z",
+      "last_scanned_at": "2027-01-01T10:52:27Z",
       "last_error": null
     },
     {
@@ -61,7 +61,7 @@
       "linkedin_url": "https://www.linkedin.com/company/eagle-bim/",
       "linkedin_query": "site:linkedin.com/pulse (\"bim-services.us\" OR \"eagle-bim\")",
       "enabled": true,
-      "last_scanned_at": "2027-01-01T05:44:03Z",
+      "last_scanned_at": "2027-01-01T10:52:27Z",
       "last_error": null
     },
     {
@@ -74,8 +74,8 @@
       "linkedin_url": "https://www.linkedin.com/company/archdraw/",
       "linkedin_query": "site:linkedin.com/pulse (\"Archdraw Outsourcing\" OR \"archdrawoutsourcing.com\")",
       "enabled": true,
-      "last_scanned_at": "2027-01-01T05:44:03Z",
-      "last_error": null
+      "last_scanned_at": "2027-01-01T10:52:27Z",
+      "last_error": "HTTP 403"
     },
     {
       "id": "marsbim",
@@ -87,7 +87,7 @@
       "linkedin_url": "https://www.linkedin.com/company/mars-bim-solutions/",
       "linkedin_query": "site:linkedin.com/pulse (\"MaRS BIM\" OR \"marsbim.com\")",
       "enabled": true,
-      "last_scanned_at": "2027-01-01T05:44:03Z",
+      "last_scanned_at": "2027-01-01T10:52:27Z",
       "last_error": null
     },
     {
@@ -100,7 +100,7 @@
       "linkedin_url": "https://www.linkedin.com/company/chudasama-outsourcing-pvt-ltd/",
       "linkedin_query": "site:linkedin.com/pulse (\"Chudasama Outsourcing\" OR \"chudasamaoutsourcing.com\")",
       "enabled": true,
-      "last_scanned_at": "2027-01-01T05:44:03Z",
+      "last_scanned_at": "2027-01-01T10:52:27Z",
       "last_error": null
     },
     {
@@ -114,7 +114,7 @@
       "linkedin_url": "https://www.linkedin.com/company/virtual-building-studio-inc/",
       "linkedin_query": "site:linkedin.com/pulse (\"Virtual Building Studio\" OR \"virtualbuildingstudio.com\")",
       "enabled": true,
-      "last_scanned_at": "2027-01-01T05:44:03Z",
+      "last_scanned_at": "2027-01-01T10:52:27Z",
       "last_error": null
     },
     {
@@ -127,8 +127,8 @@
       "linkedin_url": "https://www.linkedin.com/company/tejjyengineering/",
       "linkedin_query": "site:linkedin.com/pulse (\"Tejjy Inc\" OR \"tejjy.com\" OR (\"Tejjy\" (BIM OR CAD OR Revit OR MEP)))",
       "enabled": true,
-      "last_scanned_at": "2027-01-01T05:44:03Z",
-      "last_error": null
+      "last_scanned_at": "2027-01-01T10:52:27Z",
+      "last_error": "HTTP 403"
     }
   ],
   "articles": [
@@ -143,7 +143,7 @@
       "categories": [],
       "summary": "Explore how underground electrical duct bank BIM coordination improves Revit modeling, utility clash detection, field layouts, and construction planning.",
       "topic_cluster": "MEP Coordination & Clash Detection",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.united-bim.com/blog/reflected-ceiling-plan-rcp/",
@@ -162,7 +162,7 @@
       ],
       "summary": "",
       "topic_cluster": "MEP Coordination & Clash Detection",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://bimservices.net/blog/above-ceiling-mepf-coordination/",
@@ -253,7 +253,7 @@
       ],
       "summary": "What Does a BIM Maturity Assessment Checklist Cover? A BIM maturity assessment checklist for AEC firms covers governance, coordination and quality control, data standards, and technology. It also evaluates staff capability and how teams deliver and hand over project information. Review records from two or three recent projects. Score each of the six areas…",
       "topic_cluster": "MEP Coordination & Clash Detection",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.virtualbuildingstudio.com/blog/scan-to-bim-shopping-mall-renovation-expansion/",
@@ -281,7 +281,7 @@
       ],
       "summary": "Difference Between BIM Implementation Plan and BIM Execution Plan? A BIM Implementation Plan (BIP) typically defines how a company or department adopts and standardizes Building Information Modeling across its teams. A BIM Execution Plan (BEP) defines how a delivery team uses BIM on a specific project. The BIP sets the baseline for training, software,…",
       "topic_cluster": "Standards, Compliance & Sustainability",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://bimservices.net/blog/bim-data-management-digital-product-information/",
@@ -355,7 +355,7 @@
       ],
       "summary": "Top 10 BIM and Digital Construction Projects on LinkedIn This Month + 93 More: Nov 17 - Dec 16, 2026 LinkedIn",
       "topic_cluster": "General BIM & AEC Insights",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://bimservices.net/blog/ai-in-bim-modeling-mepf-coordination/",
@@ -682,7 +682,7 @@
       "categories": [],
       "summary": "The Empire State Building is till date seen as one of the most creative and crucial forms of architecture. Looking at this project, the power of BIM can be fathomed in its true form.",
       "topic_cluster": "Structural BIM, Steel Detailing & Fabrication",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.virtualbuildingstudio.com/blog/as-built-services-california/",
@@ -788,7 +788,7 @@
       "categories": [],
       "summary": "AI has changed what a data center is. Facilities once designed around air-cooled racks drawing a few kilowatts are now being built for GPU clusters that need many times that power, cooled by liquid instead of air, and delivered on schedules that leave almost no room for rework. The International Energy Agency projects that global…",
       "topic_cluster": "AI, Automation & Dynamo in BIM",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.united-bim.com/blog/cut-sheets-in-construction/",
@@ -911,7 +911,7 @@
       ],
       "summary": "Fort Worth, Texas Rail Overpass: Why the RM 2871 Crossing Gets Harder Before It Gets Safer LinkedIn",
       "topic_cluster": "General BIM & AEC Insights",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.archdrawoutsourcing.com/blogs/level-of-development-lod-in-bim/",
@@ -1046,7 +1046,7 @@
       "categories": [],
       "summary": "The United States has no single national BIM mandate, so adoption is being driven state by state. In 2026 the clear leaders are Wisconsin, Texas, New York, Massachusetts, Pennsylvania, Utah, California and Florida, each for different reasons. If you design, build or own buildings and infrastructure in the US, where you work shapes how much…",
       "topic_cluster": "General BIM & AEC Insights",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.marsbim.com/bim-for-houston-and-dallas-contractors-faster-coordination-fewer-change-orders/",
@@ -1074,7 +1074,7 @@
       "categories": [],
       "summary": "Houston and Dallas–Fort Worth are two of the busiest construction markets in the country, and that volume puts pressure on schedules, trades and budgets. Building Information Modeling (BIM) helps contractors coordinate trades before they reach the site and catch conflicts that would otherwise become change orders. This article looks at the market in both…",
       "topic_cluster": "MEP Coordination & Clash Detection",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.chudasamaoutsourcing.com/convert-pdf-to-cad-drawing-dwg-dxf-guide/",
@@ -1182,7 +1182,7 @@
       ],
       "summary": "Top 7 BIM Service Providers in USA (2026) LinkedIn",
       "topic_cluster": "General BIM & AEC Insights",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPV1ZJcW9mU0wwek8xUHZhUXJXVUg3ckRVUmI1c2hxVUloZjh2SmlfcU50eDVXei1JRWpsazR3UC1vTTNIaVZFRVFadHBfU2JBaGNKQ2dKMFdfNmx1bHUtRkVHS2M3endXYTRTY2tkbFYwbUt2aThRaVA2SGZUT3VQc09zenN2OU50a0hTbDVhbFJXRHlnbVFhT2g5a0hGaGo5ZVNHaUJobUw?oc=5",
@@ -1197,7 +1197,7 @@
       ],
       "summary": "Top 10 BIM Modeling Service Providers in the United States 2026 LinkedIn",
       "topic_cluster": "General BIM & AEC Insights",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPYnNLUW5IZWVEeC1WTkt6MThUNGF5TWV4NTQ2YjZ3RlpSNXExb3hObHkxYTBIWDFzUnFRLVJqM2FVdjhqX1ExcG04cjd0VEx2Q1lKaXBJMWNLWTJkNG10N1BmUkZ0NWY4cDczbU9wTDJnQ0phUTBVX2RNRFkyNXlQaXFTQWlUZlNCcW1mU0RQMFhxQmRIYjBFaHlhRjFBVG5nQ1RWdVYyMA?oc=5",
@@ -1212,7 +1212,7 @@
       ],
       "summary": "What's New in Revit 2027: Features That Will Actually Improve Workflows LinkedIn",
       "topic_cluster": "General BIM & AEC Insights",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOLVp5TVpXOU1NTUp5M2dZLXBzRm5jQk9PbGtFNHJ2V2U3Q05HOGdpdTlSc1JVSVFYbzZEYVkyZXhtcFpldlMya0d3dGdGay10RXhJRmxuQkFybDVGbkhNc3p2am9kN1hZeFh1YThfdlFVVk1jOV9lYU5uQVlVSHdPTGNGbEVOZTRQQW4tbg?oc=5",
@@ -1227,7 +1227,7 @@
       ],
       "summary": "Building Information Modelling (BIM): Transforming the Future of Construction with Smarter Digital Workflows LinkedIn",
       "topic_cluster": "General BIM & AEC Insights",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPUGlzZHZsamVib3NHVk9wamw1SXR0U3ozLU15Qy1rU2tud1k5a0xrV1RoRFJOdXhVa3JtSmM3Wm9qUmp4TG13WW5YQVZ4bFlHTFNBUjB1emwtdmVxMFVEV1lpREpUWFByYndWTUZqZnhFaU1DSURlX3hiaXhuc3V0aUx5bGtuUHZW?oc=5",
@@ -1242,7 +1242,7 @@
       ],
       "summary": "The Difference Between a BIM Model and a BIM-Coordinated Model LinkedIn",
       "topic_cluster": "General BIM & AEC Insights",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxON3htRkdydHQ4S2dJc0Z3LWVGNWc2RjFSTmVDUTlhWGxNQVc3VUI3cHB0ZG9KeTRDR0o2TXdlaC1ENlB3OWFTejh3bFg0V3BtZmdURUFRWXZ6T2tOb18zazJPZzJETjI2bXN1dHY2bTdhbG5yYTZSTnlEUUpGVlFjczRzckpMcUJ0dzFJV2ZMekVyLU0?oc=5",
@@ -1257,7 +1257,7 @@
       ],
       "summary": "Inside Semiconductor Fab Construction: How Electrical BIM Became the Prefabrication Standard LinkedIn",
       "topic_cluster": "MEP Coordination & Clash Detection",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://bim-services.us/top-architectural-firms-using-bim/",
@@ -1352,7 +1352,7 @@
       "categories": [],
       "summary": "Your project pipeline grew. Your BIM capacity didn’t. That’s where the problem starts. When construction firms win more contracts but keep the same in-house BIM team size, coordinators get stretched, deadlines slip, and quality drops. This is the core challenge of fixed capacity versus variable workload that many AEC companies face today. The solution? BIM…",
       "topic_cluster": "General BIM & AEC Insights",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://bim-services.us/architectural-bim-services-guide/",
@@ -1478,7 +1478,7 @@
       ],
       "summary": "Why “Clash-Free” Does Not Mean “Construction-Ready”? LinkedIn",
       "topic_cluster": "General BIM & AEC Insights",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.marsbim.com/why-autocad-to-bim-conversion-is-a-game-changer-for-modern-construction-projects/",
@@ -1525,7 +1525,7 @@
       "categories": [],
       "summary": "The commercial construction landscape in the United States has become increasingly competitive. Owners and general contractors are demanding more from their trade partners before a single conduit is run or a panel is set. Building Information Modeling (BIM) has shifted from a nice-to-have technology to a baseline expectation on most mid-to-large commercial…",
       "topic_cluster": "MEP Coordination & Clash Detection",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.marsbim.com/using-bim-to-streamline-electrical-conduit-routing-in-complex-buildings/",
@@ -1553,7 +1553,7 @@
       "categories": [],
       "summary": "For electrical contractors, general contractors, and MEP coordinators working on large commercial, healthcare, or mixed-use projects in the United States, routing electrical conduit through a complex building is rarely straightforward. Structural steel, HVAC ductwork, plumbing lines, fire suppression systems, and architectural elements all compete for the…",
       "topic_cluster": "MEP Coordination & Clash Detection",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOdGRHcFpacmxUNVB0cUdpRHpzQUZvWkxuVGVWS3M0M3pOczZvOTh2RkFSWnp1SDBmMmlUaEpjeWhtbW1CclZwWkRjRGRXRE5VY1VFNnNnd25uRU1zcDdmSG1PdjhIV08tS1hGREtoSmNSeHllQ1pFNnRyRmFoTkt1X0NFRV9kUDlZOUhBSzZVRGhfSjA?oc=5",
@@ -1568,7 +1568,7 @@
       ],
       "summary": "Modernizing Urban Transit Infrastructure Through BIM: A Project Case Study LinkedIn",
       "topic_cluster": "General BIM & AEC Insights",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.marsbim.com/what-electrical-contractors-need-to-know-about-bim-level-2-compliance/",
@@ -1597,7 +1597,7 @@
       "categories": [],
       "summary": "The construction industry in the United States is evolving fast, and BIM for electrical contractors is no longer a future concept. It is a present-day operational requirement on a growing number of public and private projects. Building Information Modeling, or BIM, has become the standard method for planning, designing, coordinating, and delivering complex…",
       "topic_cluster": "MEP Coordination & Clash Detection",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.marsbim.com/a-practical-guide-to-bim-adoption-for-electrical-contracting-firms/",
@@ -1627,7 +1627,7 @@
       ],
       "summary": "The Power of 5D BIM: Turning Cost Estimating into a Live Decision System LinkedIn",
       "topic_cluster": "Digital Twins, 4D/5D BIM & Facility Management",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.chudasamaoutsourcing.com/differences-between-design-bim-and-shop-drawings/",
@@ -1705,7 +1705,7 @@
       ],
       "summary": "Why LOD and LOIN Are Misunderstood: A Practical Guide for the Industry LinkedIn",
       "topic_cluster": "General BIM & AEC Insights",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNVENjQ2hOVHZCcjJwcXRaZndpeDRlZE5RdW9Jc002cEJTRkJRVVZpVS1TVENxdEtsNHotM2ZLbEZITV80Z2dYWUNBcW8wWFZYaGstR19zSFpaYXBXNG9uVkZtNHZsN284S1Ryd1BvN3JjVDRjZ0h6eDg4U2JCV0RwUE1rRzFwWGxQX3Rkc0xmajhyRmRla0pmNXVYS2pLeGttOFJUWGUwSQ?oc=5",
@@ -1720,7 +1720,7 @@
       ],
       "summary": "Virtual Design and Construction (VDC) and Building Information Modeling (BIM): A Strategic and Technical Nexus for Optimized Project Delivery LinkedIn",
       "topic_cluster": "General BIM & AEC Insights",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOWlJLengxdDJNRUljLURKMVV1UTJNSmpIU29JdndITDctaXhvaWpmaElZck15WE1kanU5MWYwdzZVRFlUMEhITXppSUs3d01SVjY4N0dqWEFWcHVwYjFUeEd6UWFHLXlpaWpHeTF4UlBfV08yRGdYWnRsaW51SHNfOFI4RVFYM0FjY0E?oc=5",
@@ -1735,7 +1735,7 @@
       ],
       "summary": "Retrofitting Modern MEP Systems in Old Buildings – Enhancing Efficiency, Safety & Sustainability LinkedIn",
       "topic_cluster": "MEP Coordination & Clash Detection",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.archdrawoutsourcing.com/blogs/bim-services-partner-ultimate-guide/",
@@ -1765,7 +1765,7 @@
       ],
       "summary": "Architectural BIM Services vs Traditional CAD Design LinkedIn",
       "topic_cluster": "General BIM & AEC Insights",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPZkJwbWZOT3FzaGhrVGtVTGxMNFQtbng5QWVadjVfSmNaTUphTVpnU2lpeTRFcF9GaGRkTVRTcjhfNUlhN2t0THlvMWE1SURJNU5nWjlYOFp0S01rcEZCTVphTUcybDRoRnRUaE42djhWaktCTGtXOWZ3aXpjQWhkQkFEUHFXRlZoOEw0ZUJreHJ1aUtsc3NycVRlRTN4RzZxSFJzMw?oc=5",
@@ -1780,7 +1780,7 @@
       ],
       "summary": "OCI’s Role in Transforming Geospatial, BIM, Digital Twins, and XR Applications LinkedIn",
       "topic_cluster": "General BIM & AEC Insights",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVmlZV25jZ2oyTXhfRXl3aW5rcmRMdTJzbFdYSWFyUktDZHk1WEJ6ZkxjR1hFSGdFcXh6Z3BCb1ByeC1EV3FGRlNQSVRNMlc3YWJiSGNVaVpYazN1UGtDRjBNQ2t3My1NWi1IYXFMMGxCOFBPcTR6MGF6am1rbHkyREo4Wkk4RFpEcTlFVnZxbldzZFFDajE0OS1RQzhZQjFGcjRF?oc=5",
@@ -1795,7 +1795,7 @@
       ],
       "summary": "Global BIM Mandates: What AEC Firms Must Know Going into 2026 LinkedIn",
       "topic_cluster": "General BIM & AEC Insights",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.chudasamaoutsourcing.com/guide-sd-dd-and-cd-in-construction/",
@@ -1825,7 +1825,7 @@
       ],
       "summary": "Measuring Success: KPIs for BIM Projects LinkedIn",
       "topic_cluster": "General BIM & AEC Insights",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.chudasamaoutsourcing.com/as-built-services-guide/",
@@ -1855,7 +1855,7 @@
       ],
       "summary": "BIM Applications in Various Sectors – AI-Powered Design Automation LinkedIn",
       "topic_cluster": "AI, Automation & Dynamo in BIM",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPeHdKQm15MTdxX0pUUm9ZVE5ydTFnbGZ6TFdNRTYyMW4xdV9lRmFBaUlhZEoybmZEVzlZWEZ6WnZ5XzUtbG1waTZ1UFVpaE9rNHRENmxSb1hlUG5XTG9BYmo4MGUyd1F0ZWJTZ2U0M296WnN6Rzl4eVRTcHozVGVtUnZ0aVA3RGwwcWZGUlhaVkthZTN1UGc?oc=5",
@@ -1870,7 +1870,7 @@
       ],
       "summary": "BIM for Data Centers: A Smarter Approach to Design and Functionality LinkedIn",
       "topic_cluster": "General BIM & AEC Insights",
-      "is_new_in_last_run": true
+      "is_new_in_last_run": false
     },
     {
       "url": "https://www.archdrawoutsourcing.com/blogs/bim-and-gis-integration-to-simplify-the-infrastructure-planning/",
@@ -1893,6 +1893,21 @@
     }
   ],
   "runs": [
+    {
+      "run_at": "2027-01-01T10:52:27Z",
+      "total_fetched": 68,
+      "new_articles": 0,
+      "errors": [
+        {
+          "competitor": "Archdraw Outsourcing",
+          "error": "HTTP 403"
+        },
+        {
+          "competitor": "Tejjy Inc.",
+          "error": "HTTP 403"
+        }
+      ]
+    },
     {
       "run_at": "2027-01-01T05:44:03Z",
       "total_fetched": 85,
