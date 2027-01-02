@@ -35,7 +35,7 @@
       "linkedin_url": "https://www.linkedin.com/company/bim-services-llc/",
       "linkedin_query": "site:linkedin.com/pulse \"bimservices.net\"",
       "enabled": true,
-      "last_scanned_at": "2027-01-01T10:52:27Z",
+      "last_scanned_at": "2027-01-02T10:06:36Z",
       "last_error": null
     },
     {
@@ -48,7 +48,7 @@
       "linkedin_url": "https://www.linkedin.com/company/united-bim/",
       "linkedin_query": "site:linkedin.com/pulse \"United-BIM\"",
       "enabled": true,
-      "last_scanned_at": "2027-01-01T10:52:27Z",
+      "last_scanned_at": "2027-01-02T10:06:36Z",
       "last_error": null
     },
     {
@@ -61,7 +61,7 @@
       "linkedin_url": "https://www.linkedin.com/company/eagle-bim/",
       "linkedin_query": "site:linkedin.com/pulse (\"bim-services.us\" OR \"eagle-bim\")",
       "enabled": true,
-      "last_scanned_at": "2027-01-01T10:52:27Z",
+      "last_scanned_at": "2027-01-02T10:06:36Z",
       "last_error": null
     },
     {
@@ -74,7 +74,7 @@
       "linkedin_url": "https://www.linkedin.com/company/archdraw/",
       "linkedin_query": "site:linkedin.com/pulse (\"Archdraw Outsourcing\" OR \"archdrawoutsourcing.com\")",
       "enabled": true,
-      "last_scanned_at": "2027-01-01T10:52:27Z",
+      "last_scanned_at": "2027-01-02T10:06:36Z",
       "last_error": "HTTP 403"
     },
     {
@@ -87,7 +87,7 @@
       "linkedin_url": "https://www.linkedin.com/company/mars-bim-solutions/",
       "linkedin_query": "site:linkedin.com/pulse (\"MaRS BIM\" OR \"marsbim.com\")",
       "enabled": true,
-      "last_scanned_at": "2027-01-01T10:52:27Z",
+      "last_scanned_at": "2027-01-02T10:06:36Z",
       "last_error": null
     },
     {
@@ -100,8 +100,8 @@
       "linkedin_url": "https://www.linkedin.com/company/chudasama-outsourcing-pvt-ltd/",
       "linkedin_query": "site:linkedin.com/pulse (\"Chudasama Outsourcing\" OR \"chudasamaoutsourcing.com\")",
       "enabled": true,
-      "last_scanned_at": "2027-01-01T10:52:27Z",
-      "last_error": null
+      "last_scanned_at": "2027-01-02T10:06:36Z",
+      "last_error": "fetch failed"
     },
     {
       "id": "virtual_building_studio",
@@ -114,7 +114,7 @@
       "linkedin_url": "https://www.linkedin.com/company/virtual-building-studio-inc/",
       "linkedin_query": "site:linkedin.com/pulse (\"Virtual Building Studio\" OR \"virtualbuildingstudio.com\")",
       "enabled": true,
-      "last_scanned_at": "2027-01-01T10:52:27Z",
+      "last_scanned_at": "2027-01-02T10:06:36Z",
       "last_error": null
     },
     {
@@ -127,11 +127,29 @@
       "linkedin_url": "https://www.linkedin.com/company/tejjyengineering/",
       "linkedin_query": "site:linkedin.com/pulse (\"Tejjy Inc\" OR \"tejjy.com\" OR (\"Tejjy\" (BIM OR CAD OR Revit OR MEP)))",
       "enabled": true,
-      "last_scanned_at": "2027-01-01T10:52:27Z",
+      "last_scanned_at": "2027-01-02T10:06:36Z",
       "last_error": "HTTP 403"
     }
   ],
   "articles": [
+    {
+      "url": "https://www.united-bim.com/blog/bim-consulting-vs-bim-services/",
+      "competitor_id": "united_bim",
+      "competitor_name": "United-BIM",
+      "title": "BIM Services vs BIM Consulting: What Does Your Project Actually Need?",
+      "published_at": "2027-01-01T12:09:42Z",
+      "discovered_at": "2027-01-02T10:06:36Z",
+      "source_type": "rss",
+      "categories": [
+        "BIM",
+        "BIM Consulting",
+        "BIM Consulting Services",
+        "BIM Services"
+      ],
+      "summary": "",
+      "topic_cluster": "General BIM & AEC Insights",
+      "is_new_in_last_run": true
+    },
     {
       "url": "https://www.virtualbuildingstudio.com/blog/underground-electrical-duct-bank/",
       "competitor_id": "virtual_building_studio",
@@ -1500,6 +1518,19 @@
       "is_new_in_last_run": false
     },
     {
+      "url": "https://www.marsbim.com/blog/why-autocad-to-bim-conversion-is-a-game-changer-for-modern-construction-projects/",
+      "competitor_id": "marsbim",
+      "competitor_name": "MaRS BIM Solutions",
+      "title": "Why AutoCAD to BIM Conversion is a Game Changer for Modern Construction Projects?",
+      "published_at": "2026-05-05T10:53:00Z",
+      "discovered_at": "2027-01-02T10:06:36Z",
+      "source_type": "rss",
+      "categories": [],
+      "summary": "The construction industry is undergoing a massive digital transformation. Traditional drafting methods, once considered the backbone of design and construction, are now being replaced by smarter, data-driven technologies. While AutoCAD has played a crucial role in shaping the industry for decades, it is no longer sufficient to meet the demands of modern…",
+      "topic_cluster": "CAD to BIM, Construction Docs & Outsourcing",
+      "is_new_in_last_run": true
+    },
+    {
       "url": "https://www.marsbim.com/how-electrical-contractors-can-use-bim-to-win-more-commercial-projects/",
       "competitor_id": "marsbim",
       "competitor_name": "MaRS BIM Solutions",
@@ -1893,6 +1924,25 @@
     }
   ],
   "runs": [
+    {
+      "run_at": "2027-01-02T10:06:36Z",
+      "total_fetched": 32,
+      "new_articles": 2,
+      "errors": [
+        {
+          "competitor": "Archdraw Outsourcing",
+          "error": "HTTP 403"
+        },
+        {
+          "competitor": "Chudasama Outsourcing",
+          "error": "fetch failed"
+        },
+        {
+          "competitor": "Tejjy Inc.",
+          "error": "HTTP 403"
+        }
+      ]
+    },
     {
       "run_at": "2027-01-01T10:52:27Z",
       "total_fetched": 68,
